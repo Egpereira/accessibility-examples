@@ -41,9 +41,10 @@ const expected: Record<string, Partial<Record<Theme, Violations>>> = {
     light: { 'aria-hidden-focus': 1 },
     dark: { 'aria-hidden-focus': 1 }
   },
+  // Lighthouse doesn't weigh page-has-heading-one, so this page still scores 100 there.
   '/recipe/cookies-2': {
-    light: { 'landmark-one-main': 1, 'page-has-heading-one': 1, region: 5 },
-    dark: { 'landmark-one-main': 1, 'page-has-heading-one': 1, region: 5 }
+    light: { 'page-has-heading-one': 1 },
+    dark: { 'page-has-heading-one': 1 }
   }
 }
 
