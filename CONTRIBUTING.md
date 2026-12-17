@@ -137,6 +137,12 @@ In these pages, the example markup is the content, with sentences between the ex
 - Minor, patch and digest updates merge on their own, with a merge commit, once CI passes. Major updates, including a new Node version in `.nvmrc`, wait for review.
 - GitHub Actions are pinned to commit SHAs, and Renovate updates the SHA and the version comment beside it together.
 
+## View analytics
+
+[GoatCounter](https://www.goatcounter.com) counts page views, to see which examples get used. It was chosen over Cloudflare Web Analytics because it is open source, needs no Cloudflare account, and counts each path exactly. Portuguese pages live under `/pt-br/`, so the counts per path are also counts per language. It sets no cookies and stores no personal data, so the site needs no consent banner. The README lists what it collects.
+
+The layout (`src/layouts/Layout.astro`) adds the script only when Netlify builds production (`CONTEXT=production`). Deploy previews and local builds have no analytics code, so they count nothing. The script loads with `async` and draws nothing on the page.
+
 ## Keeping docs current
 
 Docs change in the same PR as the behaviour they describe:
@@ -146,6 +152,7 @@ Docs change in the same PR as the behaviour they describe:
 | what the project is, or how to install, run or test it             | [README.md](README.md)                          |
 | issues, branches, commits, PRs, hooks, CI or how to add an example | this file, and the templates in `.github/`      |
 | how dependencies are updated                                       | this file (Dependency updates), `renovate.json` |
+| what view analytics collect, or the tool                           | this file (View analytics), README.md (Privacy) |
 | what agents need to know                                           | [AGENTS.md](AGENTS.md)                          |
 
 Docs point to the config instead of copying it: name the script or file rather than repeating its contents.

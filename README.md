@@ -32,6 +32,10 @@ The browser tests use Playwright's Chromium. Install it once with `pnpm exec pla
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose an example and how changes are made.
 
+## Privacy
+
+The live site counts page views with [GoatCounter](https://www.goatcounter.com), without cookies or any other storage in your browser. For each view it records the page's path, the referring site, the browser and operating system, the screen width, the language and the country. It doesn't store IP addresses or full user-agent strings: visits are linked by a random ID kept in memory for up to 8 hours. Deploy previews and local builds count nothing.
+
 ## License
 
 Code and content are under the [MIT License](LICENSE).

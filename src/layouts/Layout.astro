@@ -21,6 +21,10 @@ const alternates =
     ? availableIn.map((l) => ({ locale: l, path: localizePath(Astro.url.pathname, l) }))
     : []
 const defaultAlternate = alternates.find((a) => a.locale === defaultLocale)
+
+// Netlify sets CONTEXT. Only the production build carries the analytics script, so deploy
+// previews and local builds never count views.
+const countViews = import.meta.env.CONTEXT === 'production'
 ---
 
 <!doctype html>
@@ -61,5 +65,13 @@ const defaultAlternate = alternates.find((a) => a.locale === defaultLocale)
   <body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
     {!hideHeader && <Header availableIn={availableIn} />}
     <slot />
+    {countViews && (
+      <script
+        is:inline
+        async
+        data-goatcounter='https://accessibility-examples.goatcounter.com/count'
+        src='https://gc.zgo.at/count.js'
+      />
+    )}
   </body>
 </html>
