@@ -247,7 +247,7 @@ h4 {
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const clickedLabel = document.querySelector('main')?.dataset.clickedLabel
-  const buttons = document.querySelectorAll('button')
+  const buttons = document.querySelectorAll<HTMLButtonElement>('main button')
   buttons.forEach((button) => {
     const buttonLabel = button.textContent?.trim() || button.getAttribute('aria-label') || 'Button'
 
