@@ -47,7 +47,7 @@ const StarRadioButton = ({
   filled = false
 }: StarRadioButtonProps) => {
   return (
-    <div className='item text-3xl text-indigo-600 ring-black duration-500 ease-in-out dark:text-indigo-400 dark:ring-white [&:has(:focus-visible)]:ring'>
+    <div className='item text-3xl text-indigo-600 ring-black duration-500 ease-in-out dark:text-indigo-400 dark:ring-white has-focus-visible:ring-3'>
       <label htmlFor={id} className='flex h-11 w-11 cursor-pointer items-center justify-center'>
         <span className='sr-only'>
           {value}
