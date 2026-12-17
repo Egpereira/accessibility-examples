@@ -1,15 +1,17 @@
 ---
-import { getRelativeLocaleUrl } from 'astro:i18n'
+import { localizedPath } from '../i18n/locales'
 import LanguageLink from './language-link.astro'
 
 const pathname = Astro.url.pathname
 const currentLocale = Astro.currentLocale
-const pathWithoutLocale = pathname.replace(`/${currentLocale}`, '')
 
-const englishCurrentPath = getRelativeLocaleUrl('en', pathWithoutLocale)
-const portugueseCurrentPath = getRelativeLocaleUrl('pt-br', pathWithoutLocale)
+// Pages not yet translated link to the other language's home page instead of a 404.
+const englishPath = localizedPath(pathname, 'en')
+const portuguesePath = localizedPath(pathname, 'pt-br')
+const englishCurrentPath = englishPath ?? '/'
+const portugueseCurrentPath = portuguesePath ?? '/pt-br/'
 
-const homeUrl = currentLocale === 'en' ? '/' : '/pt-br'
+const homeUrl = currentLocale === 'en' ? '/' : '/pt-br/'
 const homeLabel = currentLocale === 'en' ? 'Home' : 'Início'
 const isHomePage = pathname === '/' || pathname === '/pt-br' || pathname === '/pt-br/'
 
@@ -32,17 +34,19 @@ const languageSwitchLabel = currentLocale === 'en' ? 'Switch language' : 'Trocar
         <LanguageLink
           href={englishCurrentPath}
           abbreviation='en'
-          description='English'
+          lang='en'
+          description={englishPath ? 'English' : 'English, home page'}
           isCurrent={currentLocale === 'en'}
         />
-        <li>
-          <LanguageLink
-            href={portugueseCurrentPath}
-            abbreviation='pt-br'
-            description='Português Brasileiro'
-            isCurrent={currentLocale === 'pt-br'}
-          />
-        </li>
+      </li>
+      <li>
+        <LanguageLink
+          href={portugueseCurrentPath}
+          abbreviation='pt-br'
+          lang='pt-BR'
+          description={portuguesePath ? 'Português Brasileiro' : 'Português Brasileiro, página inicial'}
+          isCurrent={currentLocale === 'pt-br'}
+        />
       </li>
     </ul>
   </nav>
