@@ -1,7 +1,7 @@
 import type { Translations } from '@i18n/translations'
 
 const en = {
-  title: 'Semantic HTML Examples',
+  title: 'Semantic HTML examples',
   description: 'This is a page that demonstrates the use of semantic HTML elements.',
   cssImpact: 'CSS impact on semantics',
   defaultList: 'List with default list styles',
@@ -18,7 +18,7 @@ const en = {
 }
 
 const ptBr: typeof en = {
-  title: 'Exemplos de HTML Semântico',
+  title: 'Exemplos de HTML semântico',
   description: 'Esta página demonstra o uso de elementos HTML semânticos.',
   cssImpact: 'Impacto do CSS na semântica',
   defaultList: 'Lista com os estilos de lista padrão',

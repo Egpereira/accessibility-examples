@@ -1,35 +1,35 @@
 import type { Translations } from '@i18n/translations'
 
 const en = {
-  title: 'Accessible Names and Descriptions',
+  title: 'Accessible names and descriptions',
   description: 'Examples of how to provide accessible names and descriptions for elements.',
   intro:
     'Accessible names and descriptions are important for providing context and meaning to users, especially those with visual impairments. The following examples demonstrate different approaches to providing accessible names and descriptions for elements.',
   headings: {
-    html: 'Naming Techniques with HTML',
-    fromContent: 'From Content',
-    fromElement: 'From another Element',
-    fromAttribute: 'From an Attribute',
-    aria: 'Naming Techniques with ARIA',
+    html: 'Naming techniques with HTML',
+    fromContent: 'From content',
+    fromElement: 'From another element',
+    fromAttribute: 'From an attribute',
+    aria: 'Naming techniques with ARIA',
     ariaLabelledby: 'aria-labelledby attribute',
     ariaLabel: 'aria-label attribute',
-    computation: 'The Computation Algorithm',
-    priority: 'Techniques Priority Example',
-    descriptions: 'Accessible Descriptions',
+    computation: 'The computation algorithm',
+    priority: 'Techniques priority example',
+    descriptions: 'Accessible descriptions',
     ariaDescribedby: 'aria-describedby attribute',
-    iconButtons: 'Icon Button Naming Techniques',
-    visibleLabel: 'Visible Label Text',
-    visuallyHidden: 'Visually Hidden Text',
-    hiddenLabelledby: 'Hidden Text + aria-labelledby',
+    iconButtons: 'Icon button naming techniques',
+    visibleLabel: 'Visible label text',
+    visuallyHidden: 'Visually hidden text',
+    hiddenLabelledby: 'Hidden text + aria-labelledby',
     iconAriaLabel: 'aria-label',
-    svgName: 'SVG with Name',
-    labelInName: 'Label in Name and Speech Recognition',
-    wrong: 'Wrong Implementation',
-    correct: 'Correct Implementation'
+    svgName: 'SVG with name',
+    labelInName: 'Label in name and speech recognition',
+    wrong: 'Wrong implementation',
+    correct: 'Correct implementation'
   },
   clickMe: 'Click me',
-  homePage: 'Home Page',
-  externalPage: 'External Page',
+  homePage: 'Home page',
+  externalPage: 'External page',
   opensInNewWindow: '(Opens in new window)',
   email: 'Email',
   login: 'Login',
@@ -39,8 +39,8 @@ const en = {
   send: 'Send',
   categories: 'Categories:',
   categoryLinks: ['Category 1', 'Category 2', 'Category 3'] as [string, string, string],
-  firstLabel: 'First Label',
-  secondLabel: 'Second Label',
+  firstLabel: 'First label',
+  secondLabel: 'Second label',
   close: 'Close',
   sections: 'Sections',
   sectionLinks: ['Section 1', 'Section 2', 'Section 3'] as [string, string, string],
@@ -62,13 +62,13 @@ const en = {
   like: 'Like',
   // The title printed on the cover, so it stays in English in every translation.
   bookTitle: 'Modern CSS',
-  addToCart: 'Add to Cart',
-  addBookHiddenInside: 'Add <span class="visually-hidden">Modern CSS</span> to Cart',
-  addBookHiddenAfter: 'Add to Cart<span class="visually-hidden">, Modern CSS</span>'
+  addToCart: 'Add to cart',
+  addBookHiddenInside: 'Add <span class="visually-hidden">Modern CSS</span> to cart',
+  addBookHiddenAfter: 'Add to cart<span class="visually-hidden">, Modern CSS</span>'
 }
 
 const ptBr: typeof en = {
-  title: 'Nomes e Descrições Acessíveis',
+  title: 'Nomes e descrições acessíveis',
   description: 'Exemplos de como fornecer nomes e descrições acessíveis para elementos.',
   intro:
     'Nomes e descrições acessíveis são importantes para dar contexto e significado aos usuários, especialmente às pessoas com deficiência visual. Os exemplos a seguir demonstram diferentes abordagens para fornecer nomes e descrições acessíveis para elementos.',
@@ -95,7 +95,7 @@ const ptBr: typeof en = {
     correct: 'Implementação correta'
   },
   clickMe: 'Clique em mim',
-  homePage: 'Página Inicial',
+  homePage: 'Página inicial',
   externalPage: 'Página externa',
   opensInNewWindow: '(Abre em uma nova janela)',
   email: 'E-mail',

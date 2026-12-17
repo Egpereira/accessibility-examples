@@ -1,21 +1,21 @@
 import type { Translations } from '@i18n/translations'
 
 const en = {
-  title: 'Custom Checkbox',
+  title: 'Custom checkbox',
   description:
     'Examples of accessible custom checkbox implementations that work for keyboard users, screen readers, and touch users.',
   intro:
     'This custom checkbox is accessible for keyboard users, screen readers, and touch users! The following examples demonstrate how to create an accessible custom checkbox while maintaining all the native functionality.',
-  examplesHeading: 'Custom Checkbox Examples',
+  examplesHeading: 'Custom checkbox examples',
   acceptTerms: 'I accept the terms and conditions',
   newsletter: 'Send weekly newsletter',
   disabledOption: 'Disabled option',
-  comparisonHeading: 'For Comparison: Native Checkbox',
+  comparisonHeading: 'For comparison: native checkbox',
   nativeCheckbox: 'Native browser checkbox'
 }
 
 const ptBr: typeof en = {
-  title: 'Checkbox Personalizado',
+  title: 'Checkbox personalizado',
   description:
     'Exemplos de checkboxes personalizados acessíveis, que funcionam para quem usa teclado, leitor de tela ou toque.',
   intro:

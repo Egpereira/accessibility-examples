@@ -1,33 +1,33 @@
 import type { Translations } from '@i18n/translations'
 
 const en = {
-  title: 'Accessibility Testing Demo',
+  title: 'Accessibility testing demo',
   description:
     'A demo page with intentional accessibility issues for testing and learning purposes.',
-  heading: 'Accessibility Testing Demo Page',
+  heading: 'Accessibility testing demo page',
   intro:
     'This page contains intentional accessibility issues to demonstrate common problems and how to detect them. Use automated tools, manual testing, and assistive technologies to identify the issues.',
   lowContrast: {
-    heading: 'Issue 1: Low Contrast Text',
+    heading: 'Issue 1: low contrast text',
     text: 'This text has low contrast and is hard to read for people with low vision.'
   },
   missingAlt: {
-    heading: 'Issue 2: Images Without Alt Text',
+    heading: 'Issue 2: images without alt text',
     /** Intentionally vague alt texts. */
     vagueAlts: ['image', 'some image']
   },
-  emptyLinks: { heading: 'Issue 3: Empty Links' },
+  emptyLinks: { heading: 'Issue 3: empty links' },
   missingLabels: {
-    heading: 'Issue 4: Form Without Labels',
+    heading: 'Issue 4: form without labels',
     name: 'Name:',
     email: 'Email:',
     password: 'Password:',
     passwordPlaceholder: 'Password',
     submit: 'Submit'
   },
-  emptyButtons: { heading: 'Issue 5: Empty Buttons' },
+  emptyButtons: { heading: 'Issue 5: empty buttons' },
   genericLinks: {
-    heading: 'Issue 6: Generic Link Text',
+    heading: 'Issue 6: generic link text',
     /** The link texts are vague on purpose: that is the issue this section shows. */
     sentences: [
       'To learn more about our services, <a href="#" class="bad-link">click here</a>.',
@@ -35,30 +35,30 @@ const en = {
     ]
   },
   headingOrder: {
-    heading: 'Issue 7: Heading Order Problems',
+    heading: 'Issue 7: heading order problems',
     h4: 'This is an H4 (skipped H3!)',
     content: 'Content here.',
-    h3: 'This H3 Comes After H4',
+    h3: 'This H3 comes after H4',
     wrongOrder: 'Wrong order!'
   },
   invisibleFocus: {
-    heading: 'Issue 8: Invisible Focus Indicator',
+    heading: 'Issue 8: invisible focus indicator',
     button: 'Button with no focus indicator'
   },
   goodExamples: {
-    heading: 'Good Examples',
+    heading: 'Good examples',
     contrast: 'This text has good contrast.',
     nameLabel: 'Name (with label):',
-    button: 'Button with Text',
-    link: 'Descriptive Link Text'
+    button: 'Button with text',
+    link: 'Descriptive link text'
   }
 }
 
 const ptBr: typeof en = {
-  title: 'Demonstração de Testes de Acessibilidade',
+  title: 'Demonstração de testes de acessibilidade',
   description:
     'Uma página de demonstração com problemas de acessibilidade intencionais, para fins de teste e aprendizado.',
-  heading: 'Página de Demonstração de Testes de Acessibilidade',
+  heading: 'Página de demonstração de testes de acessibilidade',
   intro:
     'Esta página contém problemas de acessibilidade intencionais para demonstrar problemas comuns e como detectá-los. Use ferramentas automatizadas, testes manuais e tecnologias assistivas para identificar os problemas.',
   lowContrast: {

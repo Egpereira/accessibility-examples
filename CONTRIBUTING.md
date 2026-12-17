@@ -85,6 +85,8 @@ If a hook fails, fix the cause and try again rather than skipping it.
    export const linkStrings: Translations<typeof en> = { en, 'pt-br': ptBr }
    ```
 
+   Titles, headings and labels use sentence case in both languages ("Accessible names and descriptions", "Nomes e descrições acessíveis"). Proper nouns and code keep their own spelling: "HTML", "React Context", "aria-label attribute".
+
    An example can start in English only (`{ en }`). It is then built only at its English URL, and the language switcher sends Portuguese readers to the Portuguese home page. Text shared by every page, such as the header's, is in `src/i18n/ui.ts`.
 3. **Write the page** in `src/pages/[...locale]/`, with element-level examples under `elements/`. One template serves every language: `/elements/link/` and `/pt-br/elements/link/`.
 

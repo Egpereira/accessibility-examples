@@ -6,7 +6,7 @@ const en = {
     'Examples of different methods to simulate a link and how they affect the experience of different users.',
   intro:
     'Links are an important part of any website. They allow users to navigate to other pages or resources. The following examples demonstrate the difference from a properly built link and non-accessible alternatives and how they affect the user experience.',
-  homePage: 'Home Page',
+  homePage: 'Home page',
   click: {
     heading: 'Span with on click event',
     behavior: ['Needs JavaScript to work', 'Clickable with a mouse, finger or pointer device']
@@ -68,7 +68,7 @@ const ptBr: typeof en = {
     'Exemplos de diferentes métodos para simular um link e como eles afetam a experiência de diferentes usuários.',
   intro:
     'Os links são uma parte importante de qualquer site. Eles permitem que os usuários naveguem para outras páginas ou recursos. Os exemplos a seguir demonstram a diferença entre um link criado corretamente e alternativas não acessíveis e como elas afetam a experiência do usuário.',
-  homePage: 'Página Inicial',
+  homePage: 'Página inicial',
   click: {
     heading: 'Span com evento de clique',
     behavior: [
