@@ -1,0 +1,9 @@
+# Overrides the same settings in the Netlify UI. Node is left unset so Netlify reads .nvmrc, and
+# pnpm comes from package.json (packageManager): one version for local work, CI and the deploy.
+
+[build]
+  command = "pnpm run build"
+  publish = "dist"
+  # Exit 0 skips the build. Only `main` (production) and pull requests (deploy previews) are built;
+  # a pushed branch without a PR is not.
+  ignore = '[ "$CONTEXT" = "branch-deploy" ]'

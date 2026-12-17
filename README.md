@@ -1,6 +1,10 @@
 # Accessibility Examples
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/4570b556-62c2-4488-b132-ae10dc6f5a1d/deploy-status)](https://app.netlify.com/projects/accessibility-examples/deploys)
+
 A list of accessible examples for learning and testing purposes.
+
+The site is live at **[accessibility-examples.netlify.app](https://accessibility-examples.netlify.app)**. It deploys from `main`, and every pull request gets a deploy preview.
 
 ## Commands
 
