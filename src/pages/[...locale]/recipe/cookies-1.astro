@@ -19,7 +19,7 @@ const t = translate(cookiesStrings, locale)
 >
   <main aria-labelledby="title" class="grid gap-8">
     <div class="grid gap-4">
-      <h1 id="title" class="text-3xl font-bold sm:text-4xl">{t.heading}</h1>
+      <h1 id="title">{t.heading}</h1>
       <Image
         src={cookies}
         width={728}
@@ -30,13 +30,13 @@ const t = translate(cookiesStrings, locale)
       <StarRating legend={t.rateRecipe} client:load />
     </div>
     <section aria-labelledby="ingredients" class="grid gap-4">
-      <h2 id="ingredients" class="text-2xl font-bold sm:text-3xl">{t.ingredientsHeading}</h2>
+      <h2 id="ingredients">{t.ingredientsHeading}</h2>
       <ul aria-labelledby="ingredients" class="grid list-inside list-disc gap-2">
         {t.ingredients.map((item) => <li>{item}</li>)}
       </ul>
     </section>
     <section aria-labelledby="instructions" class="grid gap-4">
-      <h2 id="instructions" class="text-2xl font-bold sm:text-3xl">{t.instructionsHeading}</h2>
+      <h2 id="instructions">{t.instructionsHeading}</h2>
       <ol aria-labelledby="instructions" class="grid list-inside list-decimal gap-2">
         {t.instructions.map((step) => <li>{step}</li>)}
       </ol>

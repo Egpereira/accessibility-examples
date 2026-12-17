@@ -24,19 +24,14 @@ const groups = topics
   <main aria-labelledby="title">
     <div class="grid gap-10">
       <div class="grid gap-6">
-        <h1
-          id="title"
-          class="hyphens-auto text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300"
-        >
+        <h1 id="title" class="hyphens-auto text-indigo-800 dark:text-indigo-300">
           {t.title}
         </h1>
-        <p class="text-xl sm:text-2xl">{t.description}</p>
+        <p class="text-lead">{t.description}</p>
       </div>
       {groups.map((group) => (
         <section aria-labelledby={group.topic} class='grid gap-3'>
-          <h2 id={group.topic} class='text-2xl font-bold sm:text-3xl'>
-            {t.topics[group.topic]}
-          </h2>
+          <h2 id={group.topic}>{t.topics[group.topic]}</h2>
           <ul class='grid gap-3'>
             {group.examples.map((example) => (
               <li>

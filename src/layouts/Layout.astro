@@ -1,5 +1,6 @@
 ---
 import '../styles/reset.css'
+import { Font } from 'astro:assets'
 import Header from '@components/header.astro'
 import { defaultLocale, type Locale, languageTags, localizePath } from '@i18n/locales'
 
@@ -36,6 +37,8 @@ const countViews = import.meta.env.CONTEXT === 'production'
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="generator" content={Astro.generator}>
     <title>{title}</title>
+    <Font cssVariable="--font-atkinson" preload />
+    <Font cssVariable="--font-atkinson-mono" preload />
     <script is:inline>
     // Runs before the first paint, so a saved theme never flashes the other one.
     try {

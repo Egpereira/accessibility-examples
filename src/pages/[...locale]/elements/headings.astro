@@ -125,8 +125,8 @@ function NestedContextExample() {
 <Layout availableIn={availableLocales(headingsStrings)} title={t.title} description={t.description}>
   <main>
     <div class="grid gap-10">
-      <h1 class="text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300">{t.title}</h1>
-      <p class="text-xl sm:text-2xl">{t.intro}</p>
+      <h1 class="text-indigo-800 dark:text-indigo-300">{t.title}</h1>
+      <p class="text-lead">{t.intro}</p>
       <ExampleSection id="level-prop" heading={t.levelProp.heading}>
         <Disclosure summary={t.descriptionLabel}>
           <div class="px-4">
@@ -201,26 +201,22 @@ function NestedContextExample() {
 <style is:global>
 @reference "../../../styles/reset.css";
 
-/* Defaults only: classes on an element still win. */
+/* role="heading" elements get no default look, so they take the scale the real headings use. Defaults only: classes on an element still win. */
 @layer base {
-  h1,
   [aria-level="1"] {
-    @apply text-5xl;
+    @apply text-h1 font-bold;
   }
 
-  h2,
   [aria-level="2"] {
-    @apply text-2xl;
+    @apply text-h2 font-bold;
   }
 
-  h3,
   [aria-level="3"] {
-    @apply text-xl;
+    @apply text-h3 font-bold;
   }
 
-  h4,
   [aria-level="4"] {
-    @apply text-lg;
+    @apply font-bold;
   }
 }
 </style>
