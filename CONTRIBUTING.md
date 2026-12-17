@@ -72,6 +72,7 @@ If a hook fails, fix the cause and try again rather than skipping it.
 - **Body**: follows the [pull request template](.github/pull_request_template.md): what and why, the issues it closes (`- Closes #n`), how it was tested, screenshots in light and dark for visual changes, and which docs it updated.
 - **Metadata**: the same label and milestone as its issue.
 - **Checks**: [CI](.github/workflows/ci.yml) runs the hooks' checks again, since hooks can be skipped, then the build, `pnpm test:e2e` and an offline check of the links between the Markdown docs. A PR merges only once it passes. When the browser tests fail, the run keeps the Playwright report as an artifact.
+- **Preview**: Netlify builds each PR with the settings in [netlify.toml](netlify.toml) and links the deploy preview in the PR's checks. Check visual changes there too, in light and dark mode.
 - **Merging**: with a **merge commit**, never a squash. Squashing would rewrite the commits listed in `.git-blame-ignore-revs` and merge separate changes into one.
 
 ## Adding an example
