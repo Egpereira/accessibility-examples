@@ -6,7 +6,7 @@ import Layout from '@layouts/Layout.astro'
   title='Links'
   description='Examples of different methods to simulate a link and how they affect the experience of different users.'
 >
-  <main class='py-16 text-base sm:text-lg'>
+  <main class='py-8 text-base sm:text-lg'>
     <div class='mx-auto grid w-11/12 max-w-4xl gap-10'>
       <h1 class='text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300'>Links</h1>
       <p class='text-xl sm:text-2xl'>
@@ -252,5 +252,20 @@ import Layout from '@layouts/Layout.astro'
         }
       })
     }
+
+    // Add click handlers to all buttons
+    const buttons = document.querySelectorAll('button')
+    buttons.forEach((button) => {
+      // Get button label - try textContent first, then innerText, then aria-label
+      const buttonLabel =
+        button.textContent?.trim() ||
+        button.innerText?.trim() ||
+        button.getAttribute('aria-label') ||
+        'Button'
+      
+      button.addEventListener('click', () => {
+        alert(`Clicked: ${buttonLabel}`)
+      })
+    })
   })
 </script>

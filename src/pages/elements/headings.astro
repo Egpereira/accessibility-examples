@@ -1,0 +1,280 @@
+---
+import { Code } from 'astro:components'
+import Layout from '@layouts/Layout.astro'
+import { LevelPropHeading, NestedContextExample, AriaLevelHeading } from '@components/headings'
+---
+
+<Layout
+  title='Heading Levels in Reusable Components'
+  description='Examples of different methods to manage heading levels in reusable components and how they affect accessibility.'
+>
+  <main class='py-8 text-base sm:text-lg'>
+    <div class='mx-auto grid w-11/12 max-w-4xl gap-10'>
+      <h1 class='text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300'>
+        Heading Levels in Reusable Components
+      </h1>
+      <p class='text-xl sm:text-2xl'>
+        When creating reusable components in design systems, determining the appropriate heading
+        level can be challenging since components may be used in different contexts. The following
+        examples demonstrate different approaches to managing dynamic heading levels while
+        maintaining proper semantic structure and accessibility.
+      </p>
+      <section
+        aria-labelledby='level-prop'
+        class='grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600'
+      >
+        <h2 id='level-prop' class='text-2xl font-bold sm:text-3xl'>Level Prop Approach</h2>
+        <details>
+          <summary
+            class='cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white'
+          >
+            Description
+          </summary>
+          <div class='px-4'>
+            <p>
+              This approach uses a <code>level</code> prop to explicitly specify the heading level when
+              instantiating a component. The component dynamically renders the appropriate HTML heading
+              tag (h1-h6) based on the provided level. This ensures that the heading hierarchy remains
+              semantically correct regardless of where the component is used.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary
+            class='cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white'
+          >
+            Code Example
+          </summary>
+          <div class='p-4'>
+            <Code
+              class='rounded-lg p-4'
+              code={`type LevelPropHeadingProps = {
+  level: 1 | 2 | 3 | 4 | 5 | 6
+  children: React.ReactNode
+  className?: string
+}
+
+export const LevelPropHeading = ({
+  level,
+  children,
+  className = ''
+}: LevelPropHeadingProps) => {
+  const Tag = \`h\${level}\` as keyof JSX.IntrinsicElements
+  return <Tag className={className}>{children}</Tag>
+}
+
+// Usage
+<LevelPropHeading level={1}>Main Title</LevelPropHeading>
+<LevelPropHeading level={2}>Section Title</LevelPropHeading>
+<LevelPropHeading level={3}>Subsection Title</LevelPropHeading>`}
+              lang='tsx'
+            />
+          </div>
+        </details>
+        <div class='grid w-full gap-4'>
+          <p class='font-semibold'>Live Example:</p>
+          <div class='grid gap-4 rounded bg-gray-100 p-4 dark:bg-gray-800'>
+            <LevelPropHeading level={1}>Main Title (h1)</LevelPropHeading>
+            <LevelPropHeading level={2}>Section Title (h2)</LevelPropHeading>
+            <LevelPropHeading level={3}>Subsection Title (h3)</LevelPropHeading>
+          </div>
+        </div>
+      </section>
+      <section
+      aria-labelledby='aria-level'
+      class='grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600'
+    >
+      <h2 id='aria-level' class='text-2xl font-bold sm:text-3xl'>
+        Aria-Level Attribute Approach
+      </h2>
+      <details>
+        <summary
+          class='cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white'
+        >
+          Description
+        </summary>
+        <div class='px-4'>
+          <p>
+            This approach uses the <code>aria-level</code> attribute to adjust the heading level in
+            the accessibility tree. The component renders a base heading element (typically h2) but
+            uses <code>aria-level</code> to indicate the semantic level to assistive technologies.
+            This is useful when you want to maintain a consistent visual appearance while adjusting
+            the semantic structure for accessibility purposes. However, this approach should be used
+            carefully as it can create a mismatch between the visual hierarchy and the semantic structure.
+          </p>
+        </div>
+      </details>
+      <details>
+        <summary
+          class='cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white'
+        >
+          Code Example
+        </summary>
+        <div class='px-4'>
+          <Code
+            class='rounded-lg p-4'
+            code={`type AriaLevelHeadingProps = {
+level: 1 | 2 | 3 | 4 | 5 | 6
+children: React.ReactNode
+className?: string
+}
+
+export const AriaLevelHeading = ({
+level,
+children,
+className = ''
+}: AriaLevelHeadingProps) => {
+// Using h2 as the base element but adjusting the semantic level with aria-level
+return (
+  <h2 className={className} aria-level={level}>
+    {children}
+  </h2>
+)
+}
+
+// Usage
+<AriaLevelHeading level={1}>Main Title</AriaLevelHeading>
+<AriaLevelHeading level={2}>Section Title</AriaLevelHeading>
+<AriaLevelHeading level={3}>Subsection Title</AriaLevelHeading>`}
+            lang='tsx'
+          />
+        </div>
+      </details>
+      <div class='grid w-full gap-4'>
+        <p class='font-semibold'>Live Example:</p>
+        <div class='grid gap-4 rounded bg-gray-100 p-4 dark:bg-gray-800'>
+          <AriaLevelHeading level={1}
+            >Main Title (h2 with aria-level="1")</AriaLevelHeading
+          >
+          <AriaLevelHeading level={2}
+            >Section Title (h2 with aria-level="2")</AriaLevelHeading
+          >
+          <AriaLevelHeading level={3}
+            >Subsection Title (h2 with aria-level="3")</AriaLevelHeading
+          >
+        </div>
+      </div>
+    </section>
+      <section
+        aria-labelledby='context-approach'
+        class='grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600'
+      >
+        <h2 id='context-approach' class='text-2xl font-bold sm:text-3xl'>React Context Approach</h2>
+        <details>
+          <summary
+            class='cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white'
+          >
+            Description
+          </summary>
+          <div class='px-4'>
+            <p>
+              This approach uses React Context to automatically manage heading levels based on the
+              nesting context. A <code>Section</code> component automatically increments the heading
+              level for its children, and an <code>H</code> component consumes the current level from
+              context to render the appropriate heading tag. The context starts at level 2 (since h1
+              is typically the page title), and each nested <code>Section</code> increments the level
+              automatically. This approach is particularly useful for deeply nested component structures
+              where manually tracking heading levels would be cumbersome.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary
+            class='cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white'
+          >
+            Code Example
+          </summary>
+          <div class='px-4'>
+            <Code
+              class='rounded-lg p-4'
+              code={`import { createContext, useContext } from 'react'
+import type { ReactNode } from 'react'
+
+export const LevelContext = createContext(0)
+
+type SectionProps = {
+  className?: string
+  children: ReactNode
+}
+
+export const Section = ({ className = '', children }: SectionProps) => {
+  const level = useContext(LevelContext)
+  return (
+    <section className={className}>
+      <LevelContext value={level + 1}>{children}</LevelContext>
+    </section>
+  )
+}
+
+type HProps = {
+  children: ReactNode
+  className?: string
+}
+
+export const H = ({ children, className = '' }: HProps) => {
+  const level = useContext(LevelContext)
+
+  if (level === 0) {
+    throw Error('Heading must be inside a Section!')
+  }
+
+  const headingLevel = Math.min(level, 6)
+  const Heading = \`h\${headingLevel}\` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+  return <Heading className={className}>{children}</Heading>
+}
+
+// Usage
+function NestedContextExample() {
+  return (
+    <Section>
+      <H>Title</H>
+      <Section>
+        <H>Heading</H>
+        <H>Heading</H>
+        <H>Heading</H>
+        <Section>
+          <H>Sub-heading</H>
+          <H>Sub-heading</H>
+          <H>Sub-heading</H>
+          <Section>
+            <H>Sub-sub-heading</H>
+            <H>Sub-sub-heading</H>
+            <H>Sub-sub-heading</H>
+          </Section>
+        </Section>
+      </Section>
+    </Section>
+  )
+}`}
+              lang='tsx'
+            />
+          </div>
+        </details>
+        <div class='grid w-full gap-4'>
+          <p class='font-semibold'>Live Example:</p>
+          <div class='grid gap-4 rounded bg-gray-100 p-4 dark:bg-gray-800'>
+            <NestedContextExample />
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style is:global>
+  h1, [aria-level="1"] {
+    @apply text-5xl
+  }
+
+  h2, [aria-level="2"] {
+    @apply text-2xl
+  }
+
+  h3, [aria-level="3"] {
+    @apply text-xl
+  }
+
+  h4, [aria-level="4"] {
+    @apply text-lg
+  }
+</style>

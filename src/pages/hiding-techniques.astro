@@ -1,0 +1,246 @@
+---
+import { Code } from 'astro:components'
+import Layout from '@layouts/Layout.astro'
+---
+
+<Layout
+  title='Hiding Techniques'
+  description='Examples of different methods to hide content from the user that have different accessibility implications.'
+>
+  <main class='py-8 text-base sm:text-lg'>
+    <div class='mx-auto grid w-11/12 max-w-4xl gap-10'>
+      <h1 class='text-indigo-800 dark:text-indigo-300'>Hiding Techniques</h1>
+      <p class='text-xl sm:text-2xl'>
+        There are several techniques to hide content from the user that have different accessibility
+        implications. The following examples demonstrate different approaches to hiding content and
+        how they affect accessibility.
+      </p>
+      <section aria-labelledby='example-elements' class='grid w-full place-items-start gap-4'>
+        <h2 id='example-elements' class='text-2xl font-bold sm:text-3xl'>Reference Elements</h2>
+        <div class='example grid w-full gap-4'>
+          <div class='example-container'>
+            <div class='box'>Static Element</div>
+          </div>
+          <div class='example-container'>
+            <button class='button'>Button Element</button>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby='css' class='grid w-full place-items-start gap-4'>
+        <h2 id='css' class='text-2xl font-bold sm:text-3xl'>CSS</h2>
+        <section class='example grid w-full gap-4'>
+          <h3>Opacity: 0</h3>
+          <div class='example-container'>
+            <div class='box opacity-hidden'>Static Element: Opacity 0</div>
+          </div>
+          <div class='example-container'>
+            <button class='button opacity-hidden'>Button Element: Opacity 0</button>
+          </div>
+        </section>
+        <section class='example grid w-full gap-4'>
+          <h3>Clip-path</h3>
+          <div class='example-container'>
+            <div class='box clip-hidden'>Static Element: Clip-path</div>
+          </div>
+        </section>
+        <section class='example grid w-full gap-4'>
+          <h3>Position Off-screen</h3>
+          <div class='example-container'>
+            <div class='box position-hidden'>Static Element: Position Off-screen</div>
+          </div>
+          <div class='example-container'>
+            <button class='button position-hidden'>Button Element: Position Off-screen</button>
+          </div>
+        </section>
+        <section class='example grid w-full gap-4'>
+          <h3>Visibility: hidden</h3>
+          <div class='example-container'>
+            <div class='box visibility-hidden'>Static Element: Visibility hidden</div>
+          </div>
+          <div class='example-container'>
+            <button class='button visibility-hidden'>Button Element: Visibility hidden</button>
+          </div>
+        </section>
+        <section class='example grid w-full gap-4'>
+          <h3>Display: none</h3>
+          <div class='example-container'>
+            <div class='box display-hidden'>Static Element: Display none</div>
+          </div>
+          <div class='example-container'>
+            <button class='button display-hidden'>Button Element: Display none</button>
+          </div>
+        </section>
+        <section class='example grid w-full gap-4'>
+          <h3>Visually hidden class</h3>
+          <div class='example-container'>
+            <button class='button visually-hidden'>Button Element: Visually hidden class</button>
+          </div>
+          <div class='example-container'>
+            <button class='button'>Visible text<span class='visually-hidden'> Hidden text</span></button>
+          </div>
+        </section>
+      </section>
+
+      <section aria-labelledby='html' class='grid w-full place-items-start gap-4'>
+        <h2 id='html' class='text-2xl font-bold sm:text-3xl'>HTML</h2>
+        <section class='example grid w-full gap-4'>
+          <h3>Hidden attribute</h3>
+          <div class='example-container'>
+            <div hidden class='box'>Static Element: Hidden attribute</div>
+          </div>
+          <div class='example-container'>
+            <button hidden class='button'>Button Element: Hidden attribute</button>
+          </div>
+        </section>
+        <section class='example grid w-full gap-4'>
+          <h3>Disabled attribute</h3>
+          <div class='example-container'>
+            <button disabled class='button'>Button Element: Disabled attribute</button>
+          </div>
+        </section>
+        <section class='example grid w-full gap-4'>
+          <h3>Inert attribute</h3>
+          <div class='example-container'>
+            <div inert class='box'>Static Element: Inert attribute</div>
+          </div>
+          <div class='example-container'>
+            <button inert class='button'>Button Element: Inert attribute</button>
+          </div>
+        </section>
+        <section class='example grid w-full gap-4'>
+          <h3>Tabindex -1 attribute</h3>
+          <div class='example-container'>
+            <button tabindex='-1' class='button'>Button Element: Tabindex -1 attribute</button>
+          </div>
+          <div class='example-container'>
+            <button tabindex='-1' aria-hidden='true' class='button'>Button Element: Tabindex -1 attribute and aria-hidden='true'</button>
+          </div>
+        </section>
+      </section>
+
+      <section aria-labelledby='aria' class='grid w-full place-items-start gap-4'>
+        <h2 id='aria' class='text-2xl font-bold sm:text-3xl'>ARIA</h2>
+        <section class='example grid w-full gap-4'>
+          <h3>aria-hidden attribute</h3>
+          <div class='example-container'>
+            <div aria-hidden='true' class='box'>Static Element: aria-hidden attribute</div>
+          </div>
+          <div class='example-container'>
+            <button aria-hidden='true' class='button'>Button Element: aria-hidden attribute (Do not use this!)</button>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style is:global>
+  h1 {
+    @apply text-5xl sm:text-6xl;
+  }
+
+  h2 {
+    @apply text-2xl sm:text-3xl;
+  }
+
+  h3 {
+    @apply text-xl sm:text-2xl;
+  }
+
+  h4 {
+    @apply text-lg sm:text-xl;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-bold;
+  }
+
+  .example {
+    padding: 1rem;
+    border: 2px solid;
+    border-radius: 8px;
+
+    @apply border-indigo-300;
+  }
+
+  .example-container {
+    padding: 1rem;
+    border: 2px dashed lightgray;
+    border-radius: 8px;
+  }
+
+  .box {
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    max-width: max-content;
+
+    @apply border-2 border-indigo-300;
+  }
+
+  .button {
+    color: black;
+    padding: 1rem 2rem;
+    max-width: max-content;
+    border-radius: 8px;
+
+    @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:focus-visible:outline-white bg-indigo-300;
+
+    &:disabled {
+      @apply bg-gray-300;
+    }
+  }
+
+  /* Different hiding techniques */
+  .opacity-hidden {
+    opacity: 0;
+  }
+
+  .clip-hidden {
+    clip-path: inset(100%);
+  }
+
+  .position-hidden {
+    position: absolute;
+    top: -9999px;
+  }
+
+  .visibility-hidden {
+    visibility: hidden;
+  }
+
+  .display-hidden {
+    display: none;
+  }
+
+  .visually-hidden:not(:focus):not(:active) {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    position: absolute;
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('button')
+    buttons.forEach((button) => {
+      // Get button label - try textContent first, then innerText, then aria-label
+      const buttonLabel =
+        button.textContent?.trim() ||
+        button.innerText?.trim() ||
+        button.getAttribute('aria-label') ||
+        'Button'
+      
+      button.addEventListener('click', () => {
+        alert(`Clicked: ${buttonLabel}`)
+      })
+    })
+  })
+</script>
