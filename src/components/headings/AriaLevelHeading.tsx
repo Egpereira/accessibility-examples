@@ -4,11 +4,7 @@ type AriaLevelHeadingProps = {
   className?: string
 }
 
-export const AriaLevelHeading = ({
-  level,
-  children,
-  className = ''
-}: AriaLevelHeadingProps) => {
+export const AriaLevelHeading = ({ level, children, className = '' }: AriaLevelHeadingProps) => {
   // Using h2 as the base element but adjusting the semantic level with aria-level
   return (
     <h2 className={className} aria-level={level}>
@@ -16,4 +12,3 @@ export const AriaLevelHeading = ({
     </h2>
   )
 }
-

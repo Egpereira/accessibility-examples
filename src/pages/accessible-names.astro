@@ -1,140 +1,142 @@
 ---
 import { Image } from 'astro:assets'
-
-import Layout from '@layouts/Layout.astro'
+import cssBook from '@assets/modern-css-book.jpg'
 
 import Heart from '@icons/heart.svg'
 import HeartFilled from '@icons/heart-filled.svg'
-import cssBook from '@assets/modern-css-book.jpg'
+import Layout from '@layouts/Layout.astro'
 ---
 
 <Layout
-  title='Accessible Names and Descriptions'
-  description='Examples of how to provide accessible names and descriptions for elements.'
+  title="Accessible Names and Descriptions"
+  description="Examples of how to provide accessible names and descriptions for elements."
 >
-  <main class='py-8 text-base sm:text-lg'>
-    <div class='mx-auto grid w-11/12 max-w-4xl gap-10'>
-      <h1 class='text-indigo-800 dark:text-indigo-300'>Accessible Names and Descriptions</h1>
-      <p class='text-xl sm:text-2xl'>
+  <main class="py-8 text-base sm:text-lg">
+    <div class="mx-auto grid w-11/12 max-w-4xl gap-10">
+      <h1 class="text-indigo-800 dark:text-indigo-300">Accessible Names and Descriptions</h1>
+      <p class="text-xl sm:text-2xl">
         Accessible names and descriptions are important for providing context and meaning to users,
         especially those with visual impairments. The following examples demonstrate different
         approaches to providing accessible names and descriptions for elements.
       </p>
 
-      <section aria-labelledby='html-techniques' class='grid w-full place-items-start gap-4'>
-        <h2 id='html-techniques' class='text-2xl font-bold sm:text-3xl'>
+      <section aria-labelledby="html-techniques" class="grid w-full place-items-start gap-4">
+        <h2 id="html-techniques" class="text-2xl font-bold sm:text-3xl">
           Naming Techniques with HTML
         </h2>
 
-        <section class='example grid w-full gap-4'>
+        <section class="example grid w-full gap-4">
           <h3>From Content</h3>
-          <div class='example-container'>
-            <button>Click me</button>
+          <div class="example-container">
+            <button type="button">Click me</button>
           </div>
-          <div class='example-container'>
-            <a href='/'>Home Page</a>
+          <div class="example-container">
+            <a href="/">Home Page</a>
           </div>
-          <div class='example-container'>
-            <a target='_blank' href='/' class='external-link-text'>External Page</a>
+          <div class="example-container">
+            <a target="_blank" href="/" class="external-link-text">External Page</a>
           </div>
-          <div class='example-container'>
-            <a target='_blank' href='/' class='external-link-emoji'>External Page</a>
+          <div class="example-container">
+            <a target="_blank" href="/" class="external-link-emoji">External Page</a>
           </div>
         </section>
 
-        <section class='example grid w-full gap-4'>
+        <section class="example grid w-full gap-4">
           <h3>From another Element</h3>
-          <div class='example-container'>
-            <label for='html-email'>Email</label>
-            <input type='email' id='html-email' name='email' />
+          <div class="example-container">
+            <label for="html-email">Email</label>
+            <input type="email" id="html-email" name="email">
           </div>
-          <div class='example-container'>
+          <div class="example-container">
             <fieldset>
               <legend>Login</legend>
-              <label for='html-username'>Username</label>
-              <input type='text' id='html-username' name='username' />
-              <label for='html-password'>Password</label>
-              <input type='password' id='html-password' name='password' />
-              <button type='submit'>Login</button>
+              <label for="html-username">Username</label>
+              <input type="text" id="html-username" name="username">
+              <label for="html-password">Password</label>
+              <input type="password" id="html-password" name="password">
+              <button type="submit">Login</button>
             </fieldset>
           </div>
         </section>
 
-        <section class='example grid w-full gap-4'>
+        <section class="example grid w-full gap-4">
           <h3>From an Attribute</h3>
-          <div class='example-container'>
+          <div class="example-container">
             <img
-              src='https://placecats.com/250/250'
+              src="https://placecats.com/250/250"
               width={250}
               height={250}
-              alt='Cute cat'
-              class='aspect-square'
-            />
+              alt="Cute cat"
+              class="aspect-square"
+            >
           </div>
-          <div class='example-container'>
-            <input type='submit' value='Send' />
+          <div class="example-container">
+            <input type="submit" value="Send">
           </div>
         </section>
       </section>
 
-      <section aria-labelledby='aria-techniques' class='grid w-full place-items-start gap-4'>
-        <h2 id='aria-techniques' class='text-2xl font-bold sm:text-3xl'>
+      <section aria-labelledby="aria-techniques" class="grid w-full place-items-start gap-4">
+        <h2 id="aria-techniques" class="text-2xl font-bold sm:text-3xl">
           Naming Techniques with ARIA
         </h2>
 
-        <section class='example grid w-full gap-4'>
+        <section class="example grid w-full gap-4">
           <h3>aria-labelledby attribute</h3>
-          <div class='example-container'>
-            <nav aria-labelledby='categories-label' class='nav'>
-              <p id='categories-label'>Categories:</p>
+          <div class="example-container">
+            <nav aria-labelledby="categories-label" class="nav">
+              <p id="categories-label">Categories:</p>
               <ul>
-                <li><a href='/'>Category 1</a></li>
-                <li><a href='/'>Category 2</a></li>
-                <li><a href='/'>Category 3</a></li>
+                <li><a href="/">Category 1</a></li>
+                <li><a href="/">Category 2</a></li>
+                <li><a href="/">Category 3</a></li>
               </ul>
             </nav>
           </div>
-          <div class='example-container grid gap-4'>
-            <div class='grid gap-2'>
-              <span id='first-name-label'>First Label</span>
-              <span id='last-name-label'>Second Label</span>
+          <div class="example-container grid gap-4">
+            <div class="grid gap-2">
+              <span id="first-name-label">First Label</span>
+              <span id="last-name-label">Second Label</span>
             </div>
-            <button aria-labelledby='first-name-label last-name-label'>Click me</button>
+            <button type="button" aria-labelledby="first-name-label last-name-label">
+              Click me
+            </button>
           </div>
         </section>
 
-        <section class='example grid w-full gap-4'>
+        <section class="example grid w-full gap-4">
           <h3>aria-label attribute</h3>
-          <div class='example-container'>
-            <button aria-label='Close'>X</button>
+          <div class="example-container">
+            <button type="button" aria-label="Close">X</button>
           </div>
-          <div class='example-container'>
-            <nav aria-label='Sections' class='nav'>
+          <div class="example-container">
+            <nav aria-label="Sections" class="nav">
               <ul>
-                <li><a href='/'>Section 1</a></li>
-                <li><a href='/'>Section 2</a></li>
-                <li><a href='/'>Section 3</a></li>
+                <li><a href="/">Section 1</a></li>
+                <li><a href="/">Section 2</a></li>
+                <li><a href="/">Section 3</a></li>
               </ul>
             </nav>
           </div>
         </section>
       </section>
 
-      <section aria-labelledby='aria-techniques' class='grid w-full place-items-start gap-4'>
-        <h2 id='aria-techniques' class='text-2xl font-bold sm:text-3xl'>
+      <section aria-labelledby="aria-techniques" class="grid w-full place-items-start gap-4">
+        <h2 id="aria-techniques" class="text-2xl font-bold sm:text-3xl">
           The Computation Algorithm
         </h2>
 
-        <section class='example grid w-full gap-4'>
+        <section class="example grid w-full gap-4">
           <h3>Techniques Priority Example</h3>
-          <div class='example-container'>
-            <span id='aria-labelledby-text' hidden>aria-labelledby text</span>
-            <label for='computation-button' hidden>label text</label>
+          <div class="example-container">
+            <span id="aria-labelledby-text" hidden>aria-labelledby text</span>
+            <label for="computation-button" hidden>label text</label>
             <button
-              id='computation-button'
-              aria-labelledby='aria-labelledby-text'
-              aria-label='aria-label text'
-              title='title text'
+              type="button"
+              id="computation-button"
+              aria-labelledby="aria-labelledby-text"
+              aria-label="aria-label text"
+              title="title text"
             >
               Click me
             </button>
@@ -142,35 +144,30 @@ import cssBook from '@assets/modern-css-book.jpg'
         </section>
       </section>
 
-      <section aria-labelledby='aria-techniques' class='grid w-full place-items-start gap-4'>
-        <h2 id='aria-techniques' class='text-2xl font-bold sm:text-3xl'>Accessible Descriptions</h2>
+      <section aria-labelledby="aria-techniques" class="grid w-full place-items-start gap-4">
+        <h2 id="aria-techniques" class="text-2xl font-bold sm:text-3xl">Accessible Descriptions</h2>
 
-        <section class='example grid w-full gap-4'>
+        <section class="example grid w-full gap-4">
           <h3>aria-describedby attribute</h3>
-          <div class='example-container'>
-            <button aria-describedby='button-description'>Click me</button>
-            <span id='button-description'>This is a description of the button.</span>
+          <div class="example-container">
+            <button type="button" aria-describedby="button-description">Click me</button>
+            <span id="button-description">This is a description of the button.</span>
           </div>
-          <div class='example-container grid gap-4'>
-            <div class='grid gap-2'>
-              <label for='desc-email'>Email</label>
-              <input
-                type='email'
-                id='desc-email'
-                name='email'
-                aria-describedby='email-description'
-              />
-              <span id='email-description'>Email must be a valid email address.</span>
+          <div class="example-container grid gap-4">
+            <div class="grid gap-2">
+              <label for="desc-email">Email</label>
+              <input type="email" id="desc-email" name="email" aria-describedby="email-description">
+              <span id="email-description">Email must be a valid email address.</span>
             </div>
-            <div class='grid gap-2'>
-              <label for='desc-password'>Password</label>
+            <div class="grid gap-2">
+              <label for="desc-password">Password</label>
               <input
-                type='password'
-                id='desc-password'
-                name='password'
-                aria-describedby='password-description'
-              />
-              <ul id='password-description' class='list-inside list-disc pl-4'>
+                type="password"
+                id="desc-password"
+                name="password"
+                aria-describedby="password-description"
+              >
+              <ul id="password-description" class="list-inside list-disc pl-4">
                 <li>Must be at least 8 characters long</li>
                 <li>Must contain at least one uppercase letter</li>
                 <li>Must contain at least one lowercase letter</li>
@@ -182,96 +179,105 @@ import cssBook from '@assets/modern-css-book.jpg'
         </section>
       </section>
 
-      <section aria-labelledby='aria-techniques' class='grid w-full place-items-start gap-4'>
-        <h2 id='aria-techniques' class='text-2xl font-bold sm:text-3xl'>
+      <section aria-labelledby="aria-techniques" class="grid w-full place-items-start gap-4">
+        <h2 id="aria-techniques" class="text-2xl font-bold sm:text-3xl">
           Icon Button Naming Techniques
         </h2>
 
-        <section class='example grid w-full gap-4'>
+        <section class="example grid w-full gap-4">
           <h3>Visible Label Text</h3>
-          <div class='example-container'>
-            <button class='icon-button min-w-[175px]' aria-pressed='false'>
-              <Heart width={32} class='heart-icon' aria-hidden='true' />
-              <HeartFilled width={32} class='heart-filled-icon' aria-hidden='true' />
+          <div class="example-container">
+            <button type="button" class="icon-button min-w-[175px]" aria-pressed="false">
+              <Heart width={32} class="heart-icon" aria-hidden="true" />
+              <HeartFilled width={32} class="heart-filled-icon" aria-hidden="true" />
               <span>Favorite</span>
             </button>
           </div>
         </section>
 
-        <section class='example grid w-full gap-4'>
+        <section class="example grid w-full gap-4">
           <h3>Visually Hidden Text</h3>
-          <div class='example-container'>
-            <button class='icon-button' aria-pressed='false'>
-              <Heart width={32} class='heart-icon' aria-hidden='true' />
-              <HeartFilled width={32} class='heart-filled-icon' aria-hidden='true' />
-              <span class='visually-hidden'>Favorite</span>
+          <div class="example-container">
+            <button type="button" class="icon-button" aria-pressed="false">
+              <Heart width={32} class="heart-icon" aria-hidden="true" />
+              <HeartFilled width={32} class="heart-filled-icon" aria-hidden="true" />
+              <span class="visually-hidden">Favorite</span>
             </button>
           </div>
         </section>
 
-        <section class='example grid w-full gap-4'>
+        <section class="example grid w-full gap-4">
           <h3>Hidden Text + aria-labelledby</h3>
-          <div class='example-container'>
-            <button class='icon-button' aria-pressed='false' aria-labelledby='favorite-label'>
-              <Heart width={32} class='heart-icon' aria-hidden='true' />
-              <HeartFilled width={32} class='heart-filled-icon' aria-hidden='true' />
-              <span id='favorite-label' hidden>Favorite</span>
+          <div class="example-container">
+            <button
+              type="button"
+              class="icon-button"
+              aria-pressed="false"
+              aria-labelledby="favorite-label"
+            >
+              <Heart width={32} class="heart-icon" aria-hidden="true" />
+              <HeartFilled width={32} class="heart-filled-icon" aria-hidden="true" />
+              <span id="favorite-label" hidden>Favorite</span>
             </button>
           </div>
         </section>
 
-        <section class='example grid w-full gap-4'>
+        <section class="example grid w-full gap-4">
           <h3>aria-label</h3>
-          <div class='example-container'>
-            <button class='icon-button' aria-pressed='false' aria-label='Favorite'>
-              <Heart width={32} class='heart-icon' aria-hidden='true' />
-              <HeartFilled width={32} class='heart-filled-icon' aria-hidden='true' />
+          <div class="example-container">
+            <button type="button" class="icon-button" aria-pressed="false" aria-label="Favorite">
+              <Heart width={32} class="heart-icon" aria-hidden="true" />
+              <HeartFilled width={32} class="heart-filled-icon" aria-hidden="true" />
             </button>
           </div>
         </section>
 
-        <section class='example grid w-full gap-4'>
+        <section class="example grid w-full gap-4">
           <h3>SVG with Name</h3>
-          <div class='example-container'>
-            <button class='icon-button' aria-pressed='false'>
-              <Heart width={32} class='heart-icon' role='img' aria-label='Favorite' />
-              <HeartFilled width={32} class='heart-filled-icon' role='img' aria-label='Favorite' />
+          <div class="example-container">
+            <button type="button" class="icon-button" aria-pressed="false">
+              <Heart width={32} class="heart-icon" role="img" aria-label="Favorite" />
+              <HeartFilled width={32} class="heart-filled-icon" role="img" aria-label="Favorite" />
             </button>
           </div>
-          <div class='example-container'>
-            <button class='icon-button' aria-pressed='false'>
-              <Heart width={32} class='heart-icon' />
-              <HeartFilled width={32} class='heart-filled-icon' />
+          <div class="example-container">
+            <button type="button" class="icon-button" aria-pressed="false">
+              <Heart width={32} class="heart-icon" />
+              <HeartFilled width={32} class="heart-filled-icon" />
             </button>
           </div>
         </section>
       </section>
 
-      <section aria-labelledby='aria-techniques' class='grid w-full place-items-start gap-4'>
-        <h2 id='aria-techniques' class='text-2xl font-bold sm:text-3xl'>
+      <section aria-labelledby="aria-techniques" class="grid w-full place-items-start gap-4">
+        <h2 id="aria-techniques" class="text-2xl font-bold sm:text-3xl">
           Label in Name and Speech Recognition
         </h2>
 
-        <section class='example grid w-full gap-4'>
+        <section class="example grid w-full gap-4">
           <h3>Wrong Implementation</h3>
-          <div class='example-container grid gap-4'>
-            <Image src={cssBook} alt='Modern CSS' width={300} />
-            <button>
-              Add <span class='visually-hidden'>Modern CSS</span> to Cart
+          <div class="example-container grid gap-4">
+            <Image src={cssBook} alt="Modern CSS" width={300} />
+            <button type="button">
+              Add <span class="visually-hidden">Modern CSS</span> to Cart
             </button>
           </div>
         </section>
-        <section class='example grid w-full gap-4'>
+        <section class="example grid w-full gap-4">
           <h3>Correct Implementation</h3>
-          <div class='example-container grid gap-4'>
-            <Image src={cssBook} alt='Modern CSS' width={300} />
-            <button>
-              Add to Cart<span class='visually-hidden'>, Modern CSS</span>
+          <div class="example-container grid gap-4">
+            <Image src={cssBook} alt="Modern CSS" width={300} />
+            <button type="button">
+              Add to Cart<span class="visually-hidden">, Modern CSS</span>
             </button>
           </div>
-          <div class='example-container grid gap-4'>
-            <Image id='css-book-image' src={cssBook} alt='Modern CSS' width={300} />
-            <button id='add-to-cart-button' aria-labelledby='add-to-cart-button css-book-image'>
+          <div class="example-container grid gap-4">
+            <Image id="css-book-image" src={cssBook} alt="Modern CSS" width={300} />
+            <button
+              type="button"
+              id="add-to-cart-button"
+              aria-labelledby="add-to-cart-button css-book-image"
+            >
               Add to Cart
             </button>
           </div>
@@ -282,205 +288,205 @@ import cssBook from '@assets/modern-css-book.jpg'
 </Layout>
 
 <style is:global>
-  @reference '../styles/reset.css';
+@reference "../styles/reset.css";
 
-  h1 {
-    @apply text-5xl sm:text-6xl;
+h1 {
+  @apply text-5xl sm:text-6xl;
+}
+
+h2 {
+  @apply text-2xl sm:text-3xl;
+}
+
+h3 {
+  @apply text-xl sm:text-2xl;
+}
+
+h4 {
+  @apply text-lg sm:text-xl;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-bold;
+}
+
+button,
+a,
+input {
+  @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:focus-visible:outline-white;
+}
+
+img {
+  border-radius: 8px;
+}
+
+.example {
+  padding: 1rem;
+  border: 2px solid;
+  border-radius: 8px;
+
+  @apply border-indigo-300;
+}
+
+.example-container {
+  padding: 1rem;
+  border: 2px dashed lightgray;
+  border-radius: 8px;
+}
+
+.box {
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  max-width: max-content;
+
+  @apply border-2 border-indigo-300;
+}
+
+button,
+input[type="submit"] {
+  color: black;
+  padding: 1rem 2rem;
+  max-width: max-content;
+  border-radius: 8px;
+  border: none;
+
+  @apply bg-indigo-300;
+
+  &:disabled {
+    @apply bg-gray-300;
   }
 
-  h2 {
-    @apply text-2xl sm:text-3xl;
-  }
-
-  h3 {
-    @apply text-xl sm:text-2xl;
-  }
-
-  h4 {
-    @apply text-lg sm:text-xl;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply font-bold;
-  }
-
-  button,
-  a,
-  input {
-    @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:focus-visible:outline-white;
-  }
-
-  img {
-    border-radius: 8px;
-  }
-
-  .example {
-    padding: 1rem;
-    border: 2px solid;
-    border-radius: 8px;
-
-    @apply border-indigo-300;
-  }
-
-  .example-container {
-    padding: 1rem;
-    border: 2px dashed lightgray;
-    border-radius: 8px;
-  }
-
-  .box {
-    color: white;
-    text-align: center;
-    padding: 1rem;
-    max-width: max-content;
-
-    @apply border-2 border-indigo-300;
-  }
-
-  button,
-  input[type='submit'] {
-    color: black;
-    padding: 1rem 2rem;
-    max-width: max-content;
-    border-radius: 8px;
-    border: none;
-
-    @apply bg-indigo-300;
-
-    &:disabled {
-      @apply bg-gray-300;
-    }
-
-    &[type='submit'] {
-      padding: 0.5rem 1rem;
-    }
-  }
-
-  a {
-    @apply underline decoration-indigo-600 underline-offset-2 hover:decoration-indigo-800 hover:decoration-4 dark:decoration-indigo-300 dark:hover:decoration-indigo-200;
-  }
-
-  input {
+  &[type="submit"] {
     padding: 0.5rem 1rem;
-    border-radius: 8px;
-    border: 2px solid;
-    border-color: lightgray;
-
-    @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:focus-visible:outline-white;
   }
+}
 
-  fieldset {
-    display: grid;
-    gap: 16px;
-    min-inline-size: min-content;
-    margin-inline: 2px;
-    border-width: 2px;
-    border-style: groove;
-    border-color: lightgray;
-    border-image: initial;
-    padding-block: 0.35em 0.625em;
-    padding-inline: 0.75em;
-    border-radius: 8px;
+a {
+  @apply underline decoration-indigo-600 underline-offset-2 hover:decoration-indigo-800 hover:decoration-4 dark:decoration-indigo-300 dark:hover:decoration-indigo-200;
+}
+
+input {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 2px solid;
+  border-color: lightgray;
+
+  @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:focus-visible:outline-white;
+}
+
+fieldset {
+  display: grid;
+  gap: 16px;
+  min-inline-size: min-content;
+  margin-inline: 2px;
+  border-width: 2px;
+  border-style: groove;
+  border-color: lightgray;
+  border-image: initial;
+  padding-block: 0.35em 0.625em;
+  padding-inline: 0.75em;
+  border-radius: 8px;
+}
+
+label {
+  margin-right: 16px;
+  font-weight: bold;
+}
+
+.external-link-text {
+  &:after {
+    content: " (Opens in new window)";
   }
+}
 
-  label {
-    margin-right: 16px;
-    font-weight: bold;
+.external-link-emoji {
+  &:after {
+    content: " 🔗" / "";
+    margin-left: 4px;
   }
+}
 
-  .external-link-text {
-    &:after {
-      content: ' (Opens in new window)';
-    }
-  }
+.nav {
+  display: flex;
+  gap: 16px;
 
-  .external-link-emoji {
-    &:after {
-      content: ' 🔗' / '';
-      margin-left: 4px;
-    }
-  }
-
-  .nav {
+  ul {
     display: flex;
-    gap: 16px;
 
-    ul {
-      display: flex;
-
-      li:not(:last-of-type)::after {
-        content: '/' / '';
-        margin-inline: 8px;
-        color: #a5b4fc;
-      }
+    li:not(:last-of-type)::after {
+      content: "/" / "";
+      margin-inline: 8px;
+      color: #a5b4fc;
     }
   }
+}
 
-  .icon-button {
-    gap: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.icon-button {
+  gap: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-    &[aria-pressed='false'] .heart-filled-icon {
-      display: none;
-    }
-
-    &[aria-pressed='true'] {
-      font-weight: bold;
-
-      .heart-icon {
-        display: none;
-      }
-    }
-  }
-
-  /* Different hiding techniques */
-  .opacity-hidden {
-    opacity: 0;
-  }
-
-  .clip-hidden {
-    clip-path: inset(100%);
-  }
-
-  .position-hidden {
-    position: absolute;
-    top: -9999px;
-  }
-
-  .visibility-hidden {
-    visibility: hidden;
-  }
-
-  .display-hidden {
+  &[aria-pressed="false"] .heart-filled-icon {
     display: none;
   }
 
-  .visually-hidden:not(:focus):not(:active) {
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    clip-path: inset(50%);
-    position: absolute;
-    white-space: nowrap;
+  &[aria-pressed="true"] {
+    font-weight: bold;
+
+    .heart-icon {
+      display: none;
+    }
   }
+}
+
+/* Different hiding techniques */
+.opacity-hidden {
+  opacity: 0;
+}
+
+.clip-hidden {
+  clip-path: inset(100%);
+}
+
+.position-hidden {
+  position: absolute;
+  top: -9999px;
+}
+
+.visibility-hidden {
+  visibility: hidden;
+}
+
+.display-hidden {
+  display: none;
+}
+
+.visually-hidden:not(:focus):not(:active) {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  position: absolute;
+  white-space: nowrap;
+}
 </style>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    // Handle favorite button toggle
-    const favoriteButtons = document.querySelectorAll('.icon-button')
-    favoriteButtons.forEach((button) => {
-      button.addEventListener('click', (e) => {
-        e.stopPropagation() // Prevent the alert from firing for this button
-        const isPressed = button.getAttribute('aria-pressed') === 'true'
-        button.setAttribute('aria-pressed', isPressed ? 'false' : 'true')
-      })
+document.addEventListener('DOMContentLoaded', () => {
+  // Handle favorite button toggle
+  const favoriteButtons = document.querySelectorAll('.icon-button')
+  favoriteButtons.forEach((button) => {
+    button.addEventListener('click', (e) => {
+      e.stopPropagation() // Prevent the alert from firing for this button
+      const isPressed = button.getAttribute('aria-pressed') === 'true'
+      button.setAttribute('aria-pressed', isPressed ? 'false' : 'true')
     })
   })
+})
 </script>

@@ -3,8 +3,8 @@ import Layout from '@layouts/Layout.astro'
 ---
 
 <Layout
-  title='Semantic HTML Examples'
-  description='This is a page that demonstrates the use of semantic HTML elements.'
+  title="Semantic HTML Examples"
+  description="This is a page that demonstrates the use of semantic HTML elements."
 >
   <main>
     <h1>Semantic HTML Examples</h1>
@@ -21,7 +21,7 @@ import Layout from '@layouts/Layout.astro'
       </section>
       <section>
         <h3>List without list style</h3>
-        <ul class='list-style-none'>
+        <ul class="list-style-none">
           <li>Item 1</li>
           <li>Item 2</li>
           <li>Item 3</li>
@@ -31,57 +31,63 @@ import Layout from '@layouts/Layout.astro'
         <h3>Display and visibility</h3>
 
         <p>Regular button</p>
-        <div class='border-2 border-indigo-600 p-4'>
+        <div class="border-2 border-indigo-600 p-4">
           <button
-            class='rounded-sm bg-slate-200 px-4 py-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600'
+            type="button"
+            class="rounded-sm bg-slate-200 px-4 py-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
           >
             Click me
           </button>
         </div>
 
         <p>Button with hidden attribute</p>
-        <div class='border-2 border-indigo-600 p-4'>
+        <div class="border-2 border-indigo-600 p-4">
           <button
+            type="button"
             hidden
-            class='rounded-sm bg-slate-200 px-4 py-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600'
+            class="rounded-sm bg-slate-200 px-4 py-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
           >
             Click me
           </button>
         </div>
 
         <p>Button with visibility: hidden</p>
-        <div class='border-2 border-indigo-600 p-4'>
+        <div class="border-2 border-indigo-600 p-4">
           <button
-            class='rounded-sm bg-slate-200 px-4 py-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600'
-            style='visibility: hidden;'
+            type="button"
+            class="rounded-sm bg-slate-200 px-4 py-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
+            style="visibility: hidden;"
           >
             Click me
           </button>
         </div>
 
         <p>Button with display: none</p>
-        <div class='border-2 border-indigo-600 p-4'>
+        <div class="border-2 border-indigo-600 p-4">
           <button
-            class='rounded-sm bg-slate-200 px-4 py-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600'
-            style='display: none;'
+            type="button"
+            class="rounded-sm bg-slate-200 px-4 py-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
+            style="display: none;"
           >
             Click me
           </button>
         </div>
 
         <p>Button with opacity: 0</p>
-        <div class='border-2 border-indigo-600 p-4'>
+        <div class="border-2 border-indigo-600 p-4">
           <button
-            class='rounded-sm bg-slate-200 px-4 py-3 text-gray-800 opacity-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 focus-visible:opacity-100'
+            type="button"
+            class="rounded-sm bg-slate-200 px-4 py-3 text-gray-800 opacity-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 focus-visible:opacity-100"
           >
             Click me
           </button>
         </div>
 
         <p>Button with screen reader only hiding technique</p>
-        <div class='border-2 border-indigo-600 p-4'>
+        <div class="border-2 border-indigo-600 p-4">
           <button
-            class='sr-only rounded-sm bg-slate-200 px-4 py-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 focus-visible:not-sr-only focus-visible:px-4 focus-visible:py-3'
+            type="button"
+            class="sr-only rounded-sm bg-slate-200 px-4 py-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 focus-visible:not-sr-only focus-visible:px-4 focus-visible:py-3"
           >
             Click me
           </button>
@@ -92,55 +98,50 @@ import Layout from '@layouts/Layout.astro'
 </Layout>
 
 <style>
-  @reference '../styles/reset.css';
+@reference "../styles/reset.css";
 
-  main {
-    @apply mx-auto grid w-11/12 max-w-4xl gap-10 py-8 text-base sm:text-lg;
-  }
+main {
+  @apply mx-auto grid w-11/12 max-w-4xl gap-10 py-8 text-base sm:text-lg;
+}
 
-  section {
-    @apply grid gap-4;
-  }
+section {
+  @apply grid gap-4;
+}
 
-  h1 {
-    @apply text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300;
-  }
+h1 {
+  @apply text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300;
+}
 
-  h2 {
-    @apply text-2xl font-bold sm:text-3xl;
-  }
+h2 {
+  @apply text-2xl font-bold sm:text-3xl;
+}
 
-  h3 {
-    @apply text-xl font-bold sm:text-2xl;
-  }
+h3 {
+  @apply text-xl font-bold sm:text-2xl;
+}
 
-  p {
-    @apply text-xl sm:text-2xl;
-  }
+p {
+  @apply text-xl sm:text-2xl;
+}
 
-  ul {
-    @apply list-inside list-disc;
-  }
+ul {
+  @apply list-inside list-disc;
+}
 
-  ul.list-style-none {
-    @apply list-none;
-  }
+ul.list-style-none {
+  @apply list-none;
+}
 </style>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const buttons = document.querySelectorAll('button')
-    buttons.forEach((button) => {
-      // Get button label - try textContent first, then innerText, then aria-label
-      const buttonLabel =
-        button.textContent?.trim() ||
-        button.innerText?.trim() ||
-        button.getAttribute('aria-label') ||
-        'Button'
-      
-      button.addEventListener('click', () => {
-        alert(`Clicked: ${buttonLabel}`)
-      })
+document.addEventListener('DOMContentLoaded', () => {
+  const buttons = document.querySelectorAll('button')
+  buttons.forEach((button) => {
+    const buttonLabel = button.textContent?.trim() || button.getAttribute('aria-label') || 'Button'
+
+    button.addEventListener('click', () => {
+      alert(`Clicked: ${buttonLabel}`)
     })
   })
+})
 </script>

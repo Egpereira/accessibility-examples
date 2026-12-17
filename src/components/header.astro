@@ -18,7 +18,7 @@ const isHomePage = pathname === '/' || pathname === '/pt-br' || pathname === '/p
 const languageSwitchLabel = currentLocale === 'en' ? 'Switch language' : 'Trocar de idioma'
 ---
 
-<header class='flex items-center justify-between p-5 text-lg'>
+<header class="flex items-center justify-between p-5 text-lg">
   {!isHomePage && (
     <a
       href={homeUrl}
@@ -27,14 +27,14 @@ const languageSwitchLabel = currentLocale === 'en' ? 'Switch language' : 'Trocar
       {homeLabel}
     </a>
   )}
-  <nav aria-labelledby='language-selector' class='flex gap-4 ml-auto'>
-    <p id='language-selector' aria-hidden='true' class='sr-only'>{languageSwitchLabel}</p>
-    <ul aria-labelledby='language-selector' class='contents'>
+  <nav aria-labelledby="language-selector" class="flex gap-4 ml-auto">
+    <p id="language-selector" aria-hidden="true" class="sr-only">{languageSwitchLabel}</p>
+    <ul aria-labelledby="language-selector" class="contents">
       <li>
         <LanguageLink
           href={englishCurrentPath}
-          abbreviation='en'
-          lang='en'
+          abbreviation="en"
+          lang="en"
           description={englishPath ? 'English' : 'English, home page'}
           isCurrent={currentLocale === 'en'}
         />
@@ -42,9 +42,11 @@ const languageSwitchLabel = currentLocale === 'en' ? 'Switch language' : 'Trocar
       <li>
         <LanguageLink
           href={portugueseCurrentPath}
-          abbreviation='pt-br'
-          lang='pt-BR'
-          description={portuguesePath ? 'Português Brasileiro' : 'Português Brasileiro, página inicial'}
+          abbreviation="pt-br"
+          lang="pt-BR"
+          description={portuguesePath
+            ? 'Português Brasileiro'
+            : 'Português Brasileiro, página inicial'}
           isCurrent={currentLocale === 'pt-br'}
         />
       </li>

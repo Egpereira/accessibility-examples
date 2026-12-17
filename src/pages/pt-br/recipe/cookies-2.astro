@@ -1,67 +1,65 @@
 ---
 import { Image } from 'astro:assets'
-
-import Layout from '@layouts/Layout.astro'
 import cookies from '@assets/cookies.jpg'
-
 import { InaccessibleStarRating } from '@components/inaccessible-star-rating'
+import Layout from '@layouts/Layout.astro'
 ---
 
 <Layout
-  title='Exemplo de blog de receitas'
-  description='Uma página de exemplo destinada a demonstrar práticas não recomendadas em termos de acessibilidade.'
+  title="Exemplo de blog de receitas"
+  description="Uma página de exemplo destinada a demonstrar práticas não recomendadas em termos de acessibilidade."
 >
-  <div class='bg mx-auto grid max-w-3xl gap-8 px-5 py-8 text-base sm:text-lg'>
-    <div class='grid gap-4'>
-      <span class='text-3xl font-bold sm:text-4xl'>Deliciosos Cookies com Gotas de Chocolate</span>
-      <Image src={cookies} width={728} alt='imagem' class='rounded-lg shadow-lg' loading='eager' />
-      <InaccessibleStarRating legend='Avalie esta receita' client:load />
+  <div class="bg mx-auto grid max-w-3xl gap-8 px-5 py-8 text-base sm:text-lg">
+    <div class="grid gap-4">
+      <span class="text-3xl font-bold sm:text-4xl">Deliciosos Cookies com Gotas de Chocolate</span>
+      <Image src={cookies} width={728} alt="imagem" class="rounded-lg shadow-lg" loading="eager" />
+      <InaccessibleStarRating legend="Avalie esta receita" client:load />
     </div>
-    <div class='grid gap-4'>
-      <span class='text-2xl font-bold sm:text-3xl'>Ingredientes</span>
-      <div class='grid gap-2 text-pretty'>
-        <span class='list-item list-inside'>2 1/4 xícaras (280g) de farinha de trigo</span>
-        <span class='list-item list-inside'>1 colher de chá de bicarbonato de sódio</span>
-        <span class='list-item list-inside'>1 colher de chá de sal</span>
-        <span class='list-item list-inside'>1 xícara (230g) de manteiga sem sal, amolecida</span>
-        <span class='list-item list-inside'>3/4 xícara (150g) de açúcar granulado</span>
-        <span class='list-item list-inside'>3/4 xícara (165g) de açúcar mascavo</span>
-        <span class='list-item list-inside'>2 ovos grandes</span>
-        <span class='list-item list-inside'>2 colheres de chá de extrato de baunilha</span>
-        <span class='list-item list-inside'>
+    <div class="grid gap-4">
+      <span class="text-2xl font-bold sm:text-3xl">Ingredientes</span>
+      <div class="grid gap-2 text-pretty">
+        <span class="list-item list-inside">2 1/4 xícaras (280g) de farinha de trigo</span>
+        <span class="list-item list-inside">1 colher de chá de bicarbonato de sódio</span>
+        <span class="list-item list-inside">1 colher de chá de sal</span>
+        <span class="list-item list-inside">1 xícara (230g) de manteiga sem sal, amolecida</span>
+        <span class="list-item list-inside">3/4 xícara (150g) de açúcar granulado</span>
+        <span class="list-item list-inside">3/4 xícara (165g) de açúcar mascavo</span>
+        <span class="list-item list-inside">2 ovos grandes</span>
+        <span class="list-item list-inside">2 colheres de chá de extrato de baunilha</span>
+        <span class="list-item list-inside">
           2 xícaras (340g) de gotas de chocolate meio amargo
         </span>
       </div>
     </div>
-    <div class='grid gap-4'>
-      <span class='text-2xl font-bold sm:text-3xl'>Instruções</span>
-      <div class='grid gap-2 text-pretty'>
-        <span class='list-item list-inside list-decimal'>
+    <div class="grid gap-4">
+      <span class="text-2xl font-bold sm:text-3xl">Instruções</span>
+      <div class="grid gap-2 text-pretty">
+        <span class="list-item list-inside list-decimal">
           Pré-aqueça o forno a 190°C. Forre as assadeiras com papel manteiga.
         </span>
-        <span class='list-item list-inside list-decimal'>
+        <span class="list-item list-inside list-decimal">
           Em uma tigela, misture a farinha, o bicarbonato e o sal.
         </span>
-        <span class='list-item list-inside list-decimal'>
+        <span class="list-item list-inside list-decimal">
           Em uma tigela grande, bata a manteiga, o açúcar granulado e o açúcar mascavo até ficar
           leve e fofo.
         </span>
-        <span class='list-item list-inside list-decimal'>
+        <span class="list-item list-inside list-decimal">
           Adicione os ovos, um de cada vez, batendo bem, depois misture a baunilha.
         </span>
-        <span class='list-item list-inside list-decimal'>
+        <span class="list-item list-inside list-decimal">
           Gradualmente, incorpore os ingredientes secos até que estejam bem misturados.
         </span>
-        <span class='list-item list-inside list-decimal'>
+        <span class="list-item list-inside list-decimal">
           Adicione as gotas de chocolate e misture.
         </span>
-        <span class='list-item list-inside list-decimal'>
+        <span class="list-item list-inside list-decimal">
           Coloque colheradas arredondadas da massa nas assadeiras preparadas.
         </span>
-        <span class='list-item list-inside list-decimal'>
+        <span class="list-item list-inside list-decimal">
           Asse por 9 a 11 minutos ou até dourar.
         </span>
-        <span class='list-item list-inside list-decimal'>
+        <span class="list-item list-inside list-decimal">
           Deixe esfriar nas assadeiras por 5 minutos antes de transferir para uma grade.
         </span>
       </div>
@@ -70,15 +68,15 @@ import { InaccessibleStarRating } from '@components/inaccessible-star-rating'
 </Layout>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const clickableDiv = document.getElementById('clickable-div')
-    if (clickableDiv) {
-      clickableDiv.addEventListener('click', () => {
-        const href = clickableDiv.getAttribute('data-href')
-        if (href) {
-          window.location.href = href
-        }
-      })
-    }
-  })
+document.addEventListener('DOMContentLoaded', () => {
+  const clickableDiv = document.getElementById('clickable-div')
+  if (clickableDiv) {
+    clickableDiv.addEventListener('click', () => {
+      const href = clickableDiv.getAttribute('data-href')
+      if (href) {
+        window.location.href = href
+      }
+    })
+  }
+})
 </script>

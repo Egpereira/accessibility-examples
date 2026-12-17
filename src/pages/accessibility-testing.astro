@@ -3,86 +3,105 @@ import Layout from '@layouts/Layout.astro'
 ---
 
 <Layout
-  title='Accessibility Testing Demo'
-  description='A demo page with intentional accessibility issues for testing and learning purposes.'
+  title="Accessibility Testing Demo"
+  description="A demo page with intentional accessibility issues for testing and learning purposes."
 >
-  <main class='py-8 text-base sm:text-lg'>
-    <div class='mx-auto grid w-11/12 max-w-4xl gap-10'>
-      <h1 class='text-indigo-800 dark:text-indigo-300'>Accessibility Testing Demo Page</h1>
-      <p class='text-xl sm:text-2xl'>
-        This page contains intentional accessibility issues to demonstrate common problems and how to detect them.
-        Use automated tools, manual testing, and assistive technologies to identify the issues.
+  <main class="py-8 text-base sm:text-lg">
+    <div class="mx-auto grid w-11/12 max-w-4xl gap-10">
+      <h1 class="text-indigo-800 dark:text-indigo-300">Accessibility Testing Demo Page</h1>
+      <p class="text-xl sm:text-2xl">
+        This page contains intentional accessibility issues to demonstrate common problems and how
+        to detect them. Use automated tools, manual testing, and assistive technologies to identify
+        the issues.
       </p>
 
       <!-- Issue 1: Low contrast -->
-      <section aria-labelledby='low-contrast' class='grid w-full place-items-start gap-4'>
-        <h2 id='low-contrast' class='text-2xl font-bold sm:text-3xl'>Issue 1: Low Contrast Text</h2>
-        <div class='example-container'>
-          <p class='low-contrast'>
+      <section aria-labelledby="low-contrast" class="grid w-full place-items-start gap-4">
+        <h2 id="low-contrast" class="text-2xl font-bold sm:text-3xl">Issue 1: Low Contrast Text</h2>
+        <div class="example-container">
+          <p class="low-contrast">
             This text has low contrast and is hard to read for people with low vision.
           </p>
         </div>
       </section>
 
       <!-- Issue 2: Missing alt text -->
-      <section aria-labelledby='missing-alt' class='grid w-full place-items-start gap-4'>
-        <h2 id='missing-alt' class='text-2xl font-bold sm:text-3xl'>Issue 2: Images Without Alt Text</h2>
-        <div class='example-container grid gap-4'>
-          <img src='https://placecats.com/300/200' width={300} height={200} />
-          <img src='https://placecats.com/300/200' alt='' width={300} height={200} />
-          <img src='https://placecats.com/300/200' alt='image' width={300} height={200} />
-          <img src='https://placecats.com/300/200' alt='some image' width={300} height={200} />
+      <section aria-labelledby="missing-alt" class="grid w-full place-items-start gap-4">
+        <h2 id="missing-alt" class="text-2xl font-bold sm:text-3xl">
+          Issue 2: Images Without Alt Text
+        </h2>
+        <div class="example-container grid gap-4">
+          {/* biome-ignore lint/a11y/useAltText: intentional: Issue 2 shows an image with no alt attribute */}
+          <img src="https://placecats.com/300/200" width={300} height={200}>
+          <img src="https://placecats.com/300/200" alt="" width={300} height={200}>
+          {/* biome-ignore lint/a11y/noRedundantAlt: intentional: Issue 2 shows alt text that only says "image" */}
+          <img src="https://placecats.com/300/200" alt="image" width={300} height={200}>
+          {/* biome-ignore lint/a11y/noRedundantAlt: intentional: Issue 2 shows alt text that only says "image" */}
+          <img src="https://placecats.com/300/200" alt="some image" width={300} height={200}>
         </div>
       </section>
 
       <!-- Issue 3: Empty links -->
-      <section aria-labelledby='empty-links' class='grid w-full place-items-start gap-4'>
-        <h2 id='empty-links' class='text-2xl font-bold sm:text-3xl'>Issue 3: Empty Links</h2>
-        <div class='example-container'>
-          <a href='#'>
-            <img src='https://placecats.com/100/100' width={100} height={100} />
+      <section aria-labelledby="empty-links" class="grid w-full place-items-start gap-4">
+        <h2 id="empty-links" class="text-2xl font-bold sm:text-3xl">Issue 3: Empty Links</h2>
+        <div class="example-container">
+          {/* biome-ignore lint/a11y/useValidAnchor: placeholder destination; Issue 3 is about the link having no name */}
+          <a href="#">
+            {/* biome-ignore lint/a11y/useAltText: intentional: Issue 3 shows a link whose only content is an image with no alt, so the link has no name */}
+            <img src="https://placecats.com/100/100" width={100} height={100}>
           </a>
         </div>
       </section>
 
       <!-- Issue 4: Missing form labels -->
-      <section aria-labelledby='missing-labels' class='grid w-full place-items-start gap-4'>
-        <h2 id='missing-labels' class='text-2xl font-bold sm:text-3xl'>Issue 4: Form Without Labels</h2>
-        <div class='example-container'>
+      <section aria-labelledby="missing-labels" class="grid w-full place-items-start gap-4">
+        <h2 id="missing-labels" class="text-2xl font-bold sm:text-3xl">
+          Issue 4: Form Without Labels
+        </h2>
+        <div class="example-container">
           <form>
+            {/* biome-ignore lint/a11y/noLabelWithoutControl: intentional: Issue 4 shows labels not tied to their inputs */}
             <label>Name:</label>
-            <input type='text' />
+            <input type="text">
+            {/* biome-ignore lint/a11y/noLabelWithoutControl: intentional: Issue 4 shows labels not tied to their inputs */}
             <label>Email:</label>
-            <input type='email' />
+            <input type="email">
+            {/* biome-ignore lint/a11y/noLabelWithoutControl: intentional: Issue 4 shows labels not tied to their inputs */}
             <label>Password:</label>
-            <input type='password' placeholder='Password' />
-            <button type='submit'>Submit</button>
+            <input type="password" placeholder="Password">
+            <button type="submit">Submit</button>
           </form>
         </div>
       </section>
 
       <!-- Issue 5: Empty buttons -->
-      <section aria-labelledby='empty-buttons' class='grid w-full place-items-start gap-4'>
-        <h2 id='empty-buttons' class='text-2xl font-bold sm:text-3xl'>Issue 5: Empty Buttons</h2>
-        <div class='example-container'>
-          <button><span aria-hidden='true'>×</span></button>
+      <section aria-labelledby="empty-buttons" class="grid w-full place-items-start gap-4">
+        <h2 id="empty-buttons" class="text-2xl font-bold sm:text-3xl">Issue 5: Empty Buttons</h2>
+        <div class="example-container">
+          <button type="button"><span aria-hidden="true">×</span></button>
         </div>
       </section>
 
       <!-- Issue 6: Generic link text -->
-      <section aria-labelledby='generic-links' class='grid w-full place-items-start gap-4'>
-        <h2 id='generic-links' class='text-2xl font-bold sm:text-3xl'>Issue 6: Generic Link Text</h2>
-        <div class='example-container grid gap-4'>
-          <p>To learn more about our services, <a href='#' class='bad-link'>click here</a>.</p>
-          <p>Read our latest blog post. <a href='#'>Read more</a>.</p>
+      <section aria-labelledby="generic-links" class="grid w-full place-items-start gap-4">
+        <h2 id="generic-links" class="text-2xl font-bold sm:text-3xl">
+          Issue 6: Generic Link Text
+        </h2>
+        <div class="example-container grid gap-4">
+          {/* biome-ignore lint/a11y/noAmbiguousAnchorText lint/a11y/useValidAnchor: intentional: Issue 6 shows generic link text; the destination is a placeholder */}
+          <p>To learn more about our services, <a href="#" class="bad-link">click here</a>.</p>
+          {/* biome-ignore lint/a11y/useValidAnchor: placeholder destination; Issue 6 is about the link text */}
+          <p>Read our latest blog post. <a href="#">Read more</a>.</p>
         </div>
       </section>
 
       <!-- Heading order issues -->
-      <section aria-labelledby='heading-order' class='grid w-full place-items-start gap-4'>
-        <h2 id='heading-order' class='text-2xl font-bold sm:text-3xl'>Issue 7: Heading Order Problems</h2>
-        <div class='example-container grid gap-4'>
-          <h4 class='text-xl sm:text-2xl font-bold'>This is an H4 (skipped H3!)</h4>
+      <section aria-labelledby="heading-order" class="grid w-full place-items-start gap-4">
+        <h2 id="heading-order" class="text-2xl font-bold sm:text-3xl">
+          Issue 7: Heading Order Problems
+        </h2>
+        <div class="example-container grid gap-4">
+          <h4 class="text-xl sm:text-2xl font-bold">This is an H4 (skipped H3!)</h4>
           <p>Content here.</p>
           <h3>This H3 Comes After H4</h3>
           <p>Wrong order!</p>
@@ -90,24 +109,27 @@ import Layout from '@layouts/Layout.astro'
       </section>
 
       <!-- Invisible focus issue -->
-      <section aria-labelledby='invisible-focus' class='grid w-full place-items-start gap-4'>
-        <h2 id='invisible-focus' class='text-2xl font-bold sm:text-3xl'>Issue 8: Invisible Focus Indicator</h2>
-        <div class='example-container'>
-          <button class='no-focus'>Button with no focus indicator</button>
+      <section aria-labelledby="invisible-focus" class="grid w-full place-items-start gap-4">
+        <h2 id="invisible-focus" class="text-2xl font-bold sm:text-3xl">
+          Issue 8: Invisible Focus Indicator
+        </h2>
+        <div class="example-container">
+          <button type="button" class="no-focus">Button with no focus indicator</button>
         </div>
       </section>
 
       <!-- Good examples for contrast -->
-      <section aria-labelledby='good-examples' class='grid w-full place-items-start gap-4'>
-        <h2 id='good-examples' class='text-2xl font-bold sm:text-3xl'>Good Examples</h2>
-        <div class='example-container grid gap-4'>
+      <section aria-labelledby="good-examples" class="grid w-full place-items-start gap-4">
+        <h2 id="good-examples" class="text-2xl font-bold sm:text-3xl">Good Examples</h2>
+        <div class="example-container grid gap-4">
           <p>This text has good contrast.</p>
-          <div class='grid gap-2'>
-            <label for='good-input'>Name (with label):</label>
-            <input type='text' id='good-input' />
+          <div class="grid gap-2">
+            <label for="good-input">Name (with label):</label>
+            <input type="text" id="good-input">
           </div>
-          <button>Button with Text</button>
-          <a href='#'>Descriptive Link Text</a>
+          <button type="button">Button with Text</button>
+          {/* biome-ignore lint/a11y/useValidAnchor: placeholder destination; the good example is about the link text */}
+          <a href="#">Descriptive Link Text</a>
         </div>
       </section>
     </div>
@@ -115,113 +137,107 @@ import Layout from '@layouts/Layout.astro'
 </Layout>
 
 <style is:global>
-  @reference '../styles/reset.css';
+@reference "../styles/reset.css";
 
-  h1 {
-    @apply text-5xl sm:text-6xl;
-  }
+h1 {
+  @apply text-5xl sm:text-6xl;
+}
 
-  h2 {
-    @apply text-2xl sm:text-3xl;
-  }
+h2 {
+  @apply text-2xl sm:text-3xl;
+}
 
-  h3 {
-    @apply text-xl sm:text-2xl;
-  }
+h3 {
+  @apply text-xl sm:text-2xl;
+}
 
-  h1,
-  h2,
-  h3 {
-    @apply font-bold;
-  }
+h1,
+h2,
+h3 {
+  @apply font-bold;
+}
 
-  button,
-  a,
-  input {
-    @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:focus-visible:outline-white;
-  }
+button,
+a,
+input {
+  @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:focus-visible:outline-white;
+}
 
-  img {
-    border-radius: 8px;
-  }
+img {
+  border-radius: 8px;
+}
 
-  .example-container {
-    padding: 1rem;
-    border: 2px dashed lightgray;
-    border-radius: 8px;
-  }
+.example-container {
+  padding: 1rem;
+  border: 2px dashed lightgray;
+  border-radius: 8px;
+}
 
-  /* Low contrast text - intentional accessibility issue */
-  .low-contrast {
-    color: #999;
-    background: #fff;
-  }
+/* Low contrast text - intentional accessibility issue */
+.low-contrast {
+  color: #999;
+  background: #fff;
+}
 
-  /* Link with only color difference - intentional accessibility issue */
-  .bad-link {
-    text-decoration: none;
+/* Link with only color difference - intentional accessibility issue */
+.bad-link {
+  text-decoration: none;
 
-    @apply text-indigo-300;
-  }
+  @apply text-indigo-300;
+}
 
-  button {
-    color: black;
-    padding: 0.5rem 1rem;
-    max-width: max-content;
-    border-radius: 8px;
-    border: none;
+button {
+  color: black;
+  padding: 0.5rem 1rem;
+  max-width: max-content;
+  border-radius: 8px;
+  border: none;
 
-    @apply bg-indigo-300;
-  }
+  @apply bg-indigo-300;
+}
 
-  /* Invisible focus - intentional accessibility issue */
-  .no-focus:focus {
-    outline: none;
-  }
+/* Invisible focus - intentional accessibility issue */
+.no-focus:focus {
+  outline: none;
+}
 
-  a {
-    @apply underline decoration-indigo-600 underline-offset-2 hover:decoration-indigo-800 hover:decoration-4 dark:decoration-indigo-300 dark:hover:decoration-indigo-200;
-  }
+a {
+  @apply underline decoration-indigo-600 underline-offset-2 hover:decoration-indigo-800 hover:decoration-4 dark:decoration-indigo-300 dark:hover:decoration-indigo-200;
+}
 
-  input {
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    border: 2px solid;
-    border-color: lightgray;
+input {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 2px solid;
+  border-color: lightgray;
 
-    @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:focus-visible:outline-white;
-  }
+  @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black dark:focus-visible:outline-white;
+}
 
-  form {
-    display: grid;
-    gap: 1rem;
-  }
+form {
+  display: grid;
+  gap: 1rem;
+}
 
-  label {
-    margin-right: 16px;
-    font-weight: bold;
-  }
+label {
+  margin-right: 16px;
+  font-weight: bold;
+}
 </style>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const buttons = document.querySelectorAll('button')
-    buttons.forEach((button) => {
-      // Get button label - try textContent first, then innerText, then aria-label
-      const buttonLabel =
-        button.textContent?.trim() ||
-        button.innerText?.trim() ||
-        button.getAttribute('aria-label') ||
-        'Button'
-      
-      button.addEventListener('click', (e) => {
-        // Prevent form submission for submit buttons
-        if (button.type === 'submit') {
-          e.preventDefault()
-        }
-        alert(`Clicked: ${buttonLabel}`)
-      })
+document.addEventListener('DOMContentLoaded', () => {
+  const buttons = document.querySelectorAll('button')
+  buttons.forEach((button) => {
+    const buttonLabel = button.textContent?.trim() || button.getAttribute('aria-label') || 'Button'
+
+    button.addEventListener('click', (e) => {
+      // Prevent form submission for submit buttons
+      if (button.type === 'submit') {
+        e.preventDefault()
+      }
+      alert(`Clicked: ${buttonLabel}`)
     })
   })
+})
 </script>
-
