@@ -25,12 +25,12 @@ const h = t.headings
   <main>
     <div class="grid gap-10">
       <h1 class="text-indigo-800 dark:text-indigo-300">{t.title}</h1>
-      <p class="text-xl sm:text-2xl">
+      <p class="text-lead">
         {t.intro}
       </p>
 
       <section aria-labelledby="html-techniques" class="grid w-full place-items-start gap-4">
-        <h2 id="html-techniques" class="text-2xl font-bold sm:text-3xl">{h.html}</h2>
+        <h2 id="html-techniques">{h.html}</h2>
 
         <section class="example grid w-full gap-4">
           <h3>{h.fromContent}</h3>
@@ -90,7 +90,7 @@ const h = t.headings
       </section>
 
       <section aria-labelledby="aria-techniques" class="grid w-full place-items-start gap-4">
-        <h2 id="aria-techniques" class="text-2xl font-bold sm:text-3xl">{h.aria}</h2>
+        <h2 id="aria-techniques">{h.aria}</h2>
 
         <section class="example grid w-full gap-4">
           <h3>{h.ariaLabelledby}</h3>
@@ -134,7 +134,7 @@ const h = t.headings
       </section>
 
       <section aria-labelledby="computation" class="grid w-full place-items-start gap-4">
-        <h2 id="computation" class="text-2xl font-bold sm:text-3xl">{h.computation}</h2>
+        <h2 id="computation">{h.computation}</h2>
 
         <section class="example grid w-full gap-4">
           <h3>{h.priority}</h3>
@@ -156,7 +156,7 @@ const h = t.headings
       </section>
 
       <section aria-labelledby="descriptions" class="grid w-full place-items-start gap-4">
-        <h2 id="descriptions" class="text-2xl font-bold sm:text-3xl">{h.descriptions}</h2>
+        <h2 id="descriptions">{h.descriptions}</h2>
 
         <section class="example grid w-full gap-4">
           <h3>{h.ariaDescribedby}</h3>
@@ -187,7 +187,7 @@ const h = t.headings
       </section>
 
       <section aria-labelledby="icon-buttons" class="grid w-full place-items-start gap-4">
-        <h2 id="icon-buttons" class="text-2xl font-bold sm:text-3xl">{h.iconButtons}</h2>
+        <h2 id="icon-buttons">{h.iconButtons}</h2>
 
         <section class="example grid w-full gap-4">
           <h3>{h.visibleLabel}</h3>
@@ -292,7 +292,7 @@ const h = t.headings
       </section>
 
       <section aria-labelledby="label-in-name" class="grid w-full place-items-start gap-4">
-        <h2 id="label-in-name" class="text-2xl font-bold sm:text-3xl">{h.labelInName}</h2>
+        <h2 id="label-in-name">{h.labelInName}</h2>
 
         <section class="example grid w-full gap-4">
           <h3>{h.wrong}</h3>
@@ -335,29 +335,6 @@ const h = t.headings
 
 /* Global so it reaches the example components, but kept to <main> so it leaves the header alone. */
 main {
-  h1 {
-    @apply text-5xl sm:text-6xl;
-  }
-
-  h2 {
-    @apply text-2xl sm:text-3xl;
-  }
-
-  h3 {
-    @apply text-xl sm:text-2xl;
-  }
-
-  h4 {
-    @apply text-lg sm:text-xl;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply font-bold;
-  }
-
   img {
     border-radius: 8px;
   }

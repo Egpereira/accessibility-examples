@@ -21,8 +21,8 @@ const home = localizePath('/', locale)
 <Layout title={t.title} description={t.description} availableIn={availableLocales(linkStrings)}>
   <main data-clicked-label={ui[locale].clicked}>
     <div class="grid gap-10">
-      <h1 class="text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300">{t.title}</h1>
-      <p class="text-xl sm:text-2xl"><RichText html={t.intro} /></p>
+      <h1 class="text-indigo-800 dark:text-indigo-300">{t.title}</h1>
+      <p class="text-lead"><RichText html={t.intro} /></p>
       <BrokenOnPurpose
         locale={locale}
         sections={[

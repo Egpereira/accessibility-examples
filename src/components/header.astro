@@ -19,7 +19,7 @@ const homeUrl = localizePath('/', currentLocale)
 const isHomePage = localizePath(pathname, currentLocale) === homeUrl
 ---
 
-<header class="flex flex-wrap items-center justify-between gap-4 p-5 text-lg">
+<header class="flex flex-wrap items-center justify-between gap-4 p-5">
   {!isHomePage && <HeaderControl href={homeUrl}>{t.home}</HeaderControl>}
   <div class="ml-auto flex flex-wrap items-center gap-2">
     <ThemeToggle />
