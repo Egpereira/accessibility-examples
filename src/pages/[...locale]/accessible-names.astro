@@ -22,8 +22,8 @@ const h = t.headings
   title={t.title}
   description={t.description}
 >
-  <main class="py-8 text-base sm:text-lg">
-    <div class="mx-auto grid w-11/12 max-w-4xl gap-10">
+  <main>
+    <div class="grid gap-10">
       <h1 class="text-indigo-800 dark:text-indigo-300">{t.title}</h1>
       <p class="text-xl sm:text-2xl">
         {t.intro}
@@ -409,7 +409,6 @@ main {
   fieldset {
     display: grid;
     gap: 16px;
-    min-inline-size: min-content;
     margin-inline: 2px;
     border-width: 2px;
     border-style: groove;
@@ -418,6 +417,11 @@ main {
     padding-block: 0.35em 0.625em;
     padding-inline: 0.75em;
     border-radius: 8px;
+  }
+
+  /* A text field is about 20 characters wide by default, too wide for the fieldset at 320px. */
+  fieldset input {
+    min-width: 0;
   }
 
   label {
