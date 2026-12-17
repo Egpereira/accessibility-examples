@@ -45,16 +45,3 @@ const t = translate(cookiesStrings, locale)
     </div>
   </div>
 </Layout>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const clickableDiv = document.getElementById('clickable-div')
-  if (clickableDiv) {
-    clickableDiv.addEventListener('click', () => {
-      const href = clickableDiv.getAttribute('data-href')
-      if (href) {
-        window.location.href = href
-      }
-    })
-  }
-})
-</script>
