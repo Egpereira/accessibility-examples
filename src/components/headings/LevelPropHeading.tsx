@@ -9,7 +9,7 @@ export const LevelPropHeading = ({
   children,
   className = ''
 }: LevelPropHeadingProps) => {
-  const Tag = `h${level}` as keyof JSX.IntrinsicElements
+  const Tag = `h${level}` as const
   return <Tag className={className}>{children}</Tag>
 }
 
