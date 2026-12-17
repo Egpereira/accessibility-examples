@@ -3,13 +3,15 @@ type Props = {
   href: string
   abbreviation: string
   description: string
+  /** BCP 47 tag of the language the link names, so it is read in that language. */
+  lang: string
   isCurrent: boolean
 }
 
-const { href, abbreviation, description, isCurrent } = Astro.props
+const { href, abbreviation, description, lang, isCurrent } = Astro.props
 
 const Wrapper = isCurrent ? 'span' : 'a'
-const props = isCurrent ? {} : { href }
+const props = isCurrent ? { lang } : { href, lang, hreflang: lang }
 ---
 
 <Wrapper
