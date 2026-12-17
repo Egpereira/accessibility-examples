@@ -42,7 +42,7 @@
     {
       // Intentional: these examples show fake links built from a <span> with tabindex="0".
       // A suppression comment can't target the attribute line, so the rule is off here only.
-      "includes": ["src/pages/elements/link.astro", "src/pages/pt-br/elements/link.astro"],
+      "includes": ["src/pages/**/elements/link.astro"],
       "linter": { "rules": { "a11y": { "noNoninteractiveTabindex": "off" } } }
     }
   ],

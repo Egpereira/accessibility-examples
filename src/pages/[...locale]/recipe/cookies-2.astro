@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets'
+import cookies from '@assets/cookies.jpg'
+import { InaccessibleStarRating } from '@components/inaccessible-star-rating'
+import { cookiesStrings } from '@i18n/pages/recipe/cookies'
+import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
+import Layout from '@layouts/Layout.astro'
+
+export const getStaticPaths = () => localeStaticPaths(cookiesStrings)
+
+const { locale } = Astro.props
+const t = translate(cookiesStrings, locale)
+---
+
+<Layout
+  availableIn={availableLocales(cookiesStrings)}
+  title={t.inaccessible.title}
+  description={t.inaccessible.description}
+>
+  <div class="bg mx-auto grid max-w-3xl gap-8 px-5 py-8 text-base sm:text-lg">
+    <div class="grid gap-4">
+      <span class="text-3xl font-bold sm:text-4xl">{t.heading}</span>
+      <Image
+        src={cookies}
+        width={728}
+        alt={t.vagueImageAlt}
+        class="rounded-lg shadow-lg"
+        loading="eager"
+      />
+      <InaccessibleStarRating legend={t.rateRecipe} client:load />
+    </div>
+    <div class="grid gap-4">
+      <span class="text-2xl font-bold sm:text-3xl">{t.ingredientsHeading}</span>
+      <div class="grid gap-2 text-pretty">
+        {t.ingredients.map((item) => <span class='list-item list-inside'>{item}</span>)}
+      </div>
+    </div>
+    <div class="grid gap-4">
+      <span class="text-2xl font-bold sm:text-3xl">{t.instructionsHeading}</span>
+      <div class="grid gap-2 text-pretty">
+        {t.instructions.map((step) => (
+          <span class='list-item list-inside list-decimal'>{step}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+</Layout>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const clickableDiv = document.getElementById('clickable-div')
+  if (clickableDiv) {
+    clickableDiv.addEventListener('click', () => {
+      const href = clickableDiv.getAttribute('data-href')
+      if (href) {
+        window.location.href = href
+      }
+    })
+  }
+})
+</script>

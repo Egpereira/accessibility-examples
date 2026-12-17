@@ -76,9 +76,25 @@ If a hook fails, fix the cause and try again rather than skipping it.
 ## Adding an example
 
 1. **Propose it** with the **New example** issue form: what it teaches, the WCAG success criteria involved, and whether it has an inaccessible counterpart.
-2. **Write the page** in `src/pages/`, using the layout in `src/layouts/Layout.astro`. Group element-level examples under `src/pages/elements/`.
-3. **Add the Portuguese version** at the same path under `src/pages/pt-br/`. The language switcher links to it once it exists; until then it falls back to the Portuguese home page.
-4. **List it** on both home pages (`src/pages/index.astro` and `src/pages/pt-br/index.astro`).
+2. **Write its text** in `src/i18n/pages/`, at the page's path (`elements/link.ts` for `elements/link.astro`). The file exports one dictionary per language, typed so a key missing from one language is a type error:
+
+   ```ts
+   const en = { title: 'Links', intro: 'Links take users to <code>other pages</code>.' }
+   const ptBr: typeof en = { title: 'Links', intro: 'Links levam a <code>outras páginas</code>.' }
+
+   export const linkStrings: Translations<typeof en> = { en, 'pt-br': ptBr }
+   ```
+
+   An example can start in English only (`{ en }`). It is then built only at its English URL, and the language switcher sends Portuguese readers to the Portuguese home page. Text shared by every page, such as the header's, is in `src/i18n/ui.ts`.
+3. **Write the page** in `src/pages/[...locale]/`, with element-level examples under `elements/`. One template serves every language: `/elements/link/` and `/pt-br/elements/link/`.
+
+   ```astro
+   export const getStaticPaths = () => localeStaticPaths(linkStrings)
+   const t = translate(linkStrings, Astro.props.locale)
+   ```
+
+   Pass `availableIn={availableLocales(linkStrings)}` to the layout, and render a string that contains markup with `<RichText html={t.intro} />`.
+4. **List it** in `src/examples.ts`, and add its title and description to the home page's dictionary (`src/i18n/pages/index.ts`).
 5. **Mark what is broken on purpose.** An intentionally inaccessible example will fail Biome's accessibility rules. Put a suppression comment on the line before each such element, naming the rule and the reason:
 
    ```astro
@@ -87,7 +103,15 @@ If a hook fails, fix the cause and try again rather than skipping it.
    ```
 
    Use `{/* */}`, not `<!-- -->`: Astro leaves HTML comments in the published page. Everything that isn't broken on purpose must pass the rules as they are.
+
+   Biome doesn't check markup inside dictionary strings. Keep broken elements in the page where you can; when one has to sit inside a sentence, such as a vague link, say in a comment on that string that it is broken on purpose.
 6. **Check it** with a keyboard and a screen reader, in light and dark mode, before opening the PR.
+
+### Why dictionaries, and not one file per language
+
+In these pages, the example markup is the content, with sentences between the examples. One file per language, such as MDX, would copy that markup into every language, and the copies drift apart. With dictionaries the markup exists once. A sentence keeps its inline markup (`<code>`, `<kbd>`, a link) in a single string, so a translation can move words around it. Code samples are built from dictionary strings in the page's frontmatter, so the text inside them can be translated too (see `elements/headings.astro`).
+
+`RichText` renders its string without escaping it, so it only takes strings from the dictionaries.
 
 ## Keeping docs current
 

@@ -1,29 +1,32 @@
 ---
+import RichText from '@components/rich-text.astro'
+import { customCheckboxStrings } from '@i18n/pages/elements/custom-checkbox'
+import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
 import Layout from '@layouts/Layout.astro'
+
+export const getStaticPaths = () => localeStaticPaths(customCheckboxStrings)
+
+const { locale } = Astro.props
+const t = translate(customCheckboxStrings, locale)
 ---
 
 <Layout
-  title="Custom Checkbox"
-  description="Examples of accessible custom checkbox implementations that work for keyboard users, screen readers, and touch users."
+  availableIn={availableLocales(customCheckboxStrings)}
+  title={t.title}
+  description={t.description}
 >
   <main class="py-16 text-base sm:text-lg">
     <div class="mx-auto grid w-11/12 max-w-4xl gap-10">
-      <h1 class="text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300">
-        Custom Checkbox
-      </h1>
+      <h1 class="text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300">{t.title}</h1>
       <p class="text-xl sm:text-2xl">
-        This custom checkbox is accessible for keyboard users, screen readers, and touch users! The
-        following examples demonstrate how to create an accessible custom checkbox while maintaining
-        all the native functionality.
+        <RichText html={t.intro} />
       </p>
 
       <section
         aria-labelledby="custom-checkbox"
         class="grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600"
       >
-        <h2 id="custom-checkbox" class="text-2xl font-bold sm:text-3xl">
-          Custom Checkbox Examples
-        </h2>
+        <h2 id="custom-checkbox" class="text-2xl font-bold sm:text-3xl">{t.examplesHeading}</h2>
         <div class="grid w-full gap-6">
           <label class="custom-checkbox">
             <input type="checkbox" id="checkbox1">
@@ -39,7 +42,7 @@ import Layout from '@layouts/Layout.astro'
               ></rect>
               <polyline class="checkbox__checkmark" points="7,16 13,22 25,10"></polyline>
             </svg>
-            <span>I accept the terms and conditions</span>
+            <span>{t.acceptTerms}</span>
           </label>
 
           <label class="custom-checkbox">
@@ -56,7 +59,7 @@ import Layout from '@layouts/Layout.astro'
               ></rect>
               <polyline class="checkbox__checkmark" points="7,16 13,22 25,10"></polyline>
             </svg>
-            <span>Send weekly newsletter</span>
+            <span>{t.newsletter}</span>
           </label>
 
           <label class="custom-checkbox">
@@ -73,7 +76,7 @@ import Layout from '@layouts/Layout.astro'
               ></rect>
               <polyline class="checkbox__checkmark" points="7,16 13,22 25,10"></polyline>
             </svg>
-            <span>Disabled option</span>
+            <span>{t.disabledOption}</span>
           </label>
         </div>
       </section>
@@ -82,13 +85,11 @@ import Layout from '@layouts/Layout.astro'
         aria-labelledby="native-checkbox"
         class="grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600"
       >
-        <h2 id="native-checkbox" class="text-2xl font-bold sm:text-3xl">
-          For Comparison: Native Checkbox
-        </h2>
+        <h2 id="native-checkbox" class="text-2xl font-bold sm:text-3xl">{t.comparisonHeading}</h2>
         <div class="grid w-full gap-6">
           <label class="flex items-center gap-2">
             <input type="checkbox">
-            <span>Native browser checkbox</span>
+            <span>{t.nativeCheckbox}</span>
           </label>
         </div>
       </section>

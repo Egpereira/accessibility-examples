@@ -1,29 +1,39 @@
 ---
+import { localizePath } from '@i18n/locales'
+import { navigationStrings } from '@i18n/pages/elements/navigation'
+import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
 import Layout from '@layouts/Layout.astro'
+
+export const getStaticPaths = () => localeStaticPaths(navigationStrings)
+
+const { locale } = Astro.props
+const t = translate(navigationStrings, locale)
+const home = localizePath('/', locale)
 ---
 
 <Layout
-  title="Navigation Example"
+  availableIn={availableLocales(navigationStrings)}
+  title={t.title}
   hideHeader
-  description="Examples of accessible navigation patterns."
+  description={t.description}
 >
   <header class="bg-gray-900 px-8 py-6 text-lg">
     <nav aria-labelledby="site-nav">
-      <span id="site-nav" hidden>Site</span>
+      <span id="site-nav" hidden>{t.siteNav}</span>
       {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none; role="list" restores them */}
       <ul class="flex list-none gap-8" role="list">
-        <li><a href="/">Home</a></li>
+        <li><a href={home}>{t.home}</a></li>
         <li>
-          <a href="/components/navigation" aria-current="page">Products</a>
+          <a href="/components/navigation" aria-current="page">{t.products}</a>
         </li>
         <li>
-          <a href="/team">Team</a>
+          <a href="/team">{t.team}</a>
         </li>
         <li>
-          <a href="/press">Press</a>
+          <a href="/press">{t.press}</a>
         </li>
         <li>
-          <a href="/contact">Contact</a>
+          <a href="/contact">{t.contact}</a>
         </li>
       </ul>
     </nav>
@@ -31,21 +41,21 @@ import Layout from '@layouts/Layout.astro'
 
   <main class="mx-auto max-w-4xl px-5 py-16 text-lg">
     <nav aria-labelledby="breadcrumb">
-      <span id="breadcrumb" hidden>Breadcrumb</span>
+      <span id="breadcrumb" hidden>{t.breadcrumb}</span>
       <ol>
-        <li><a href="/">Home</a></li>
-        <li><a href="/products">Products</a></li>
+        <li><a href={home}>{t.home}</a></li>
+        <li><a href="/products">{t.products}</a></li>
         {/* biome-ignore lint/a11y/useValidAnchor: the current page in a breadcrumb is a placeholder link (no href), so it isn't focusable */}
-        <li><a>Amazing Product</a></li>
+        <li><a>{t.product}</a></li>
       </ol>
     </nav>
-    <h1 class="mb-4 mt-12 text-4xl font-bold">Amazing Product</h1>
-    <p>Welcome to our amazing product page.</p>
+    <h1 class="mb-4 mt-12 text-4xl font-bold">{t.product}</h1>
+    <p>{t.welcome}</p>
   </main>
 </Layout>
 
 <style>
-@reference "../../styles/reset.css";
+@reference "../../../styles/reset.css";
 
 ul {
   @apply flex items-center;

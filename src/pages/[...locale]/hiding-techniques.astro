@@ -1,90 +1,92 @@
 ---
+import RichText from '@components/rich-text.astro'
+import { hidingTechniquesStrings } from '@i18n/pages/hiding-techniques'
+import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
+import { ui } from '@i18n/ui'
 import Layout from '@layouts/Layout.astro'
+
+export const getStaticPaths = () => localeStaticPaths(hidingTechniquesStrings)
+
+const { locale } = Astro.props
+const t = translate(hidingTechniquesStrings, locale)
 ---
 
 <Layout
-  title="Hiding Techniques"
-  description="Examples of different methods to hide content from the user that have different accessibility implications."
+  availableIn={availableLocales(hidingTechniquesStrings)}
+  title={t.title}
+  description={t.description}
 >
-  <main class="py-8 text-base sm:text-lg">
+  <main class="py-8 text-base sm:text-lg" data-clicked-label={ui[locale].clicked}>
     <div class="mx-auto grid w-11/12 max-w-4xl gap-10">
-      <h1 class="text-indigo-800 dark:text-indigo-300">Hiding Techniques</h1>
+      <h1 class="text-indigo-800 dark:text-indigo-300">{t.title}</h1>
       <p class="text-xl sm:text-2xl">
-        There are several techniques to hide content from the user that have different accessibility
-        implications. The following examples demonstrate different approaches to hiding content and
-        how they affect accessibility.
+        <RichText html={t.intro} />
       </p>
       <section aria-labelledby="example-elements" class="grid w-full place-items-start gap-4">
-        <h2 id="example-elements" class="text-2xl font-bold sm:text-3xl">Reference Elements</h2>
+        <h2 id="example-elements" class="text-2xl font-bold sm:text-3xl">{t.reference.heading}</h2>
         <div class="example grid w-full gap-4">
           <div class="example-container">
-            <div class="box">Static Element</div>
+            <div class="box">{t.reference.static}</div>
           </div>
           <div class="example-container">
-            <button type="button" class="button">Button Element</button>
+            <button type="button" class="button">{t.reference.button}</button>
           </div>
         </div>
       </section>
       <section aria-labelledby="css" class="grid w-full place-items-start gap-4">
         <h2 id="css" class="text-2xl font-bold sm:text-3xl">CSS</h2>
         <section class="example grid w-full gap-4">
-          <h3>Opacity: 0</h3>
+          <h3>{t.opacity.heading}</h3>
           <div class="example-container">
-            <div class="box opacity-hidden">Static Element: Opacity 0</div>
+            <div class="box opacity-hidden">{t.opacity.static}</div>
           </div>
           <div class="example-container">
-            <button type="button" class="button opacity-hidden">Button Element: Opacity 0</button>
-          </div>
-        </section>
-        <section class="example grid w-full gap-4">
-          <h3>Clip-path</h3>
-          <div class="example-container">
-            <div class="box clip-hidden">Static Element: Clip-path</div>
+            <button type="button" class="button opacity-hidden">{t.opacity.button}</button>
           </div>
         </section>
         <section class="example grid w-full gap-4">
-          <h3>Position Off-screen</h3>
+          <h3>{t.clipPath.heading}</h3>
           <div class="example-container">
-            <div class="box position-hidden">Static Element: Position Off-screen</div>
-          </div>
-          <div class="example-container">
-            <button type="button" class="button position-hidden">
-              Button Element: Position Off-screen
-            </button>
+            <div class="box clip-hidden">{t.clipPath.static}</div>
           </div>
         </section>
         <section class="example grid w-full gap-4">
-          <h3>Visibility: hidden</h3>
+          <h3>{t.offScreen.heading}</h3>
           <div class="example-container">
-            <div class="box visibility-hidden">Static Element: Visibility hidden</div>
+            <div class="box position-hidden">{t.offScreen.static}</div>
           </div>
           <div class="example-container">
-            <button type="button" class="button visibility-hidden">
-              Button Element: Visibility hidden
-            </button>
+            <button type="button" class="button position-hidden">{t.offScreen.button}</button>
           </div>
         </section>
         <section class="example grid w-full gap-4">
-          <h3>Display: none</h3>
+          <h3>{t.visibility.heading}</h3>
           <div class="example-container">
-            <div class="box display-hidden">Static Element: Display none</div>
+            <div class="box visibility-hidden">{t.visibility.static}</div>
           </div>
           <div class="example-container">
-            <button type="button" class="button display-hidden">
-              Button Element: Display none
-            </button>
+            <button type="button" class="button visibility-hidden">{t.visibility.button}</button>
           </div>
         </section>
         <section class="example grid w-full gap-4">
-          <h3>Visually hidden class</h3>
+          <h3>{t.display.heading}</h3>
           <div class="example-container">
-            <button type="button" class="button visually-hidden">
-              Button Element: Visually hidden class
-            </button>
+            <div class="box display-hidden">{t.display.static}</div>
+          </div>
+          <div class="example-container">
+            <button type="button" class="button display-hidden">{t.display.button}</button>
+          </div>
+        </section>
+        <section class="example grid w-full gap-4">
+          <h3>{t.visuallyHidden.heading}</h3>
+          <div class="example-container">
+            <button type="button" class="button visually-hidden">{t.visuallyHidden.button}</button>
           </div>
           <div class="example-container">
             <button type="button" class="button">
-              Visible text<span class="visually-hidden"> Hidden text</span>
+              {t.visuallyHidden.visibleText}<span class="visually-hidden"
+                >{t.visuallyHidden.hiddenText}</span
+              >
             </button>
           </div>
         </section>
@@ -93,41 +95,39 @@ import Layout from '@layouts/Layout.astro'
       <section aria-labelledby="html" class="grid w-full place-items-start gap-4">
         <h2 id="html" class="text-2xl font-bold sm:text-3xl">HTML</h2>
         <section class="example grid w-full gap-4">
-          <h3>Hidden attribute</h3>
+          <h3>{t.hiddenAttribute.heading}</h3>
           <div class="example-container">
-            <div hidden class="box">Static Element: Hidden attribute</div>
+            <div hidden class="box">{t.hiddenAttribute.static}</div>
           </div>
           <div class="example-container">
-            <button type="button" hidden class="button">Button Element: Hidden attribute</button>
-          </div>
-        </section>
-        <section class="example grid w-full gap-4">
-          <h3>Disabled attribute</h3>
-          <div class="example-container">
-            <button type="button" disabled class="button">
-              Button Element: Disabled attribute
-            </button>
+            <button type="button" hidden class="button">{t.hiddenAttribute.button}</button>
           </div>
         </section>
         <section class="example grid w-full gap-4">
-          <h3>Inert attribute</h3>
+          <h3>{t.disabledAttribute.heading}</h3>
           <div class="example-container">
-            <div inert class="box">Static Element: Inert attribute</div>
-          </div>
-          <div class="example-container">
-            <button type="button" inert class="button">Button Element: Inert attribute</button>
+            <button type="button" disabled class="button">{t.disabledAttribute.button}</button>
           </div>
         </section>
         <section class="example grid w-full gap-4">
-          <h3>Tabindex -1 attribute</h3>
+          <h3>{t.inertAttribute.heading}</h3>
+          <div class="example-container">
+            <div inert class="box">{t.inertAttribute.static}</div>
+          </div>
+          <div class="example-container">
+            <button type="button" inert class="button">{t.inertAttribute.button}</button>
+          </div>
+        </section>
+        <section class="example grid w-full gap-4">
+          <h3>{t.tabindex.heading}</h3>
           <div class="example-container">
             <button type="button" tabindex="-1" class="button">
-              Button Element: Tabindex -1 attribute
+              {t.tabindex.button}
             </button>
           </div>
           <div class="example-container">
             <button type="button" tabindex="-1" aria-hidden="true" class="button">
-              Button Element: Tabindex -1 attribute and aria-hidden='true'
+              {t.tabindex.buttonAriaHidden}
             </button>
           </div>
         </section>
@@ -136,15 +136,13 @@ import Layout from '@layouts/Layout.astro'
       <section aria-labelledby="aria" class="grid w-full place-items-start gap-4">
         <h2 id="aria" class="text-2xl font-bold sm:text-3xl">ARIA</h2>
         <section class="example grid w-full gap-4">
-          <h3>aria-hidden attribute</h3>
+          <h3>{t.ariaHidden.heading}</h3>
           <div class="example-container">
-            <div aria-hidden="true" class="box">Static Element: aria-hidden attribute</div>
+            <div aria-hidden="true" class="box">{t.ariaHidden.static}</div>
           </div>
           <div class="example-container">
             {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: intentional: this example shows why aria-hidden must not be used on a focusable element */}
-            <button type="button" aria-hidden="true" class="button">
-              Button Element: aria-hidden attribute (Do not use this!)
-            </button>
+            <button type="button" aria-hidden="true" class="button">{t.ariaHidden.button}</button>
           </div>
         </section>
       </section>
@@ -153,7 +151,7 @@ import Layout from '@layouts/Layout.astro'
 </Layout>
 
 <style is:global>
-@reference "../styles/reset.css";
+@reference "../../styles/reset.css";
 
 h1 {
   @apply text-5xl sm:text-6xl;
@@ -249,12 +247,13 @@ h4 {
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+  const clickedLabel = document.querySelector('main')?.dataset.clickedLabel
   const buttons = document.querySelectorAll('button')
   buttons.forEach((button) => {
     const buttonLabel = button.textContent?.trim() || button.getAttribute('aria-label') || 'Button'
 
     button.addEventListener('click', () => {
-      alert(`Clicked: ${buttonLabel}`)
+      alert(`${clickedLabel}: ${buttonLabel}`)
     })
   })
 })
