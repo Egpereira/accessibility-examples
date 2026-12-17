@@ -100,6 +100,8 @@ If a hook fails, fix the cause and try again rather than skipping it.
    Build the page from the components in `src/components/`: `ExampleSection` for each bordered section, `Disclosure` for a collapsible block, and `TextLink` for a link outside an example. Icons come from [Lucide](https://lucide.dev): `@lucide/astro` in `.astro` files and `lucide-react` in React components. Every focusable element gets the site's focus ring (the `focus-ring` utility in `src/styles/reset.css`). Only an example about focus sets its own, and transitions are turned off for readers who prefer reduced motion.
 
    Write dark styles with Tailwind's `dark:` variant, or `@variant dark` inside a `<style>` block, never with a `prefers-color-scheme` media query: the variant follows the theme chosen in the header, and the media query would ignore it.
+
+   An example with its own logic, such as a React component, gets a unit test beside it (`star-rating.test.tsx` next to `star-rating.tsx`). Query it the way assistive technology finds it, by role and accessible name, and use it with the keyboard as well as the mouse. A page's `<script>` is tested in `src/test/page-scripts.test.ts`, where `loadPage` renders the page and runs its scripts in jsdom.
 4. **List it** in `src/examples.ts`, and add its title and description to the home page's dictionary (`src/i18n/pages/index.ts`).
 5. **Mark what is broken on purpose.** An intentionally inaccessible example will fail Biome's accessibility rules. Put a suppression comment on the line before each such element, naming the rule and the reason:
 
@@ -111,6 +113,8 @@ If a hook fails, fix the cause and try again rather than skipping it.
    Use `{/* */}`, not `<!-- -->`: Astro leaves HTML comments in the published page. Everything that isn't broken on purpose must pass the rules as they are.
 
    Biome doesn't check markup inside dictionary strings. Keep broken elements in the page where you can; when one has to sit inside a sentence, such as a vague link, say in a comment on that string that it is broken on purpose.
+
+   When the broken example has tests, they assert the barriers it teaches, such as no keyboard access or no accessible name (see `InaccessibleStarRating` in `src/components/star-rating.test.tsx`). Fixing it by mistake then fails a test.
 6. **Check it** with a keyboard and a screen reader, in light and dark mode (the header's theme toggle changes it without changing your system setting), before opening the PR.
 
 ### Why dictionaries, and not one file per language
