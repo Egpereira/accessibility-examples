@@ -11,7 +11,7 @@ export const languageTags: Record<Locale, string> = {
 /** Each language's name and "home page", written in that language. */
 export const languageLabels: Record<Locale, { name: string; homePage: string }> = {
   en: { name: 'English', homePage: 'home page' },
-  'pt-br': { name: 'Português Brasileiro', homePage: 'página inicial' }
+  'pt-br': { name: 'Português brasileiro', homePage: 'página inicial' }
 }
 
 const normalize = (pathname: string) => pathname.replace(/\/+$/, '') || '/'

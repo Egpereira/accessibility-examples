@@ -6,11 +6,11 @@ const en = {
     description: 'An example page designed to demonstrate recommended accessibility practices.'
   },
   inaccessible: {
-    title: 'Recipe Blog Example',
+    title: 'Recipe blog example',
     description:
       'An example page designed to demonstrate practices that are not recommended in terms of accessibility.'
   },
-  heading: 'Delicious Chocolate Chip Cookies',
+  heading: 'Delicious chocolate chip cookies',
   imageAlt:
     'Freshly baked chocolate chip cookies on a wire cooling rack. In the center, a broken cookie reveals a gooey, melted chocolate interior. Several whole cookies surround it, showcasing golden-brown edges and chocolate chips scattered throughout.',
   /** The inaccessible page's alt text, which says nothing about the image on purpose. */
@@ -53,7 +53,7 @@ const ptBr: typeof en = {
     description:
       'Uma página de exemplo destinada a demonstrar práticas não recomendadas em termos de acessibilidade.'
   },
-  heading: 'Deliciosos Cookies com Gotas de Chocolate',
+  heading: 'Deliciosos cookies com gotas de chocolate',
   imageAlt:
     'Cookies com gotas de chocolate recém-assados em uma grade de resfriamento. No centro, um cookie quebrado revela um interior de chocolate derretido e cremoso. Vários cookies inteiros o cercam, exibindo bordas marrom-douradas e lascas de chocolate espalhadas.',
   vagueImageAlt: 'imagem',

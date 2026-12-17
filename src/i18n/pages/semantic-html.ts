@@ -1,7 +1,7 @@
 import type { Translations } from '@i18n/translations'
 
 const en = {
-  title: 'Semantic HTML Examples',
+  title: 'Semantic HTML examples',
   description: 'This is a page that demonstrates the use of semantic HTML elements.',
   cssImpact: 'CSS impact on semantics',
   defaultList: 'List with default list styles',
@@ -17,4 +17,21 @@ const en = {
   clickMe: 'Click me'
 }
 
-export const semanticHtmlStrings: Translations<typeof en> = { en }
+const ptBr: typeof en = {
+  title: 'Exemplos de HTML semântico',
+  description: 'Esta página demonstra o uso de elementos HTML semânticos.',
+  cssImpact: 'Impacto do CSS na semântica',
+  defaultList: 'Lista com os estilos de lista padrão',
+  noListStyle: 'Lista sem estilo de lista',
+  items: ['Item 1', 'Item 2', 'Item 3'],
+  displayVisibility: 'Display e visibility',
+  regularButton: 'Botão comum',
+  hiddenAttribute: 'Botão com o atributo hidden',
+  visibilityHidden: 'Botão com visibility: hidden',
+  displayNone: 'Botão com display: none',
+  opacityZero: 'Botão com opacity: 0',
+  srOnly: 'Botão com a técnica de esconder apenas visualmente',
+  clickMe: 'Clique em mim'
+}
+
+export const semanticHtmlStrings: Translations<typeof en> = { en, 'pt-br': ptBr }

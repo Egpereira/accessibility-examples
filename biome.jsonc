@@ -34,8 +34,7 @@
   },
   "overrides": [
     {
-      // Icon files, not pages: where an icon is used, it is either hidden with aria-hidden
-      // or named with aria-label, which is what the accessible-names examples show.
+      // Icon files, not pages: each use of an icon hides it with aria-hidden or names it.
       "includes": ["src/icons/**/*.svg", "public/**/*.svg"],
       "linter": { "rules": { "a11y": { "noSvgWithoutTitle": "off" } } }
     },
