@@ -1,11 +1,10 @@
 ---
 import { Image } from 'astro:assets'
-
-import Layout from '@layouts/Layout.astro'
+import cssBook from '@assets/modern-css-book.jpg'
 
 import Heart from '@icons/heart.svg'
 import HeartFilled from '@icons/heart-filled.svg'
-import cssBook from '@assets/modern-css-book.jpg'
+import Layout from '@layouts/Layout.astro'
 ---
 
 <Layout
@@ -29,7 +28,7 @@ import cssBook from '@assets/modern-css-book.jpg'
         <section class="example grid w-full gap-4">
           <h3>From Content</h3>
           <div class="example-container">
-            <button>Click me</button>
+            <button type="button">Click me</button>
           </div>
           <div class="example-container">
             <a href="/">Home Page</a>
@@ -99,14 +98,16 @@ import cssBook from '@assets/modern-css-book.jpg'
               <span id="first-name-label">First Label</span>
               <span id="last-name-label">Second Label</span>
             </div>
-            <button aria-labelledby="first-name-label last-name-label">Click me</button>
+            <button type="button" aria-labelledby="first-name-label last-name-label">
+              Click me
+            </button>
           </div>
         </section>
 
         <section class="example grid w-full gap-4">
           <h3>aria-label attribute</h3>
           <div class="example-container">
-            <button aria-label="Close">X</button>
+            <button type="button" aria-label="Close">X</button>
           </div>
           <div class="example-container">
             <nav aria-label="Sections" class="nav">
@@ -131,6 +132,7 @@ import cssBook from '@assets/modern-css-book.jpg'
             <span id="aria-labelledby-text" hidden>aria-labelledby text</span>
             <label for="computation-button" hidden>label text</label>
             <button
+              type="button"
               id="computation-button"
               aria-labelledby="aria-labelledby-text"
               aria-label="aria-label text"
@@ -148,7 +150,7 @@ import cssBook from '@assets/modern-css-book.jpg'
         <section class="example grid w-full gap-4">
           <h3>aria-describedby attribute</h3>
           <div class="example-container">
-            <button aria-describedby="button-description">Click me</button>
+            <button type="button" aria-describedby="button-description">Click me</button>
             <span id="button-description">This is a description of the button.</span>
           </div>
           <div class="example-container grid gap-4">
@@ -185,7 +187,7 @@ import cssBook from '@assets/modern-css-book.jpg'
         <section class="example grid w-full gap-4">
           <h3>Visible Label Text</h3>
           <div class="example-container">
-            <button class="icon-button min-w-[175px]" aria-pressed="false">
+            <button type="button" class="icon-button min-w-[175px]" aria-pressed="false">
               <Heart width={32} class="heart-icon" aria-hidden="true" />
               <HeartFilled width={32} class="heart-filled-icon" aria-hidden="true" />
               <span>Favorite</span>
@@ -196,7 +198,7 @@ import cssBook from '@assets/modern-css-book.jpg'
         <section class="example grid w-full gap-4">
           <h3>Visually Hidden Text</h3>
           <div class="example-container">
-            <button class="icon-button" aria-pressed="false">
+            <button type="button" class="icon-button" aria-pressed="false">
               <Heart width={32} class="heart-icon" aria-hidden="true" />
               <HeartFilled width={32} class="heart-filled-icon" aria-hidden="true" />
               <span class="visually-hidden">Favorite</span>
@@ -207,7 +209,12 @@ import cssBook from '@assets/modern-css-book.jpg'
         <section class="example grid w-full gap-4">
           <h3>Hidden Text + aria-labelledby</h3>
           <div class="example-container">
-            <button class="icon-button" aria-pressed="false" aria-labelledby="favorite-label">
+            <button
+              type="button"
+              class="icon-button"
+              aria-pressed="false"
+              aria-labelledby="favorite-label"
+            >
               <Heart width={32} class="heart-icon" aria-hidden="true" />
               <HeartFilled width={32} class="heart-filled-icon" aria-hidden="true" />
               <span id="favorite-label" hidden>Favorite</span>
@@ -218,7 +225,7 @@ import cssBook from '@assets/modern-css-book.jpg'
         <section class="example grid w-full gap-4">
           <h3>aria-label</h3>
           <div class="example-container">
-            <button class="icon-button" aria-pressed="false" aria-label="Favorite">
+            <button type="button" class="icon-button" aria-pressed="false" aria-label="Favorite">
               <Heart width={32} class="heart-icon" aria-hidden="true" />
               <HeartFilled width={32} class="heart-filled-icon" aria-hidden="true" />
             </button>
@@ -228,13 +235,13 @@ import cssBook from '@assets/modern-css-book.jpg'
         <section class="example grid w-full gap-4">
           <h3>SVG with Name</h3>
           <div class="example-container">
-            <button class="icon-button" aria-pressed="false">
+            <button type="button" class="icon-button" aria-pressed="false">
               <Heart width={32} class="heart-icon" role="img" aria-label="Favorite" />
               <HeartFilled width={32} class="heart-filled-icon" role="img" aria-label="Favorite" />
             </button>
           </div>
           <div class="example-container">
-            <button class="icon-button" aria-pressed="false">
+            <button type="button" class="icon-button" aria-pressed="false">
               <Heart width={32} class="heart-icon" />
               <HeartFilled width={32} class="heart-filled-icon" />
             </button>
@@ -251,18 +258,26 @@ import cssBook from '@assets/modern-css-book.jpg'
           <h3>Wrong Implementation</h3>
           <div class="example-container grid gap-4">
             <Image src={cssBook} alt="Modern CSS" width={300} />
-            <button>Add <span class="visually-hidden">Modern CSS</span> to Cart</button>
+            <button type="button">
+              Add <span class="visually-hidden">Modern CSS</span> to Cart
+            </button>
           </div>
         </section>
         <section class="example grid w-full gap-4">
           <h3>Correct Implementation</h3>
           <div class="example-container grid gap-4">
             <Image src={cssBook} alt="Modern CSS" width={300} />
-            <button>Add to Cart<span class="visually-hidden">, Modern CSS</span></button>
+            <button type="button">
+              Add to Cart<span class="visually-hidden">, Modern CSS</span>
+            </button>
           </div>
           <div class="example-container grid gap-4">
             <Image id="css-book-image" src={cssBook} alt="Modern CSS" width={300} />
-            <button id="add-to-cart-button" aria-labelledby="add-to-cart-button css-book-image">
+            <button
+              type="button"
+              id="add-to-cart-button"
+              aria-labelledby="add-to-cart-button css-book-image"
+            >
               Add to Cart
             </button>
           </div>

@@ -14,7 +14,10 @@ All commands are run from the root of the project, from a terminal:
 | `pnpm run preview`         | Preview your build locally, before deploying     |
 | `pnpm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `pnpm run astro -- --help` | Get help using the Astro CLI                     |
+| `pnpm run lint`            | Check formatting, lint and accessibility rules   |
+| `pnpm run lint:fix`        | Apply Biome's safe fixes and formatting          |
 | `pnpm run format`          | Format your code                                 |
+| `pnpm run typecheck`       | Type-check with `astro check`                    |
 
 ## License
 

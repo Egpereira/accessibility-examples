@@ -1,4 +1,4 @@
-import { Section, H } from './ContextHeading'
+import { H, Section } from './ContextHeading'
 
 export const NestedContextExample = () => {
   return (

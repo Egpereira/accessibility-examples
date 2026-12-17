@@ -1,5 +1,4 @@
 ---
-import { Code } from 'astro:components'
 import Layout from '@layouts/Layout.astro'
 ---
 
@@ -22,7 +21,7 @@ import Layout from '@layouts/Layout.astro'
             <div class="box">Static Element</div>
           </div>
           <div class="example-container">
-            <button class="button">Button Element</button>
+            <button type="button" class="button">Button Element</button>
           </div>
         </div>
       </section>
@@ -34,7 +33,7 @@ import Layout from '@layouts/Layout.astro'
             <div class="box opacity-hidden">Static Element: Opacity 0</div>
           </div>
           <div class="example-container">
-            <button class="button opacity-hidden">Button Element: Opacity 0</button>
+            <button type="button" class="button opacity-hidden">Button Element: Opacity 0</button>
           </div>
         </section>
         <section class="example grid w-full gap-4">
@@ -49,7 +48,9 @@ import Layout from '@layouts/Layout.astro'
             <div class="box position-hidden">Static Element: Position Off-screen</div>
           </div>
           <div class="example-container">
-            <button class="button position-hidden">Button Element: Position Off-screen</button>
+            <button type="button" class="button position-hidden">
+              Button Element: Position Off-screen
+            </button>
           </div>
         </section>
         <section class="example grid w-full gap-4">
@@ -58,7 +59,9 @@ import Layout from '@layouts/Layout.astro'
             <div class="box visibility-hidden">Static Element: Visibility hidden</div>
           </div>
           <div class="example-container">
-            <button class="button visibility-hidden">Button Element: Visibility hidden</button>
+            <button type="button" class="button visibility-hidden">
+              Button Element: Visibility hidden
+            </button>
           </div>
         </section>
         <section class="example grid w-full gap-4">
@@ -67,16 +70,20 @@ import Layout from '@layouts/Layout.astro'
             <div class="box display-hidden">Static Element: Display none</div>
           </div>
           <div class="example-container">
-            <button class="button display-hidden">Button Element: Display none</button>
+            <button type="button" class="button display-hidden">
+              Button Element: Display none
+            </button>
           </div>
         </section>
         <section class="example grid w-full gap-4">
           <h3>Visually hidden class</h3>
           <div class="example-container">
-            <button class="button visually-hidden">Button Element: Visually hidden class</button>
+            <button type="button" class="button visually-hidden">
+              Button Element: Visually hidden class
+            </button>
           </div>
           <div class="example-container">
-            <button class="button">
+            <button type="button" class="button">
               Visible text<span class="visually-hidden"> Hidden text</span>
             </button>
           </div>
@@ -91,13 +98,15 @@ import Layout from '@layouts/Layout.astro'
             <div hidden class="box">Static Element: Hidden attribute</div>
           </div>
           <div class="example-container">
-            <button hidden class="button">Button Element: Hidden attribute</button>
+            <button type="button" hidden class="button">Button Element: Hidden attribute</button>
           </div>
         </section>
         <section class="example grid w-full gap-4">
           <h3>Disabled attribute</h3>
           <div class="example-container">
-            <button disabled class="button">Button Element: Disabled attribute</button>
+            <button type="button" disabled class="button">
+              Button Element: Disabled attribute
+            </button>
           </div>
         </section>
         <section class="example grid w-full gap-4">
@@ -106,16 +115,18 @@ import Layout from '@layouts/Layout.astro'
             <div inert class="box">Static Element: Inert attribute</div>
           </div>
           <div class="example-container">
-            <button inert class="button">Button Element: Inert attribute</button>
+            <button type="button" inert class="button">Button Element: Inert attribute</button>
           </div>
         </section>
         <section class="example grid w-full gap-4">
           <h3>Tabindex -1 attribute</h3>
           <div class="example-container">
-            <button tabindex="-1" class="button">Button Element: Tabindex -1 attribute</button>
+            <button type="button" tabindex="-1" class="button">
+              Button Element: Tabindex -1 attribute
+            </button>
           </div>
           <div class="example-container">
-            <button tabindex="-1" aria-hidden="true" class="button">
+            <button type="button" tabindex="-1" aria-hidden="true" class="button">
               Button Element: Tabindex -1 attribute and aria-hidden='true'
             </button>
           </div>
@@ -130,7 +141,8 @@ import Layout from '@layouts/Layout.astro'
             <div aria-hidden="true" class="box">Static Element: aria-hidden attribute</div>
           </div>
           <div class="example-container">
-            <button aria-hidden="true" class="button">
+            {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: intentional: this example shows why aria-hidden must not be used on a focusable element */}
+            <button type="button" aria-hidden="true" class="button">
               Button Element: aria-hidden attribute (Do not use this!)
             </button>
           </div>
@@ -239,12 +251,7 @@ h4 {
 document.addEventListener('DOMContentLoaded', () => {
   const buttons = document.querySelectorAll('button')
   buttons.forEach((button) => {
-    // Get button label - try textContent first, then innerText, then aria-label
-    const buttonLabel =
-      button.textContent?.trim() ||
-      button.innerText?.trim() ||
-      button.getAttribute('aria-label') ||
-      'Button'
+    const buttonLabel = button.textContent?.trim() || button.getAttribute('aria-label') || 'Button'
 
     button.addEventListener('click', () => {
       alert(`Clicked: ${buttonLabel}`)

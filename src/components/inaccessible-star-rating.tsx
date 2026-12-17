@@ -35,6 +35,7 @@ type StarRadioButtonProps = {
 
 const Star = ({ onClick, filled = false }: StarRadioButtonProps) => {
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: intentional: this rating is the inaccessible version, clickable but not keyboard operable
     <div
       onClick={onClick}
       className='item text-3xl text-indigo-600 ring-black duration-500 ease-in-out dark:text-indigo-400 dark:ring-white has-focus-visible:ring-3'

@@ -141,6 +141,7 @@ import Layout from '@layouts/Layout.astro'
         </details>
         <div>
           Exemplo:
+          {/* biome-ignore lint/a11y/useSemanticElements: intentional: this example shows a fake link built from a non-link element */}
           <span
             role="link"
             tabindex="0"
@@ -180,7 +181,9 @@ import Layout from '@layouts/Layout.astro'
         </details>
         <div>
           Exemplo:
+          {/* biome-ignore lint/a11y/useSemanticElements: intentional: this example shows a fake link built from a non-link element */}
           <button
+            type="button"
             role="link"
             data-href="/pt-br/"
             class="fake-link cursor-pointer underline decoration-indigo-600 underline-offset-2 outline-offset-4 hover:decoration-indigo-800 hover:decoration-4 focus-visible:outline-black dark:decoration-indigo-400 dark:hover:decoration-indigo-200 dark:focus-visible:outline-white"
@@ -262,12 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Add click handlers to all buttons
   const buttons = document.querySelectorAll('button')
   buttons.forEach((button) => {
-    // Get button label - try textContent first, then innerText, then aria-label
-    const buttonLabel =
-      button.textContent?.trim() ||
-      button.innerText?.trim() ||
-      button.getAttribute('aria-label') ||
-      'Button'
+    const buttonLabel = button.textContent?.trim() || button.getAttribute('aria-label') || 'Button'
 
     button.addEventListener('click', () => {
       alert(`Clicked: ${buttonLabel}`)

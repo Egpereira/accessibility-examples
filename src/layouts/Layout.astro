@@ -1,7 +1,7 @@
 ---
 import '../styles/reset.css'
 import Header from '@components/header.astro'
-import { type Locale, defaultLocale, languageTags, locales, localizedPath } from '../i18n/locales'
+import { defaultLocale, type Locale, languageTags, locales, localizedPath } from '../i18n/locales'
 
 type Props = {
   title: string
@@ -30,20 +30,26 @@ const defaultAlternate = alternates.find((a) => a.locale === defaultLocale)
     <meta name="generator" content={Astro.generator}>
     <title>{title}</title>
     {alternates.length > 1 && (
-        <>
-          {alternates.map((a) => (
-            <link rel='alternate' hreflang={languageTags[a.locale]} href={new URL(a.path, Astro.site)} />
-          ))}
-          {defaultAlternate && (
-            <link rel='alternate' hreflang='x-default' href={new URL(defaultAlternate.path, Astro.site)} />
-          )}
-        </>
-      )}
+      <>
+        {alternates.map((a) => (
+          <link
+            rel='alternate'
+            hreflang={languageTags[a.locale]}
+            href={new URL(a.path, Astro.site)}
+          />
+        ))}
+        {defaultAlternate && (
+          <link
+            rel='alternate'
+            hreflang='x-default'
+            href={new URL(defaultAlternate.path, Astro.site)}
+          />
+        )}
+      </>
+    )}
   </head>
   <body class="bg-gray-50 dark:bg-gray-950">
-    {!hideHeader && (
-        <Header />
-      )}
+    {!hideHeader && <Header />}
     <slot />
   </body>
 </html>
