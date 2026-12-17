@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* An explicit choice on <html> wins; without one (the "system" theme), the OS setting decides. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
@@ -32,6 +45,15 @@
   html {
     color-scheme: dark light;
     hanging-punctuation: first last;
+  }
+
+  /* Form fields, scrollbars and default text colors follow the chosen theme too. */
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
   }
 
   /* Tailwind 4 makes form fields transparent; keep the browser's own field colors, which follow the color scheme. */

@@ -150,81 +150,84 @@ const t = translate(accessibilityTestingStrings, locale)
 <style is:global>
 @reference "../../styles/reset.css";
 
-h1 {
-  @apply text-5xl sm:text-6xl;
-}
+/* Global so it reaches the example components, but kept to <main> so it leaves the header alone. */
+main {
+  h1 {
+    @apply text-5xl sm:text-6xl;
+  }
 
-h2 {
-  @apply text-2xl sm:text-3xl;
-}
+  h2 {
+    @apply text-2xl sm:text-3xl;
+  }
 
-h3 {
-  @apply text-xl sm:text-2xl;
-}
+  h3 {
+    @apply text-xl sm:text-2xl;
+  }
 
-h1,
-h2,
-h3 {
-  @apply font-bold;
-}
+  h1,
+  h2,
+  h3 {
+    @apply font-bold;
+  }
 
-img {
-  border-radius: 8px;
-}
+  img {
+    border-radius: 8px;
+  }
 
-.example-container {
-  padding: 1rem;
-  border: 2px dashed lightgray;
-  border-radius: 8px;
-}
+  .example-container {
+    padding: 1rem;
+    border: 2px dashed lightgray;
+    border-radius: 8px;
+  }
 
-/* Low contrast text - intentional accessibility issue */
-.low-contrast {
-  color: #999;
-  background: #fff;
-}
+  /* Low contrast text - intentional accessibility issue */
+  .low-contrast {
+    color: #999;
+    background: #fff;
+  }
 
-/* Link with only color difference - intentional accessibility issue */
-.bad-link {
-  text-decoration: none;
+  /* Link with only color difference - intentional accessibility issue */
+  .bad-link {
+    text-decoration: none;
 
-  @apply text-indigo-300;
-}
+    @apply text-indigo-300;
+  }
 
-button {
-  color: black;
-  padding: 0.5rem 1rem;
-  max-width: max-content;
-  border-radius: 8px;
-  border: none;
+  button {
+    @apply text-gray-900;
+    padding: 0.5rem 1rem;
+    max-width: max-content;
+    border-radius: 8px;
+    border: none;
 
-  @apply bg-indigo-300;
-}
+    @apply bg-indigo-300;
+  }
 
-/* Invisible focus - intentional accessibility issue */
-.no-focus:focus {
-  outline: none;
-}
+  /* Invisible focus - intentional accessibility issue */
+  .no-focus:focus {
+    outline: none;
+  }
 
-a {
-  @apply underline decoration-indigo-600 underline-offset-2 hover:decoration-indigo-800 hover:decoration-4 dark:decoration-indigo-300 dark:hover:decoration-indigo-200;
-}
+  a {
+    @apply underline decoration-indigo-600 underline-offset-2 hover:decoration-indigo-800 hover:decoration-4 dark:decoration-indigo-300 dark:hover:decoration-indigo-200;
+  }
 
-input {
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  border: 2px solid;
-  border-color: lightgray;
-}
+  input {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 2px solid;
+    border-color: lightgray;
+  }
 
-form {
-  display: grid;
-  gap: 1rem;
-}
+  form {
+    display: grid;
+    gap: 1rem;
+  }
 
-label {
-  margin-right: 16px;
-  font-weight: bold;
+  label {
+    margin-right: 16px;
+    font-weight: bold;
+  }
 }
 </style>
 

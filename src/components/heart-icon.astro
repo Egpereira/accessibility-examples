@@ -1,34 +1,15 @@
 ---
-import type { HTMLAttributes } from 'astro/types'
+import { Heart, type LucideProps } from '@lucide/astro'
 
-type Props = HTMLAttributes<'svg'> & {
+type Props = LucideProps & {
   /** Rendered as the SVG's <title>, which names the icon when nothing else does. */
   title: string
   filled?: boolean
 }
 
-const { title, filled = false, width = '100%', height = '100%', ...attributes } = Astro.props
+const { title, filled = false, ...attributes } = Astro.props
 ---
 
-<svg
-  width={width}
-  height={height}
-  viewBox="0 0 800 800"
-  style="fill-rule: evenodd; clip-rule: evenodd; stroke-linejoin: round;"
-  {...attributes}
->
+<Heart {...attributes} fill={filled ? 'currentColor' : 'none'}>
   <title>{title}</title>
-  {filled ? (
-    <g transform='matrix(10.642544,0,0,10.642544,-851.626979,-2239.41466)'>
-      <path
-        d='M117.606,280.375C117.606,280.375 139.869,264.916 149.565,250.057C159.165,235.349 149.919,219.003 139.032,216.257C124.575,212.607 117.606,226.735 117.606,226.735C117.606,226.735 110.638,212.607 96.181,216.257C85.293,219.005 76.049,235.351 85.647,250.057C95.343,264.916 117.606,280.375 117.606,280.375Z'
-        style='fill-rule: nonzero; stroke: black; stroke-width: 3px;'
-      />
-    </g>
-  ) : (
-    <path
-      d='M400,744.488c0,0 236.935,-164.523 340.125,-322.661c102.168,-156.531 3.767,-330.494 -112.098,-359.718c-153.859,-38.845 -228.027,111.513 -228.027,111.513c0,0 -74.157,-150.358 -228.016,-111.513c-115.876,29.246 -214.256,203.209 -112.109,359.718c103.19,158.138 340.125,322.661 340.125,322.661Z'
-      style='fill: none; fill-rule: nonzero; stroke: #000; stroke-width: 31.93px;'
-    />
-  )}
-</svg>
+</Heart>

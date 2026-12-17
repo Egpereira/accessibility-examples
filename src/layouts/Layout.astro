@@ -32,6 +32,13 @@ const defaultAlternate = alternates.find((a) => a.locale === defaultLocale)
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="generator" content={Astro.generator}>
     <title>{title}</title>
+    <script is:inline>
+    // Runs before the first paint, so a saved theme never flashes the other one.
+    try {
+      const theme = localStorage.getItem('theme')
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+    } catch {}
+    </script>
     {alternates.length > 0 && (
       <>
         {alternates.map((a) => (
@@ -51,7 +58,7 @@ const defaultAlternate = alternates.find((a) => a.locale === defaultLocale)
       </>
     )}
   </head>
-  <body class="bg-gray-50 dark:bg-gray-950">
+  <body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
     {!hideHeader && <Header availableIn={availableIn} />}
     <slot />
   </body>

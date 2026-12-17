@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'button'> & {
+  /** Renders a link to this address instead of a button. */
+  href?: string
+  /** For a control holding only an icon. */
+  square?: boolean
+}
+
+const { href, square = false, class: className, ...attributes } = Astro.props
+const Tag = href ? 'a' : 'button'
+---
+
+<Tag
+  href={href}
+  type={href ? undefined : 'button'}
+  {...attributes}
+  class:list={[
+    'inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-md border border-gray-300 text-base text-gray-800 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-100 dark:hover:bg-gray-800',
+    square ? 'w-10' : 'px-3',
+    className
+  ]}
+>
+  <slot />
+</Tag>

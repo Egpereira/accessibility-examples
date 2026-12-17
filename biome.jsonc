@@ -34,8 +34,8 @@
   },
   "overrides": [
     {
-      // Icon files, not pages: each use of an icon hides it with aria-hidden or names it.
-      "includes": ["src/icons/**/*.svg", "public/**/*.svg"],
+      // Image files such as the favicon, not markup on a page: the page that shows them names them.
+      "includes": ["public/**/*.svg"],
       "linter": { "rules": { "a11y": { "noSvgWithoutTitle": "off" } } }
     },
     {

@@ -1,0 +1,41 @@
+---
+import { defaultLocale, type Locale } from '@i18n/locales'
+import { ui } from '@i18n/ui'
+import { Moon, Sun } from '@lucide/astro'
+
+const locale = (Astro.currentLocale ?? defaultLocale) as Locale
+const t = ui[locale].theme
+
+import HeaderControl from './header-control.astro'
+---
+
+{/*
+    The dark variant swaps the icon and the label, so both match the theme from the first paint.
+    Hidden until the script below runs: without JavaScript the choice couldn't be applied.
+  */}
+<HeaderControl id="theme-toggle" hidden square>
+  <Moon size={20} class="dark:hidden" />
+  <Sun size={20} class="hidden dark:block" />
+  <span class="sr-only dark:hidden">{t.activateDark}</span>
+  <span class="sr-only hidden dark:inline">{t.activateLight}</span>
+</HeaderControl>
+<script is:inline>
+// A choice that matches the OS is forgotten, so the site follows the OS again from then on.
+;(() => {
+  const toggle = document.getElementById('theme-toggle')
+  const root = document.documentElement
+  const os = matchMedia('(prefers-color-scheme: dark)')
+  toggle.hidden = false
+  toggle.addEventListener('click', () => {
+    const current = root.dataset.theme ?? (os.matches ? 'dark' : 'light')
+    const next = current === 'dark' ? 'light' : 'dark'
+    const matchesOs = next === (os.matches ? 'dark' : 'light')
+    if (matchesOs) delete root.dataset.theme
+    else root.dataset.theme = next
+    try {
+      if (matchesOs) localStorage.removeItem('theme')
+      else localStorage.setItem('theme', next)
+    } catch {}
+  })
+})()
+</script>
