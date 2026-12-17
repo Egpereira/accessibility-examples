@@ -4,7 +4,7 @@
 
 A list of accessible examples for learning and testing purposes.
 
-The site is live at **[accessibility-examples.netlify.app](https://accessibility-examples.netlify.app)**. It deploys from `main`, and every pull request gets a deploy preview.
+The site is live at **[accessibility-examples.netlify.app](https://accessibility-examples.netlify.app)**. It deploys from the `production` branch, in releases. Changes merged into `main` can be seen first at [main--accessibility-examples.netlify.app](https://main--accessibility-examples.netlify.app), and every pull request gets a deploy preview.
 
 ## Commands
 
@@ -34,7 +34,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose an example and how cha
 
 ## Privacy
 
-The live site counts page views with [GoatCounter](https://www.goatcounter.com), without cookies or any other storage in your browser. For each view it records the page's path, the referring site, the browser and operating system, the screen width, the language and the country. It doesn't store IP addresses or full user-agent strings: visits are linked by a random ID kept in memory for up to 8 hours. Deploy previews and local builds count nothing.
+The live site counts page views with [GoatCounter](https://www.goatcounter.com), without cookies or any other storage in your browser. For each view it records the page's path, the referring site, the browser and operating system, the screen width, the language and the country. It doesn't store IP addresses or full user-agent strings: visits are linked by a random ID kept in memory for up to 8 hours. The staging site, deploy previews and local builds count nothing.
 
 ## License
 
