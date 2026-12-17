@@ -15,3 +15,11 @@ All commands are run from the root of the project, from a terminal:
 | `pnpm run astro ...`        | Run CLI commands like `astro add`, `astro check` |
 | `pnpm run astro -- --help`  | Get help using the Astro CLI                     |
 | `pnpm run format`           | Format your code                                 |
+
+## License
+
+Code and content are under the [MIT License](LICENSE).
+
+Many examples are adapted from work shared by others in the accessibility community; anything copied without changes stays under its original license. If you recognize your work and would like it credited or removed, please [open an issue](https://github.com/Egpereira/accessibility-examples/issues).
+
+The *Modern CSS* book cover (`src/assets/modern-css-book.jpg`) belongs to its rights holders and is not covered by this license.
