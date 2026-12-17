@@ -1,5 +1,6 @@
 ---
 import BrokenOnPurpose from '@components/broken-on-purpose.astro'
+import HowToTest from '@components/how-to-test.astro'
 import RichText from '@components/rich-text.astro'
 import WcagCriteria from '@components/wcag-criteria.astro'
 import { accessibilityTestingStrings } from '@i18n/pages/accessibility-testing'
@@ -159,6 +160,7 @@ const t = translate(accessibilityTestingStrings, locale)
         </div>
       </section>
 
+      <HowToTest locale={locale} steps={t.howToTest} />
       <WcagCriteria locale={locale} />
     </div>
   </main>

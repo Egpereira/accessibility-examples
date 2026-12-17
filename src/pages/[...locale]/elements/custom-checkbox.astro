@@ -1,5 +1,6 @@
 ---
 import ExampleSection from '@components/example-section.astro'
+import HowToTest from '@components/how-to-test.astro'
 import RichText from '@components/rich-text.astro'
 import WcagCriteria from '@components/wcag-criteria.astro'
 import { customCheckboxStrings } from '@i18n/pages/elements/custom-checkbox'
@@ -88,6 +89,7 @@ const t = translate(customCheckboxStrings, locale)
         </div>
       </ExampleSection>
 
+      <HowToTest locale={locale} steps={t.howToTest} />
       <WcagCriteria locale={locale} />
     </div>
   </main>

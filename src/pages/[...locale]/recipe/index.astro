@@ -1,5 +1,6 @@
 ---
 import Disclosure from '@components/disclosure.astro'
+import HowToTest from '@components/how-to-test.astro'
 import TextLink from '@components/text-link.astro'
 import WcagCriteria from '@components/wcag-criteria.astro'
 import { localizePath } from '@i18n/locales'
@@ -35,7 +36,15 @@ const t = translate(recipeStrings, locale)
         </ul>
       </div>
       <Disclosure summary={t.reveal}>
-        <div class="mt-6">
+        <div class="mt-6 grid gap-10">
+          <div class="grid gap-4">
+            <p>{t.revealText.score}</p>
+            <ul class="grid list-inside list-disc gap-2">
+              {t.revealText.problems.map((problem) => <li>{problem}</li>)}
+            </ul>
+            <p>{t.revealText.lesson}</p>
+          </div>
+          <HowToTest locale={locale} steps={t.howToTest} />
           <WcagCriteria locale={locale} />
         </div>
       </Disclosure>

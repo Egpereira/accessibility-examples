@@ -1,4 +1,5 @@
 ---
+import HowToTest from '@components/how-to-test.astro'
 import WcagCriteria from '@components/wcag-criteria.astro'
 import { semanticHtmlStrings } from '@i18n/pages/semantic-html'
 import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
@@ -82,6 +83,7 @@ const t = translate(semanticHtmlStrings, locale)
         </div>
       </section>
     </section>
+    <HowToTest locale={locale} steps={t.howToTest} />
     <WcagCriteria locale={locale} />
   </main>
 </Layout>

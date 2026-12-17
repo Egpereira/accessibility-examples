@@ -3,6 +3,7 @@ import { Code } from 'astro:components'
 import Disclosure from '@components/disclosure.astro'
 import ExampleSection from '@components/example-section.astro'
 import { AriaLevelHeading, LevelPropHeading, NestedContextExample } from '@components/headings'
+import HowToTest from '@components/how-to-test.astro'
 import WcagCriteria from '@components/wcag-criteria.astro'
 import { headingsStrings } from '@i18n/pages/elements/headings'
 import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
@@ -191,6 +192,7 @@ function NestedContextExample() {
         </div>
       </ExampleSection>
 
+      <HowToTest locale={locale} steps={t.howToTest} />
       <WcagCriteria locale={locale} />
     </div>
   </main>

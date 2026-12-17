@@ -106,7 +106,7 @@ If a hook fails, fix the cause and try again rather than skipping it.
    An example with its own logic, such as a React component, gets a unit test beside it (`star-rating.test.tsx` next to `star-rating.tsx`). Query it the way assistive technology finds it, by role and accessible name, and use it with the keyboard as well as the mouse. A page's `<script>` is tested in `src/test/page-scripts.test.ts`, where `loadPage` renders the page and runs its scripts in jsdom.
 4. **List it** in `src/examples.ts`. The home page groups the examples by `topic`, in the order the mentorship covers them, and takes each one's title from its dictionary's `title`. Also give it the WCAG success criteria it teaches (`criteria`, from `src/wcag.ts`: add a criterion there, with its name in each language, if it's missing), and set `brokenOnPurpose` when any part of it is inaccessible on purpose.
 
-   End the page with `<WcagCriteria locale={locale} />`, which lists the example's criteria under "Related WCAG success criteria", linked to W3C's Understanding pages.
+   End the page with `<HowToTest locale={locale} steps={t.howToTest} />` and `<WcagCriteria locale={locale} />`. `howToTest` in the page's dictionary holds one step each for the keyboard, a screen reader and tools (axe DevTools, Lighthouse, HeadingsMap, Accessibility Insights), specific to what the page shows. `WcagCriteria` lists the example's criteria under "Related WCAG success criteria", linked to W3C's Understanding pages.
 5. **Mark what is broken on purpose.** An intentionally inaccessible example will fail Biome's accessibility rules. Put a suppression comment on the line before each such element, naming the rule and the reason:
 
    ```astro

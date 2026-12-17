@@ -61,6 +61,14 @@ const en = {
     heading: 'aria-hidden attribute',
     static: 'Static element: aria-hidden attribute',
     button: 'Button element: aria-hidden attribute (do not use this!)'
+  },
+  howToTest: {
+    keyboard:
+      'Press <kbd>Tab</kbd> through the page and watch where focus goes. It lands on buttons you can’t see, such as the one with opacity 0, and skips the ones hidden with visibility, display, the hidden, disabled and inert attributes, and tabindex -1.',
+    screenReader:
+      'Read the page and compare what is announced with what you see. In the ARIA section, the button with aria-hidden is reached with <kbd>Tab</kbd>, but the screen reader says nothing useful about it.',
+    tools:
+      'axe DevTools and Lighthouse report the focusable button with aria-hidden. The Tab stops tool in Accessibility Insights for Web draws the focus order, including stops you can’t see.'
   }
 }
 
@@ -125,6 +133,14 @@ const ptBr: typeof en = {
     heading: 'Atributo aria-hidden',
     static: 'Elemento estático: atributo aria-hidden',
     button: 'Elemento botão: atributo aria-hidden (não faça isso!)'
+  },
+  howToTest: {
+    keyboard:
+      'Pressione <kbd>Tab</kbd> pela página e observe para onde o foco vai. Ele para em botões que você não vê, como o com opacity 0, e pula os escondidos com visibility, display, os atributos hidden, disabled e inert, e tabindex -1.',
+    screenReader:
+      'Leia a página e compare o que é anunciado com o que você vê. Na seção de ARIA, o botão com aria-hidden é alcançado com <kbd>Tab</kbd>, mas o leitor de tela não diz nada útil sobre ele.',
+    tools:
+      'O axe DevTools e o Lighthouse apontam o botão focável com aria-hidden. A ferramenta Tab stops do Accessibility Insights for Web desenha a ordem do foco, incluindo paradas que você não vê.'
   }
 }
 

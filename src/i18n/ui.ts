@@ -8,6 +8,12 @@ const en = {
   example: 'Example:',
   clicked: 'Clicked',
   theme: { activateDark: 'Activate dark mode', activateLight: 'Activate light mode' },
+  howToTest: {
+    heading: 'How to test',
+    keyboard: 'Keyboard',
+    screenReader: 'Screen reader',
+    tools: 'Tools'
+  },
   wcagCriteria: {
     heading: 'Related WCAG success criteria',
     level: 'Level',
@@ -27,6 +33,12 @@ const ptBr: typeof en = {
   example: 'Exemplo:',
   clicked: 'Clicado',
   theme: { activateDark: 'Ativar modo escuro', activateLight: 'Ativar modo claro' },
+  howToTest: {
+    heading: 'Como testar',
+    keyboard: 'Teclado',
+    screenReader: 'Leitor de tela',
+    tools: 'Ferramentas'
+  },
   wcagCriteria: {
     heading: 'Critérios de sucesso da WCAG relacionados',
     level: 'Nível',
