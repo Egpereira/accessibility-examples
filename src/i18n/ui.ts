@@ -2,6 +2,7 @@ import type { Locale } from './locales'
 
 const en = {
   home: 'Home',
+  language: 'Language',
   switchLanguage: 'Switch language',
   behavior: 'Behavior',
   example: 'Example:',
@@ -11,6 +12,7 @@ const en = {
 
 const ptBr: typeof en = {
   home: 'Início',
+  language: 'Idioma',
   switchLanguage: 'Trocar de idioma',
   behavior: 'Comportamento',
   example: 'Exemplo:',
