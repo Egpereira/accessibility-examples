@@ -37,53 +37,35 @@ const t = translate(semanticHtmlStrings, locale)
 
         <p>{t.regularButton}</p>
         <div class="border-2 border-indigo-600 p-4">
-          <button
-            type="button"
-            class="rounded-sm bg-slate-200 px-4 py-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
-          >
+          <button type="button" class="demo-button">
             {t.clickMe}
           </button>
         </div>
 
         <p>{t.hiddenAttribute}</p>
         <div class="border-2 border-indigo-600 p-4">
-          <button
-            type="button"
-            hidden
-            class="rounded-sm bg-slate-200 px-4 py-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
-          >
+          <button type="button" hidden class="demo-button">
             {t.clickMe}
           </button>
         </div>
 
         <p>{t.visibilityHidden}</p>
         <div class="border-2 border-indigo-600 p-4">
-          <button
-            type="button"
-            class="rounded-sm bg-slate-200 px-4 py-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
-            style="visibility: hidden;"
-          >
+          <button type="button" class="demo-button" style="visibility: hidden;">
             {t.clickMe}
           </button>
         </div>
 
         <p>{t.displayNone}</p>
         <div class="border-2 border-indigo-600 p-4">
-          <button
-            type="button"
-            class="rounded-sm bg-slate-200 px-4 py-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
-            style="display: none;"
-          >
+          <button type="button" class="demo-button" style="display: none;">
             {t.clickMe}
           </button>
         </div>
 
         <p>{t.opacityZero}</p>
         <div class="border-2 border-indigo-600 p-4">
-          <button
-            type="button"
-            class="rounded-sm bg-slate-200 px-4 py-3 text-gray-800 opacity-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 focus-visible:opacity-100"
-          >
+          <button type="button" class="demo-button opacity-0 focus-visible:opacity-100">
             {t.clickMe}
           </button>
         </div>
@@ -92,7 +74,7 @@ const t = translate(semanticHtmlStrings, locale)
         <div class="border-2 border-indigo-600 p-4">
           <button
             type="button"
-            class="sr-only rounded-sm bg-slate-200 px-4 py-3 text-gray-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 focus-visible:not-sr-only focus-visible:px-4 focus-visible:py-3"
+            class="demo-button sr-only focus-visible:not-sr-only focus-visible:px-4 focus-visible:py-3"
           >
             {t.clickMe}
           </button>
@@ -135,6 +117,12 @@ ul {
 
 ul.list-style-none {
   @apply list-none;
+}
+
+@layer components {
+  .demo-button {
+    @apply rounded-sm bg-slate-200 px-4 py-3 text-gray-800;
+  }
 }
 </style>
 

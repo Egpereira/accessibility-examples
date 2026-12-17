@@ -96,6 +96,8 @@ If a hook fails, fix the cause and try again rather than skipping it.
    ```
 
    Pass `availableIn={availableLocales(linkStrings)}` to the layout, and render a string that contains markup with `<RichText html={t.intro} />`.
+
+   Build the page from the components in `src/components/`: `ExampleSection` for each bordered section, `Disclosure` for a collapsible block, and `TextLink` for a link outside an example. Every focusable element gets the site's focus ring (the `focus-ring` utility in `src/styles/reset.css`). Only an example about focus sets its own, and transitions are turned off for readers who prefer reduced motion.
 4. **List it** in `src/examples.ts`, and add its title and description to the home page's dictionary (`src/i18n/pages/index.ts`).
 5. **Mark what is broken on purpose.** An intentionally inaccessible example will fail Biome's accessibility rules. Put a suppression comment on the line before each such element, naming the rule and the reason:
 

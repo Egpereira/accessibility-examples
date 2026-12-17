@@ -1,4 +1,6 @@
 ---
+import TextLink from './text-link.astro'
+
 type Props = {
   href: string
   abbreviation: string
@@ -9,17 +11,20 @@ type Props = {
 }
 
 const { href, abbreviation, description, lang, isCurrent } = Astro.props
-
-const Wrapper = isCurrent ? 'span' : 'a'
-const props = isCurrent ? { lang } : { href, lang, hreflang: lang }
 ---
 
-<Wrapper
-  {...props}
-  class={isCurrent
-    ? ''
-    : 'underline text-indigo-600 dark:text-indigo-400 underline-offset-2 outline-offset-4 hover:text-indigo-800  focus-visible:outline-black  dark:hover:text-indigo-200 dark:focus-visible:outline-white'}
->
-  <span aria-hidden="true" class="uppercase">{abbreviation}</span>
-  <span class="sr-only">{description}</span>
-</Wrapper>
+{isCurrent ? (
+  <span lang={lang}>
+    <span aria-hidden='true' class='uppercase'>
+      {abbreviation}
+    </span>
+    <span class='sr-only'>{description}</span>
+  </span>
+) : (
+  <TextLink href={href} lang={lang} hreflang={lang}>
+    <span aria-hidden='true' class='uppercase'>
+      {abbreviation}
+    </span>
+    <span class='sr-only'>{description}</span>
+  </TextLink>
+)}
