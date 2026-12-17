@@ -1,14 +1,8 @@
 ---
-import {
-  defaultLocale,
-  type Locale,
-  languageLabels,
-  languageTags,
-  locales,
-  localizePath
-} from '@i18n/locales'
+import { defaultLocale, type Locale, languageLinks } from '@i18n/locales'
 import { ui } from '@i18n/ui'
 import { Check, ChevronDown, Languages } from '@lucide/astro'
+import HeaderControl from './header-control.astro'
 
 type Props = {
   /** Locales the current page exists in. */
@@ -16,24 +10,9 @@ type Props = {
 }
 
 const { availableIn } = Astro.props
-const pathname = Astro.url.pathname
 const currentLocale = (Astro.currentLocale ?? defaultLocale) as Locale
 const t = ui[currentLocale]
-
-// A page not yet translated links to the other language's home page instead of a 404.
-const languages = locales.map((locale) => {
-  const translated = availableIn.includes(locale)
-  return {
-    locale,
-    tag: languageTags[locale],
-    name: languageLabels[locale].name,
-    note: translated ? undefined : languageLabels[locale].homePage,
-    href: localizePath(translated ? pathname : '/', locale),
-    isCurrent: locale === currentLocale
-  }
-})
-
-import HeaderControl from './header-control.astro'
+const languages = languageLinks(Astro.url.pathname, availableIn, currentLocale)
 ---
 
 {/*

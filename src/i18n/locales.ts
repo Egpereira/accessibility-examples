@@ -37,3 +37,20 @@ export const localizePath = (pathname: string, locale: Locale) => {
     locale === defaultLocale ? path : normalize(`/${locale}${path === '/' ? '' : path}`)
   return localized === '/' ? '/' : `${localized}/`
 }
+
+/**
+ * The header's language menu: the current page in each language. A page not yet translated
+ * links to that language's home page instead of a 404, and says so.
+ */
+export const languageLinks = (pathname: string, availableIn: Locale[], currentLocale: Locale) =>
+  locales.map((locale) => {
+    const translated = availableIn.includes(locale)
+    return {
+      locale,
+      tag: languageTags[locale],
+      name: languageLabels[locale].name,
+      note: translated ? undefined : languageLabels[locale].homePage,
+      href: localizePath(translated ? pathname : '/', locale),
+      isCurrent: locale === currentLocale
+    }
+  })

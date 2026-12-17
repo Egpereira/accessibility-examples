@@ -1,0 +1,54 @@
+// @vitest-environment node
+import { describe, expect, test } from 'vitest'
+import { openInBrowser, renderAstro, site } from '../test/render-astro'
+import Layout from './Layout.astro'
+
+const props = { title: 'Links', description: 'About links' }
+
+const head = async (path: string, availableIn: string[]) => {
+  const html = await renderAstro(Layout, { path, props: { ...props, availableIn } })
+  const { document } = openInBrowser(html, { path })
+  const alternates = Object.fromEntries(
+    [...document.querySelectorAll('link[rel="alternate"]')].map((link) => [
+      link.getAttribute('hreflang'),
+      link.getAttribute('href')
+    ])
+  )
+  return { document, alternates }
+}
+
+describe('Layout', () => {
+  test('sets the page language from the path', async () => {
+    expect((await head('/elements/link/', ['en', 'pt-br'])).document.documentElement.lang).toBe(
+      'en'
+    )
+    expect(
+      (await head('/pt-br/elements/link/', ['en', 'pt-br'])).document.documentElement.lang
+    ).toBe('pt-BR')
+  })
+
+  test('sets the title and description', async () => {
+    const { document } = await head('/elements/link/', ['en'])
+
+    expect(document.title).toBe('Links')
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
+      'About links'
+    )
+  })
+
+  test('links a translated page to each language, with English as the default', async () => {
+    const { alternates } = await head('/pt-br/elements/link/', ['en', 'pt-br'])
+
+    expect(alternates).toEqual({
+      en: `${site}/elements/link/`,
+      'pt-BR': `${site}/pt-br/elements/link/`,
+      'x-default': `${site}/elements/link/`
+    })
+  })
+
+  test('links a page in one language to no alternates', async () => {
+    const { alternates } = await head('/elements/link/', ['en'])
+
+    expect(alternates).toEqual({})
+  })
+})

@@ -3,8 +3,8 @@
 A site of accessibility examples used in mentorships. Some examples are inaccessible on purpose.
 
 - **Workflow**: issues, branches, commits and PRs follow [CONTRIBUTING.md](CONTRIBUTING.md). Leave changes uncommitted for the user to review; commit, push or open a PR only when asked, and ask for each step separately.
-- **Intentionally inaccessible examples**: never fix them. Each broken element carries a `{/* biome-ignore lint/a11y/<rule>: <reason> */}` on the line before it; keep those comments in step with the example.
+- **Intentionally inaccessible examples**: never fix them. Each broken element carries a `{/* biome-ignore lint/a11y/<rule>: <reason> */}` on the line before it; keep those comments in step with the example. Their unit tests assert what is broken, so a fix fails them.
 - **Both languages**: each page is one template in `src/pages/[...locale]/`, with its text in `src/i18n/pages/` (see **Adding an example** in CONTRIBUTING.md). When a page has a Portuguese dictionary, a change to its text is made in both languages.
 - **Comments**: only explain a _why_ the code can't show. Don't restate the code or mention how the repo used to be.
-- **Checks**: `pnpm lint`, `pnpm typecheck` and `pnpm build` must pass. For visual changes, compare the pages in light and dark mode before and after.
+- **Checks**: `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build` must pass. For visual changes, compare the pages in light and dark mode before and after.
 - **Docs**: update the docs a change affects in the same PR, using the table in CONTRIBUTING.md's **Keeping docs current** section.

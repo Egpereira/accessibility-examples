@@ -18,6 +18,8 @@ All commands are run from the root of the project, from a terminal:
 | `pnpm run lint:fix`        | Apply Biome's safe fixes and formatting          |
 | `pnpm run format`          | Format your code                                 |
 | `pnpm run typecheck`       | Type-check with `astro check`                    |
+| `pnpm run test`            | Run the unit tests once                          |
+| `pnpm run test:watch`      | Run the unit tests on every change               |
 
 ## Contributing
 
