@@ -4,12 +4,7 @@ type LevelPropHeadingProps = {
   className?: string
 }
 
-export const LevelPropHeading = ({
-  level,
-  children,
-  className = ''
-}: LevelPropHeadingProps) => {
+export const LevelPropHeading = ({ level, children, className = '' }: LevelPropHeadingProps) => {
   const Tag = `h${level}` as const
   return <Tag className={className}>{children}</Tag>
 }
-

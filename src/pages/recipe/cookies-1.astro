@@ -8,27 +8,24 @@ import { StarRating } from '@components/star-rating'
 ---
 
 <Layout
-  title='Recipe blog example'
-  description='An example page designed to demonstrate recommended accessibility practices.'
+  title="Recipe blog example"
+  description="An example page designed to demonstrate recommended accessibility practices."
 >
-  <main
-    aria-labelledby='title'
-    class='mx-auto grid max-w-3xl gap-8 px-5 py-8 text-base sm:text-lg'
-  >
-    <div class='grid gap-4'>
-      <h1 id='title' class='text-3xl font-bold sm:text-4xl'>Delicious Chocolate Chip Cookies</h1>
+  <main aria-labelledby="title" class="mx-auto grid max-w-3xl gap-8 px-5 py-8 text-base sm:text-lg">
+    <div class="grid gap-4">
+      <h1 id="title" class="text-3xl font-bold sm:text-4xl">Delicious Chocolate Chip Cookies</h1>
       <Image
         src={cookies}
         width={728}
         alt=`Freshly baked chocolate chip cookies on a wire cooling rack. In the center, a broken cookie reveals a gooey, melted chocolate interior. Several whole cookies surround it, showcasing golden-brown edges and chocolate chips scattered throughout.`
-        class='rounded-lg shadow-lg'
-        loading='eager'
+        class="rounded-lg shadow-lg"
+        loading="eager"
       />
-      <StarRating legend='Rate this recipe' client:load />
+      <StarRating legend="Rate this recipe" client:load />
     </div>
-    <section aria-labelledby='ingredients' class='grid gap-4'>
-      <h2 id='ingredients' class='text-2xl font-bold sm:text-3xl'>Ingredients</h2>
-      <ul aria-labelledby='ingredients' class='grid list-inside list-disc gap-2'>
+    <section aria-labelledby="ingredients" class="grid gap-4">
+      <h2 id="ingredients" class="text-2xl font-bold sm:text-3xl">Ingredients</h2>
+      <ul aria-labelledby="ingredients" class="grid list-inside list-disc gap-2">
         <li>2 1/4 cups (280g) all-purpose flour</li>
         <li>1 tsp baking soda</li>
         <li>1 tsp salt</li>
@@ -40,9 +37,9 @@ import { StarRating } from '@components/star-rating'
         <li>2 cups (340g) semi-sweet chocolate chips</li>
       </ul>
     </section>
-    <section aria-labelledby='instructions' class='grid gap-4'>
-      <h2 id='instructions' class='text-2xl font-bold sm:text-3xl'>Instructions</h2>
-      <ol aria-labelledby='instructions' class='grid list-inside list-decimal gap-2'>
+    <section aria-labelledby="instructions" class="grid gap-4">
+      <h2 id="instructions" class="text-2xl font-bold sm:text-3xl">Instructions</h2>
+      <ol aria-labelledby="instructions" class="grid list-inside list-decimal gap-2">
         <li>Preheat the oven to 375°F (190°C). Line baking sheets with parchment paper.</li>
         <li>In a bowl, whisk together flour, baking soda, and salt.</li>
         <li>

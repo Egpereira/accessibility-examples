@@ -8,29 +8,29 @@ import { StarRating } from '@components/star-rating'
 ---
 
 <Layout
-  title='Exemplo de blog de receitas'
-  description='Uma página de exemplo destinada a demonstrar práticas recomendadas de acessibilidade.'
+  title="Exemplo de blog de receitas"
+  description="Uma página de exemplo destinada a demonstrar práticas recomendadas de acessibilidade."
 >
   <main
-    aria-labelledby='title'
-    class='bg mx-auto grid max-w-3xl gap-8 px-5 py-8 text-base sm:text-lg'
+    aria-labelledby="title"
+    class="bg mx-auto grid max-w-3xl gap-8 px-5 py-8 text-base sm:text-lg"
   >
-    <div class='grid gap-4'>
-      <h1 id='title' class='text-3xl font-bold sm:text-4xl'>
+    <div class="grid gap-4">
+      <h1 id="title" class="text-3xl font-bold sm:text-4xl">
         Deliciosos Cookies com Gotas de Chocolate
       </h1>
       <Image
         src={cookies}
         width={728}
         alt=`Cookies com gotas de chocolate recém-assados em uma grade de resfriamento. No centro, um cookie quebrado revela um interior de chocolate derretido e cremoso. Vários cookies inteiros o cercam, exibindo bordas marrom-douradas e lascas de chocolate espalhadas.`
-        class='rounded-lg shadow-lg'
-        loading='eager'
+        class="rounded-lg shadow-lg"
+        loading="eager"
       />
-      <StarRating legend='Avalie esta receita' client:load />
+      <StarRating legend="Avalie esta receita" client:load />
     </div>
-    <section aria-labelledby='ingredients' class='grid gap-4'>
-      <h2 id='ingredients' class='text-2xl font-bold sm:text-3xl'>Ingredientes</h2>
-      <ul aria-labelledby='ingredients' class='grid list-inside list-disc gap-2'>
+    <section aria-labelledby="ingredients" class="grid gap-4">
+      <h2 id="ingredients" class="text-2xl font-bold sm:text-3xl">Ingredientes</h2>
+      <ul aria-labelledby="ingredients" class="grid list-inside list-disc gap-2">
         <li>2 1/4 xícaras (280g) de farinha de trigo</li>
         <li>1 colher de chá de bicarbonato de sódio</li>
         <li>1 colher de chá de sal</li>
@@ -42,9 +42,9 @@ import { StarRating } from '@components/star-rating'
         <li>2 xícaras (340g) de gotas de chocolate meio amargo</li>
       </ul>
     </section>
-    <section aria-labelledby='instructions' class='grid gap-4'>
-      <h2 id='instructions' class='text-2xl font-bold sm:text-3xl'>Instruções</h2>
-      <ol aria-labelledby='instructions' class='grid list-inside list-decimal gap-2'>
+    <section aria-labelledby="instructions" class="grid gap-4">
+      <h2 id="instructions" class="text-2xl font-bold sm:text-3xl">Instruções</h2>
+      <ol aria-labelledby="instructions" class="grid list-inside list-decimal gap-2">
         <li>Pré-aqueça o forno a 190°C. Forre as assadeiras com papel manteiga.</li>
         <li>Em uma tigela, misture a farinha, o bicarbonato e o sal.</li>
         <li>

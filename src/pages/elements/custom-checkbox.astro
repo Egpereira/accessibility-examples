@@ -3,54 +3,75 @@ import Layout from '@layouts/Layout.astro'
 ---
 
 <Layout
-  title='Custom Checkbox'
-  description='Examples of accessible custom checkbox implementations that work for keyboard users, screen readers, and touch users.'
+  title="Custom Checkbox"
+  description="Examples of accessible custom checkbox implementations that work for keyboard users, screen readers, and touch users."
 >
-  <main class='py-16 text-base sm:text-lg'>
-    <div class='mx-auto grid w-11/12 max-w-4xl gap-10'>
-      <h1 class='text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300'>
+  <main class="py-16 text-base sm:text-lg">
+    <div class="mx-auto grid w-11/12 max-w-4xl gap-10">
+      <h1 class="text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300">
         Custom Checkbox
       </h1>
-      <p class='text-xl sm:text-2xl'>
+      <p class="text-xl sm:text-2xl">
         This custom checkbox is accessible for keyboard users, screen readers, and touch users! The
         following examples demonstrate how to create an accessible custom checkbox while maintaining
         all the native functionality.
       </p>
 
       <section
-        aria-labelledby='custom-checkbox'
-        class='grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600'
+        aria-labelledby="custom-checkbox"
+        class="grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600"
       >
-        <h2 id='custom-checkbox' class='text-2xl font-bold sm:text-3xl'>
+        <h2 id="custom-checkbox" class="text-2xl font-bold sm:text-3xl">
           Custom Checkbox Examples
         </h2>
-        <div class='grid w-full gap-6'>
-          <label class='custom-checkbox'>
-            <input type='checkbox' id='checkbox1' />
-            <svg width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'>
-              <rect class='checkbox__background' width='28' height='28' x='2' y='2' rx='4' ry='4'>
-              </rect>
-              <polyline class='checkbox__checkmark' points='7,16 13,22 25,10'></polyline>
+        <div class="grid w-full gap-6">
+          <label class="custom-checkbox">
+            <input type="checkbox" id="checkbox1">
+            <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+              <rect
+                class="checkbox__background"
+                width="28"
+                height="28"
+                x="2"
+                y="2"
+                rx="4"
+                ry="4"
+              ></rect>
+              <polyline class="checkbox__checkmark" points="7,16 13,22 25,10"></polyline>
             </svg>
             <span>I accept the terms and conditions</span>
           </label>
 
-          <label class='custom-checkbox'>
-            <input type='checkbox' id='checkbox2' checked />
-            <svg width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'>
-              <rect class='checkbox__background' width='28' height='28' x='2' y='2' rx='4' ry='4'>
-              </rect>
-              <polyline class='checkbox__checkmark' points='7,16 13,22 25,10'></polyline>
+          <label class="custom-checkbox">
+            <input type="checkbox" id="checkbox2" checked>
+            <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+              <rect
+                class="checkbox__background"
+                width="28"
+                height="28"
+                x="2"
+                y="2"
+                rx="4"
+                ry="4"
+              ></rect>
+              <polyline class="checkbox__checkmark" points="7,16 13,22 25,10"></polyline>
             </svg>
             <span>Send weekly newsletter</span>
           </label>
 
-          <label class='custom-checkbox'>
-            <input type='checkbox' id='checkbox3' disabled />
-            <svg width='32' height='32' viewBox='0 0 32 32' aria-hidden='true'>
-              <rect class='checkbox__background' width='28' height='28' x='2' y='2' rx='4' ry='4'>
-              </rect>
-              <polyline class='checkbox__checkmark' points='7,16 13,22 25,10'></polyline>
+          <label class="custom-checkbox">
+            <input type="checkbox" id="checkbox3" disabled>
+            <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+              <rect
+                class="checkbox__background"
+                width="28"
+                height="28"
+                x="2"
+                y="2"
+                rx="4"
+                ry="4"
+              ></rect>
+              <polyline class="checkbox__checkmark" points="7,16 13,22 25,10"></polyline>
             </svg>
             <span>Disabled option</span>
           </label>
@@ -58,15 +79,15 @@ import Layout from '@layouts/Layout.astro'
       </section>
 
       <section
-        aria-labelledby='native-checkbox'
-        class='grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600'
+        aria-labelledby="native-checkbox"
+        class="grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600"
       >
-        <h2 id='native-checkbox' class='text-2xl font-bold sm:text-3xl'>
+        <h2 id="native-checkbox" class="text-2xl font-bold sm:text-3xl">
           For Comparison: Native Checkbox
         </h2>
-        <div class='grid w-full gap-6'>
-          <label class='flex items-center gap-2'>
-            <input type='checkbox' />
+        <div class="grid w-full gap-6">
+          <label class="flex items-center gap-2">
+            <input type="checkbox">
             <span>Native browser checkbox</span>
           </label>
         </div>
@@ -76,7 +97,7 @@ import Layout from '@layouts/Layout.astro'
 </Layout>
 
 <style>
-  /* svg {
+/* svg {
     display: none;
   }
 
@@ -85,91 +106,91 @@ import Layout from '@layouts/Layout.astro'
     position: static !important;
   } */
 
-  .custom-checkbox {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    cursor: pointer;
-    position: relative;
-    padding: 0.5rem;
-  }
+.custom-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  position: relative;
+  padding: 0.5rem;
+}
 
-  /* Hide checkbox inclusively */
-  .custom-checkbox input[type='checkbox'] {
-    position: absolute;
-    width: 32px;
-    height: 32px;
-    opacity: 0;
-    cursor: pointer;
-  }
+/* Hide checkbox inclusively */
+.custom-checkbox input[type="checkbox"] {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  opacity: 0;
+  cursor: pointer;
+}
 
-  /* SVG checkbox visual */
-  .custom-checkbox svg {
-    flex-shrink: 0;
-  }
+/* SVG checkbox visual */
+.custom-checkbox svg {
+  flex-shrink: 0;
+}
 
+.checkbox__background {
+  fill: white;
+  stroke: #333;
+  stroke-width: 2;
+}
+
+.checkbox__checkmark {
+  stroke: transparent;
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+/* Focus state */
+.custom-checkbox input:focus-visible + svg {
+  outline: 3px solid;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Checked state */
+.custom-checkbox input:checked + svg .checkbox__background {
+  fill: #a5b4fc;
+}
+
+.custom-checkbox input:checked + svg .checkbox__checkmark {
+  stroke: #000;
+  stroke-dashoffset: 0;
+}
+
+/* Disabled state */
+.custom-checkbox input:disabled + svg {
+  opacity: 0.5;
+}
+
+.custom-checkbox input:disabled + svg .checkbox__background {
+  fill: #f0f0f0;
+}
+
+/* Hover state */
+.custom-checkbox:hover input:not(:disabled) + svg .checkbox__background {
+  stroke: #a5b4fc;
+  stroke-width: 3;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
   .checkbox__background {
-    fill: white;
-    stroke: #333;
-    stroke-width: 2;
-  }
-
-  .checkbox__checkmark {
-    stroke: transparent;
-    stroke-width: 3;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 40;
-    stroke-dashoffset: 40;
-    transition: stroke-dashoffset 0.5s ease;
-  }
-
-  /* Focus state */
-  .custom-checkbox input:focus-visible + svg {
-    outline: 3px solid;
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
-
-  /* Checked state */
-  .custom-checkbox input:checked + svg .checkbox__background {
-    fill: #a5b4fc;
+    fill: #1f2937;
+    stroke: #9ca3af;
   }
 
   .custom-checkbox input:checked + svg .checkbox__checkmark {
-    stroke: #000;
-    stroke-dashoffset: 0;
-  }
-
-  /* Disabled state */
-  .custom-checkbox input:disabled + svg {
-    opacity: 0.5;
+    stroke: black;
   }
 
   .custom-checkbox input:disabled + svg .checkbox__background {
-    fill: #f0f0f0;
+    fill: #374151;
   }
-
-  /* Hover state */
-  .custom-checkbox:hover input:not(:disabled) + svg .checkbox__background {
-    stroke: #a5b4fc;
-    stroke-width: 3;
-  }
-
-  /* Dark mode support */
-  @media (prefers-color-scheme: dark) {
-    .checkbox__background {
-      fill: #1f2937;
-      stroke: #9ca3af;
-    }
-
-    .custom-checkbox input:checked + svg .checkbox__checkmark {
-      stroke: black;
-    }
-
-    .custom-checkbox input:disabled + svg .checkbox__background {
-      fill: #374151;
-    }
-  }
+}
 </style>
