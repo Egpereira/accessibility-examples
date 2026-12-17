@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { examples } from '../src/examples'
+import { examplePages } from '../src/examples'
 
 type Theme = 'light' | 'dark'
 /** Rule id -> number of elements that break it. */
@@ -47,7 +47,7 @@ const expected: Record<string, Partial<Record<Theme, Violations>>> = {
   }
 }
 
-const pages = [{ path: '', availableIn: ['en', 'pt-br'] }, ...examples]
+const pages = [{ path: '', availableIn: ['en', 'pt-br'] }, ...examplePages]
 
 for (const { path, availableIn } of pages) {
   for (const locale of availableIn) {

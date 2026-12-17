@@ -1,5 +1,7 @@
 ---
+import BrokenOnPurpose from '@components/broken-on-purpose.astro'
 import RichText from '@components/rich-text.astro'
+import WcagCriteria from '@components/wcag-criteria.astro'
 import { hidingTechniquesStrings } from '@i18n/pages/hiding-techniques'
 import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
 import { ui } from '@i18n/ui'
@@ -22,6 +24,7 @@ const t = translate(hidingTechniquesStrings, locale)
       <p class="text-xl sm:text-2xl">
         <RichText html={t.intro} />
       </p>
+      <BrokenOnPurpose locale={locale} sections={[{ id: 'aria', heading: 'ARIA' }]} />
       <section aria-labelledby="example-elements" class="grid w-full place-items-start gap-4">
         <h2 id="example-elements" class="text-2xl font-bold sm:text-3xl">{t.reference.heading}</h2>
         <div class="example grid w-full gap-4">
@@ -146,6 +149,8 @@ const t = translate(hidingTechniquesStrings, locale)
           </div>
         </section>
       </section>
+
+      <WcagCriteria locale={locale} />
     </div>
   </main>
 </Layout>

@@ -1,5 +1,7 @@
 ---
+import BrokenOnPurpose from '@components/broken-on-purpose.astro'
 import RichText from '@components/rich-text.astro'
+import WcagCriteria from '@components/wcag-criteria.astro'
 import { accessibilityTestingStrings } from '@i18n/pages/accessibility-testing'
 import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
 import { ui } from '@i18n/ui'
@@ -22,6 +24,19 @@ const t = translate(accessibilityTestingStrings, locale)
       <p class="text-xl sm:text-2xl">
         <RichText html={t.intro} />
       </p>
+      <BrokenOnPurpose
+        locale={locale}
+        sections={[
+          { id: 'low-contrast', heading: t.lowContrast.heading },
+          { id: 'missing-alt', heading: t.missingAlt.heading },
+          { id: 'empty-links', heading: t.emptyLinks.heading },
+          { id: 'missing-labels', heading: t.missingLabels.heading },
+          { id: 'empty-buttons', heading: t.emptyButtons.heading },
+          { id: 'generic-links', heading: t.genericLinks.heading },
+          { id: 'heading-order', heading: t.headingOrder.heading },
+          { id: 'invisible-focus', heading: t.invisibleFocus.heading }
+        ]}
+      />
 
       <!-- Issue 1: Low contrast -->
       <section aria-labelledby="low-contrast" class="grid w-full place-items-start gap-4">
@@ -143,6 +158,8 @@ const t = translate(accessibilityTestingStrings, locale)
           <a href="#">{t.goodExamples.link}</a>
         </div>
       </section>
+
+      <WcagCriteria locale={locale} />
     </div>
   </main>
 </Layout>

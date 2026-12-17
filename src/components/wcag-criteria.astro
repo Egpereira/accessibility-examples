@@ -1,0 +1,36 @@
+---
+import TextLink from '@components/text-link.astro'
+import { defaultLocale, type Locale, stripLocale } from '@i18n/locales'
+import { ui } from '@i18n/ui'
+import { exampleFor } from '@/examples'
+import { criteria, understandingUrl } from '@/wcag'
+
+type Props = { locale: Locale }
+
+const { locale } = Astro.props
+const t = ui[locale].wcagCriteria
+const example = exampleFor(stripLocale(Astro.url.pathname))
+// W3C's Understanding pages are in English only, so other languages warn before leaving.
+const linksInEnglish = locale !== defaultLocale
+const items = example.criteria.map((number) => ({
+  href: understandingUrl(number),
+  label: [number, criteria[number].name[locale], linksInEnglish && t.inEnglish]
+    .filter(Boolean)
+    .join(' '),
+  level: `${t.level} ${criteria[number].level}`
+}))
+---
+
+<section aria-labelledby="wcag-criteria" class="grid w-full place-items-start gap-4">
+  <h2 id="wcag-criteria" class="text-2xl font-bold sm:text-3xl">{t.heading}</h2>
+  <ul class="grid list-inside list-disc gap-2">
+    {items.map(({ href, label, level }) => (
+      <li>
+        <TextLink href={href} hreflang={linksInEnglish ? 'en' : undefined}>
+          {label}
+        </TextLink>
+        {` – ${level}`}
+      </li>
+    ))}
+  </ul>
+</section>
