@@ -4,6 +4,6 @@
 [build]
   command = "pnpm run build"
   publish = "dist"
-  # Exit 0 skips the build. Only `main` (production) and pull requests (deploy previews) are built;
-  # a pushed branch without a PR is not.
-  ignore = '[ "$CONTEXT" = "branch-deploy" ]'
+  # Exit 0 skips the build. Built: `production` (the live site), `main` (staging, as a branch
+  # deploy) and pull requests (deploy previews). Any other pushed branch without a PR is not.
+  ignore = '[ "$CONTEXT" = "branch-deploy" ] && [ "$BRANCH" != "main" ]'
