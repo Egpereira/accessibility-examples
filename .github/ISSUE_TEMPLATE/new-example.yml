@@ -1,0 +1,44 @@
+name: New example
+description: Propose an accessibility example for the site.
+title: "Add a … example"
+labels: ["content"]
+body:
+  - type: textarea
+    id: teaches
+    attributes:
+      label: What it teaches
+      description: The pattern or barrier the example shows, and who it affects.
+    validations:
+      required: true
+  - type: input
+    id: wcag
+    attributes:
+      label: WCAG success criteria
+      description: For example "1.1.1 Non-text Content, 2.4.4 Link Purpose (In Context)".
+    validations:
+      required: false
+  - type: dropdown
+    id: versions
+    attributes:
+      label: Versions
+      description: Which versions of the example the page should show.
+      options:
+        - Accessible only
+        - Accessible and inaccessible
+        - Inaccessible only, to practice finding the issues
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How to test it
+      description: How someone checks the difference with a keyboard, a screen reader or a tool.
+    validations:
+      required: false
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Articles, specs or other examples it builds on. Credit adapted work here.
+    validations:
+      required: false

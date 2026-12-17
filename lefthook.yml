@@ -1,0 +1,22 @@
+# Installed by `pnpm install` (the `prepare` script). Described in CONTRIBUTING.md (Git hooks).
+
+pre-commit:
+  jobs:
+    - name: biome
+      run: pnpm exec biome check --write --no-errors-on-unmatched {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: lint
+      run: pnpm run lint
+    - name: typecheck
+      run: pnpm run typecheck
+    - name: unit-tests
+      run: pnpm run --if-present test
