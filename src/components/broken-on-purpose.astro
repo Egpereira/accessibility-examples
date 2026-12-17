@@ -1,0 +1,29 @@
+---
+import TextLink from '@components/text-link.astro'
+import type { Locale } from '@i18n/locales'
+import { ui } from '@i18n/ui'
+
+type Props = {
+  locale: Locale
+  /** The sections that are inaccessible on purpose: the id of each heading, and its text. */
+  sections: { id: string; heading: string }[]
+}
+
+const { locale, sections } = Astro.props
+const t = ui[locale].brokenOnPurpose
+---
+
+<section
+  aria-labelledby="broken-on-purpose"
+  class="grid w-full gap-2 rounded-lg border-2 border-amber-600 bg-amber-50 px-4 py-4 dark:border-amber-400 dark:bg-amber-950"
+>
+  <h2 id="broken-on-purpose" class="text-xl font-bold sm:text-2xl">{t.heading}</h2>
+  <p>{t.intro}</p>
+  <ul class="grid list-inside list-disc gap-1">
+    {sections.map(({ id, heading }) => (
+      <li>
+        <TextLink href={`#${id}`}>{heading}</TextLink>
+      </li>
+    ))}
+  </ul>
+</section>

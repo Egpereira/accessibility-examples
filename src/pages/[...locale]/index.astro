@@ -1,39 +1,56 @@
 ---
-import ExampleCard from '@components/example-card.astro'
+import TextLink from '@components/text-link.astro'
 import { localizePath } from '@i18n/locales'
 import { indexStrings } from '@i18n/pages/index'
 import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
 import Layout from '@layouts/Layout.astro'
-import { examples } from '@/examples'
+import { examples, topics } from '@/examples'
 
 export const getStaticPaths = () => localeStaticPaths(indexStrings)
 
 const { locale } = Astro.props
 const t = translate(indexStrings, locale)
-const listed = examples.filter((example) => example.availableIn.includes(locale))
+const groups = topics
+  .map((topic) => ({
+    topic,
+    examples: examples.filter(
+      (example) => example.topic === topic && availableLocales(example.strings).includes(locale)
+    )
+  }))
+  .filter((group) => group.examples.length > 0)
 ---
 
 <Layout title={t.title} description={t.description} availableIn={availableLocales(indexStrings)}>
-  <main aria-labelledby="title" class="py-8">
-    <div class="mx-auto grid w-11/12 max-w-4xl place-items-center gap-10 text-center">
-      <h1
-        id="title"
-        class="hyphens-auto text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300"
-      >
-        {t.title}
-      </h1>
-      <p class="text-xl sm:text-2xl">{t.description}</p>
-      <ul
-        class="list grid grid-cols-1 justify-items-start gap-2 text-base marker:text-indigo-600 sm:text-lg md:grid-cols-2"
-      >
-        {listed.map((example) => (
-          <li class='w-full text-left'>
-            <ExampleCard href={localizePath(example.path, locale)}>
-              {t.examples[example.key]}
-            </ExampleCard>
-          </li>
-        ))}
-      </ul>
+  <main aria-labelledby="title" class="py-8 text-base sm:text-lg">
+    <div class="mx-auto grid w-11/12 max-w-2xl gap-10">
+      <div class="grid gap-6">
+        <h1
+          id="title"
+          class="hyphens-auto text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300"
+        >
+          {t.title}
+        </h1>
+        <p class="text-xl sm:text-2xl">{t.description}</p>
+      </div>
+      {groups.map((group) => (
+        <section aria-labelledby={group.topic} class='grid gap-3'>
+          <h2 id={group.topic} class='text-2xl font-bold sm:text-3xl'>
+            {t.topics[group.topic]}
+          </h2>
+          <ul class='grid gap-3'>
+            {group.examples.map((example) => (
+              <li>
+                <TextLink href={localizePath(example.path, locale)}>
+                  {translate(example.strings, locale).title}
+                </TextLink>
+                {example.brokenOnPurpose && (
+                  <span class='text-gray-600 dark:text-gray-400'>{` (${t.brokenOnPurpose})`}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   </main>
 </Layout>

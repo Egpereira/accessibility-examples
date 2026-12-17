@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { examples } from '../src/examples'
+import { examplePages } from '../src/examples'
 
 type Theme = 'light' | 'dark'
 /** Rule id -> number of elements that break it. */
@@ -41,13 +41,14 @@ const expected: Record<string, Partial<Record<Theme, Violations>>> = {
     light: { 'aria-hidden-focus': 1 },
     dark: { 'aria-hidden-focus': 1 }
   },
+  // Lighthouse doesn't weigh page-has-heading-one, so this page still scores 100 there.
   '/recipe/cookies-2': {
-    light: { 'landmark-one-main': 1, 'page-has-heading-one': 1, region: 5 },
-    dark: { 'landmark-one-main': 1, 'page-has-heading-one': 1, region: 5 }
+    light: { 'page-has-heading-one': 1 },
+    dark: { 'page-has-heading-one': 1 }
   }
 }
 
-const pages = [{ path: '', availableIn: ['en', 'pt-br'] }, ...examples]
+const pages = [{ path: '', availableIn: ['en', 'pt-br'] }, ...examplePages]
 
 for (const { path, availableIn } of pages) {
   for (const locale of availableIn) {

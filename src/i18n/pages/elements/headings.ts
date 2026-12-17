@@ -31,6 +31,14 @@ const en = {
       subHeading: 'Sub-heading',
       subSubHeading: 'Sub-sub-heading'
     }
+  },
+  howToTest: {
+    keyboard:
+      'Press <kbd>Tab</kbd> through the page: no heading takes focus. Headings are for finding your way with a screen reader, not stops for the keyboard.',
+    screenReader:
+      'Open the list of headings (<kbd>VO</kbd>+<kbd>U</kbd> in VoiceOver, <kbd>NVDA</kbd>+<kbd>F7</kbd> in NVDA) and check each live example: its levels follow the section it sits in without skipping one, and the aria-level heading is announced at its aria-level, not as an h2.',
+    tools:
+      'HeadingsMap shows the page’s outline as a screen reader gets it, and marks skipped levels.'
   }
 }
 
@@ -69,6 +77,14 @@ const ptBr: typeof en = {
       subHeading: 'Sub-subtítulo',
       subSubHeading: 'Sub-sub-subtítulo'
     }
+  },
+  howToTest: {
+    keyboard:
+      'Pressione <kbd>Tab</kbd> pela página: nenhum título recebe o foco. Títulos servem para se localizar com leitor de tela, não como paradas do teclado.',
+    screenReader:
+      'Abra a lista de títulos (<kbd>VO</kbd>+<kbd>U</kbd> no VoiceOver, <kbd>NVDA</kbd>+<kbd>F7</kbd> no NVDA) e confira cada exemplo ao vivo: os níveis seguem a seção em que ele está, sem pular nenhum, e o título com aria-level é anunciado no nível do aria-level, não como h2.',
+    tools:
+      'O HeadingsMap mostra a estrutura de títulos da página como um leitor de tela a recebe, e marca os níveis pulados.'
   }
 }
 

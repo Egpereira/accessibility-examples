@@ -64,7 +64,15 @@ const en = {
   bookTitle: 'Modern CSS',
   addToCart: 'Add to cart',
   addBookHiddenInside: 'Add <span class="visually-hidden">Modern CSS</span> to cart',
-  addBookHiddenAfter: 'Add to cart<span class="visually-hidden">, Modern CSS</span>'
+  addBookHiddenAfter: 'Add to cart<span class="visually-hidden">, Modern CSS</span>',
+  howToTest: {
+    keyboard:
+      'Press <kbd>Tab</kbd> through the links, fields and buttons. Each icon button is reached and shows a focus indicator, even with no visible text.',
+    screenReader:
+      'Move to each control and listen to its name and description. In the label in name section, the wrong implementation’s name doesn’t contain its visible text, so someone using speech recognition who says what they see can’t activate it.',
+    tools:
+      'The browser’s developer tools show each element’s computed name and where it comes from (in Chrome, Elements, then Accessibility). axe DevTools reports two names that replace the visible text: those demos do it on purpose, to show the priority of naming techniques.'
+  }
 }
 
 const ptBr: typeof en = {
@@ -130,7 +138,15 @@ const ptBr: typeof en = {
   bookTitle: 'Modern CSS',
   addToCart: 'Adicionar ao carrinho',
   addBookHiddenInside: 'Adicionar <span class="visually-hidden">Modern CSS</span> ao carrinho',
-  addBookHiddenAfter: 'Adicionar ao carrinho<span class="visually-hidden">, Modern CSS</span>'
+  addBookHiddenAfter: 'Adicionar ao carrinho<span class="visually-hidden">, Modern CSS</span>',
+  howToTest: {
+    keyboard:
+      'Pressione <kbd>Tab</kbd> pelos links, campos e botões. Cada botão de ícone é alcançado e mostra um indicador de foco, mesmo sem texto visível.',
+    screenReader:
+      'Vá até cada controle e ouça o nome e a descrição dele. Na seção de rótulo no nome, o nome da implementação errada não contém o texto visível, então quem usa reconhecimento de voz e fala o que vê não consegue ativá-la.',
+    tools:
+      'As ferramentas de desenvolvedor do navegador mostram o nome calculado de cada elemento e de onde ele vem (no Chrome, Elements e depois Accessibility). O axe DevTools aponta dois nomes que substituem o texto visível: esses exemplos fazem isso de propósito, para mostrar a prioridade das técnicas de nomeação.'
+  }
 }
 
 export const accessibleNamesStrings: Translations<typeof en> = { en, 'pt-br': ptBr }

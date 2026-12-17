@@ -59,6 +59,14 @@ const en = {
       'Enables certain browsers to display the target URL',
       'Enables the contextual menu on right click with features like opening in a new window or tab'
     ]
+  },
+  howToTest: {
+    keyboard:
+      'Press <kbd>Tab</kbd> through the examples. The first span is never reached, and the second gets focus but does nothing on <kbd>Enter</kbd>. The others open their link with <kbd>Enter</kbd>, and only the button also reacts to <kbd>Space</kbd>.',
+    screenReader:
+      'Move through the examples and listen to how each one is announced: the first three are read as plain text, the last three as links. Open the list of links (<kbd>VO</kbd>+<kbd>U</kbd> in VoiceOver, <kbd>NVDA</kbd>+<kbd>F7</kbd> in NVDA): only those three are in it.',
+    tools:
+      'Run axe DevTools or Lighthouse: neither reports the spans, because a span with a click handler is valid HTML. The Tab stops tool in Accessibility Insights for Web shows which examples the keyboard reaches.'
   }
 }
 
@@ -125,6 +133,14 @@ const ptBr: typeof en = {
       'Permite que determinados navegadores exibam o URL de destino',
       'Ativa o menu contextual ao clicar com o botão direito do mouse com recursos como abrir em uma nova janela ou guia'
     ]
+  },
+  howToTest: {
+    keyboard:
+      'Pressione <kbd>Tab</kbd> pelos exemplos. O primeiro span nunca é alcançado, e o segundo recebe o foco, mas não faz nada com <kbd>Enter</kbd>. Os outros abrem o link com <kbd>Enter</kbd>, e só o botão também responde ao <kbd>Espaço</kbd>.',
+    screenReader:
+      'Percorra os exemplos e ouça como cada um é anunciado: os três primeiros são lidos como texto comum, os três últimos como links. Abra a lista de links (<kbd>VO</kbd>+<kbd>U</kbd> no VoiceOver, <kbd>NVDA</kbd>+<kbd>F7</kbd> no NVDA): só esses três aparecem nela.',
+    tools:
+      'Rode o axe DevTools ou o Lighthouse: nenhum dos dois aponta os spans, porque um span com evento de clique é HTML válido. A ferramenta Tab stops do Accessibility Insights for Web mostra quais exemplos o teclado alcança.'
   }
 }
 

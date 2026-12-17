@@ -1,0 +1,53 @@
+---
+import Disclosure from '@components/disclosure.astro'
+import HowToTest from '@components/how-to-test.astro'
+import TextLink from '@components/text-link.astro'
+import WcagCriteria from '@components/wcag-criteria.astro'
+import { localizePath } from '@i18n/locales'
+import { recipeStrings } from '@i18n/pages/recipe/index'
+import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
+import Layout from '@layouts/Layout.astro'
+
+export const getStaticPaths = () => localeStaticPaths(recipeStrings)
+
+const { locale } = Astro.props
+const t = translate(recipeStrings, locale)
+---
+
+<Layout availableIn={availableLocales(recipeStrings)} title={t.title} description={t.description}>
+  <main class="py-16 text-base sm:text-lg">
+    <div class="mx-auto grid w-11/12 max-w-4xl gap-10">
+      <h1 class="text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300">{t.title}</h1>
+      <div class="grid gap-4">
+        <p class="text-xl sm:text-2xl">{t.brief}</p>
+        <ul class="grid list-inside list-disc gap-2">
+          {t.requirements.map((requirement) => <li>{requirement}</li>)}
+        </ul>
+      </div>
+      <div class="grid gap-4">
+        <p class="text-xl sm:text-2xl">{t.results}</p>
+        <ul class="grid list-inside list-disc gap-2">
+          <li>
+            <TextLink href={localizePath('/recipe/cookies-1', locale)}>{t.resultA}</TextLink>
+          </li>
+          <li>
+            <TextLink href={localizePath('/recipe/cookies-2', locale)}>{t.resultB}</TextLink>
+          </li>
+        </ul>
+      </div>
+      <Disclosure summary={t.reveal}>
+        <div class="mt-6 grid gap-10">
+          <div class="grid gap-4">
+            <p>{t.revealText.score}</p>
+            <ul class="grid list-inside list-disc gap-2">
+              {t.revealText.problems.map((problem) => <li>{problem}</li>)}
+            </ul>
+            <p>{t.revealText.lesson}</p>
+          </div>
+          <HowToTest locale={locale} steps={t.howToTest} />
+          <WcagCriteria locale={locale} />
+        </div>
+      </Disclosure>
+    </div>
+  </main>
+</Layout>

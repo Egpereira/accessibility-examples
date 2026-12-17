@@ -1,7 +1,10 @@
 ---
+import BrokenOnPurpose from '@components/broken-on-purpose.astro'
 import Disclosure from '@components/disclosure.astro'
 import ExampleSection from '@components/example-section.astro'
+import HowToTest from '@components/how-to-test.astro'
 import RichText from '@components/rich-text.astro'
+import WcagCriteria from '@components/wcag-criteria.astro'
 import { localizePath } from '@i18n/locales'
 import { linkStrings } from '@i18n/pages/elements/link'
 import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
@@ -20,6 +23,14 @@ const home = localizePath('/', locale)
     <div class="mx-auto grid w-11/12 max-w-4xl gap-10">
       <h1 class="text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300">{t.title}</h1>
       <p class="text-xl sm:text-2xl"><RichText html={t.intro} /></p>
+      <BrokenOnPurpose
+        locale={locale}
+        sections={[
+          { id: 'click', heading: t.click.heading },
+          { id: 'click-index', heading: t.clickIndex.heading },
+          { id: 'click-index-keyboard', heading: t.clickIndexKeyboard.heading }
+        ]}
+      />
       <ExampleSection id="click" heading={t.click.heading}>
         <Disclosure summary={ui[locale].behavior}>
           <div class="px-4">
@@ -142,6 +153,9 @@ const home = localizePath('/', locale)
           </a>
         </div>
       </ExampleSection>
+
+      <HowToTest locale={locale} steps={t.howToTest} />
+      <WcagCriteria locale={locale} />
     </div>
   </main>
 </Layout>

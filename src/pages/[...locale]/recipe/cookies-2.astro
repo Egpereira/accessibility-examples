@@ -17,7 +17,8 @@ const t = translate(cookiesStrings, locale)
   title={t.inaccessible.title}
   description={t.inaccessible.description}
 >
-  <div class="bg mx-auto grid max-w-3xl gap-8 px-5 py-8 text-base sm:text-lg">
+  {/* The <main> keeps Lighthouse's accessibility score at 100, which is the comparison's point: the barriers left are ones automated tools miss. */}
+  <main class="bg mx-auto grid max-w-3xl gap-8 px-5 py-8 text-base sm:text-lg">
     <div class="grid gap-4">
       <span class="text-3xl font-bold sm:text-4xl">{t.heading}</span>
       <Image
@@ -43,5 +44,5 @@ const t = translate(cookiesStrings, locale)
         ))}
       </div>
     </div>
-  </div>
+  </main>
 </Layout>

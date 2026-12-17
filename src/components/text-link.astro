@@ -6,6 +6,7 @@ type Props = HTMLAttributes<'a'> & { href: string }
 const { href, class: className, ...attributes } = Astro.props
 ---
 
+{/* No whitespace around the slot, or the underline runs past the text into a space. */}
 {/* biome-ignore lint/a11y/useAnchorContent: the link text comes from the slot */}
 <a
   href={href}
@@ -14,6 +15,5 @@ const { href, class: className, ...attributes } = Astro.props
     'text-indigo-600 underline underline-offset-2 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-200',
     className
   ]}
+  ><slot /></a
 >
-  <slot />
-</a>

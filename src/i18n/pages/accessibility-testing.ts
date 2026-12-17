@@ -51,6 +51,14 @@ const en = {
     nameLabel: 'Name (with label):',
     button: 'Button with text',
     link: 'Descriptive link text'
+  },
+  howToTest: {
+    keyboard:
+      'Press <kbd>Tab</kbd> through the page. Issue 8’s button gets focus with no visible indicator, and the empty link and button are reached but give no clue of what they do.',
+    screenReader:
+      'Open the lists of links, form fields and headings (<kbd>VO</kbd>+<kbd>U</kbd> in VoiceOver, <kbd>NVDA</kbd>+<kbd>F7</kbd> in NVDA). The empty link and button and the form fields have no name, “click here” and “Read more” mean nothing out of context, and the headings jump from h2 to h4.',
+    tools:
+      'Run axe DevTools, Lighthouse and FastPass in Accessibility Insights for Web, and compare what each finds with the eight issues. None finds them all: the invisible focus indicator and the generic link text need a person to notice them.'
   }
 }
 
@@ -103,6 +111,14 @@ const ptBr: typeof en = {
     nameLabel: 'Nome (com rótulo):',
     button: 'Botão com texto',
     link: 'Texto de link descritivo'
+  },
+  howToTest: {
+    keyboard:
+      'Pressione <kbd>Tab</kbd> pela página. O botão do problema 8 recebe o foco sem nenhum indicador visível, e o link e o botão vazios são alcançados, mas não dão pista do que fazem.',
+    screenReader:
+      'Abra as listas de links, campos de formulário e títulos (<kbd>VO</kbd>+<kbd>U</kbd> no VoiceOver, <kbd>NVDA</kbd>+<kbd>F7</kbd> no NVDA). O link e o botão vazios e os campos do formulário não têm nome, “clique aqui” e “Leia mais” não dizem nada fora de contexto, e os títulos pulam do h2 para o h4.',
+    tools:
+      'Rode o axe DevTools, o Lighthouse e o FastPass do Accessibility Insights for Web e compare o que cada um encontra com os oito problemas. Nenhum encontra todos: o indicador de foco invisível e o texto genérico de link precisam de uma pessoa para serem notados.'
   }
 }
 

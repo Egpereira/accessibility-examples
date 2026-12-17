@@ -2,7 +2,9 @@
 import { Image } from 'astro:assets'
 import cssBook from '@assets/modern-css-book.jpg'
 import HeartIcon from '@components/heart-icon.astro'
+import HowToTest from '@components/how-to-test.astro'
 import RichText from '@components/rich-text.astro'
+import WcagCriteria from '@components/wcag-criteria.astro'
 import { localizePath } from '@i18n/locales'
 import { accessibleNamesStrings } from '@i18n/pages/accessible-names'
 import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
@@ -321,6 +323,9 @@ const h = t.headings
           </div>
         </section>
       </section>
+
+      <HowToTest locale={locale} steps={t.howToTest} />
+      <WcagCriteria locale={locale} />
     </div>
   </main>
 </Layout>

@@ -1,4 +1,6 @@
 ---
+import HowToTest from '@components/how-to-test.astro'
+import WcagCriteria from '@components/wcag-criteria.astro'
 import { localizePath } from '@i18n/locales'
 import { navigationStrings } from '@i18n/pages/elements/navigation'
 import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
@@ -51,6 +53,10 @@ const home = localizePath('/', locale)
     </nav>
     <h1 class="mb-4 mt-12 text-4xl font-bold">{t.product}</h1>
     <p>{t.welcome}</p>
+    <div class="mt-16 grid gap-10">
+      <HowToTest locale={locale} steps={t.howToTest} />
+      <WcagCriteria locale={locale} />
+    </div>
   </main>
 </Layout>
 
