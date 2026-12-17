@@ -1,0 +1,109 @@
+---
+import {
+  defaultLocale,
+  type Locale,
+  languageLabels,
+  languageTags,
+  locales,
+  localizePath
+} from '@i18n/locales'
+import { ui } from '@i18n/ui'
+import { Check, ChevronDown, Languages } from '@lucide/astro'
+
+type Props = {
+  /** Locales the current page exists in. */
+  availableIn: Locale[]
+}
+
+const { availableIn } = Astro.props
+const pathname = Astro.url.pathname
+const currentLocale = (Astro.currentLocale ?? defaultLocale) as Locale
+const t = ui[currentLocale]
+
+// A page not yet translated links to the other language's home page instead of a 404.
+const languages = locales.map((locale) => {
+  const translated = availableIn.includes(locale)
+  return {
+    locale,
+    tag: languageTags[locale],
+    name: languageLabels[locale].name,
+    note: translated ? undefined : languageLabels[locale].homePage,
+    href: localizePath(translated ? pathname : '/', locale),
+    isCurrent: locale === currentLocale
+  }
+})
+
+import HeaderControl from './header-control.astro'
+---
+
+{/*
+    A popover of links rather than a <select>: each option navigates, and a select that loads a
+    page on change would do so while keyboard users are still arrowing through the options.
+  */}
+<nav id="language-nav" aria-label={t.language}>
+  <HeaderControl id="language-button" popovertarget="language-menu">
+    <Languages size={20} />
+    <span>{currentLocale.toUpperCase()}<span class="sr-only">, {t.switchLanguage}</span></span>
+    <ChevronDown size={16} class="chevron transition-transform" />
+  </HeaderControl>
+  <ul
+    id="language-menu"
+    popover
+    class="min-w-max rounded-lg border border-gray-300 bg-gray-50 p-1 text-base text-gray-900 shadow-lg dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100"
+  >
+    {languages.map((language) => (
+      <li>
+        <a
+          href={language.href}
+          lang={language.tag}
+          hreflang={language.tag}
+          aria-current={language.isCurrent ? 'page' : undefined}
+          class='flex items-center gap-2 rounded-md px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800'
+        >
+          <Check size={18} class={language.isCurrent ? '' : 'invisible'} />
+          <span>
+            {language.name}
+            {language.note && <span class='text-sm'> ({language.note})</span>}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+<script is:inline>
+// Escape and clicks outside already close the popover; tabbing out of it doesn't, and it would
+// stay open over the content that now has focus.
+;(() => {
+  const nav = document.getElementById('language-nav')
+  const menu = document.getElementById('language-menu')
+  nav.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !nav.contains(event.relatedTarget)) menu.hidePopover()
+  })
+})()
+</script>
+
+<style>
+#language-button {
+  anchor-name: --language-button;
+}
+
+#language-button:has(+ :popover-open) .chevron {
+  rotate: 180deg;
+}
+
+#language-menu {
+  position-anchor: --language-button;
+  inset: auto;
+  top: anchor(bottom);
+  right: anchor(right);
+  margin: 0.5rem 0 0;
+}
+
+/* Browsers without anchor positioning open the menu below the header's right edge. */
+@supports not (anchor-name: --a) {
+  #language-menu {
+    top: 4rem;
+    right: 1.25rem;
+  }
+}
+</style>

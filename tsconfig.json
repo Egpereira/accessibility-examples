@@ -7,7 +7,6 @@
       "@assets/*": ["src/assets/*"],
       "@components/*": ["src/components/*"],
       "@i18n/*": ["src/i18n/*"],
-      "@icons/*": ["src/icons/*"],
       "@layouts/*": ["src/layouts/*"]
     },
     "jsx": "react-jsx",

@@ -3,7 +3,6 @@
 import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
-import icon from 'astro-icon'
 
 export default defineConfig({
   site: 'https://accessibility-examples.netlify.app',
@@ -14,7 +13,7 @@ export default defineConfig({
     defaultLocale: 'en',
     locales: ['en', 'pt-br']
   },
-  integrations: [icon(), react()],
+  integrations: [react()],
   vite: {
     plugins: [tailwindcss()]
   }

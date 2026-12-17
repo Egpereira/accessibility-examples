@@ -91,6 +91,8 @@ const t = translate(customCheckboxStrings, locale)
 </Layout>
 
 <style>
+@reference "../../../styles/reset.css";
+
 /* svg {
     display: none;
   }
@@ -127,6 +129,11 @@ const t = translate(customCheckboxStrings, locale)
   fill: white;
   stroke: #333;
   stroke-width: 2;
+
+  @variant dark {
+    fill: #1f2937;
+    stroke: #9ca3af;
+  }
 }
 
 .checkbox__checkmark {
@@ -155,6 +162,10 @@ const t = translate(customCheckboxStrings, locale)
 .custom-checkbox input:checked + svg .checkbox__checkmark {
   stroke: #000;
   stroke-dashoffset: 0;
+
+  @variant dark {
+    stroke: black;
+  }
 }
 
 /* Disabled state */
@@ -164,27 +175,15 @@ const t = translate(customCheckboxStrings, locale)
 
 .custom-checkbox input:disabled + svg .checkbox__background {
   fill: #f0f0f0;
+
+  @variant dark {
+    fill: #374151;
+  }
 }
 
 /* Hover state */
 .custom-checkbox:hover input:not(:disabled) + svg .checkbox__background {
   stroke: #a5b4fc;
   stroke-width: 3;
-}
-
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .checkbox__background {
-    fill: #1f2937;
-    stroke: #9ca3af;
-  }
-
-  .custom-checkbox input:checked + svg .checkbox__checkmark {
-    stroke: black;
-  }
-
-  .custom-checkbox input:disabled + svg .checkbox__background {
-    fill: #374151;
-  }
 }
 </style>

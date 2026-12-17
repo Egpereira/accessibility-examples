@@ -189,11 +189,11 @@ const h = t.headings
           <h3>{h.visibleLabel}</h3>
           <div class="example-container">
             <button type="button" class="icon-button min-w-[175px]" aria-pressed="false">
-              <HeartIcon title={t.like} width={32} class="heart-icon" aria-hidden="true" />
+              <HeartIcon title={t.like} size={32} class="heart-icon" aria-hidden="true" />
               <HeartIcon
                 filled
                 title={t.like}
-                width={32}
+                size={32}
                 class="heart-filled-icon"
                 aria-hidden="true"
               />
@@ -206,11 +206,11 @@ const h = t.headings
           <h3>{h.visuallyHidden}</h3>
           <div class="example-container">
             <button type="button" class="icon-button" aria-pressed="false">
-              <HeartIcon title={t.like} width={32} class="heart-icon" aria-hidden="true" />
+              <HeartIcon title={t.like} size={32} class="heart-icon" aria-hidden="true" />
               <HeartIcon
                 filled
                 title={t.like}
-                width={32}
+                size={32}
                 class="heart-filled-icon"
                 aria-hidden="true"
               />
@@ -228,11 +228,11 @@ const h = t.headings
               aria-pressed="false"
               aria-labelledby="like-label"
             >
-              <HeartIcon title={t.like} width={32} class="heart-icon" aria-hidden="true" />
+              <HeartIcon title={t.like} size={32} class="heart-icon" aria-hidden="true" />
               <HeartIcon
                 filled
                 title={t.like}
-                width={32}
+                size={32}
                 class="heart-filled-icon"
                 aria-hidden="true"
               />
@@ -245,11 +245,11 @@ const h = t.headings
           <h3>{h.iconAriaLabel}</h3>
           <div class="example-container">
             <button type="button" class="icon-button" aria-pressed="false" aria-label={t.like}>
-              <HeartIcon title={t.like} width={32} class="heart-icon" aria-hidden="true" />
+              <HeartIcon title={t.like} size={32} class="heart-icon" aria-hidden="true" />
               <HeartIcon
                 filled
                 title={t.like}
-                width={32}
+                size={32}
                 class="heart-filled-icon"
                 aria-hidden="true"
               />
@@ -263,7 +263,7 @@ const h = t.headings
             <button type="button" class="icon-button" aria-pressed="false">
               <HeartIcon
                 title={t.like}
-                width={32}
+                size={32}
                 class="heart-icon"
                 role="img"
                 aria-label={t.like}
@@ -271,7 +271,7 @@ const h = t.headings
               <HeartIcon
                 filled
                 title={t.like}
-                width={32}
+                size={32}
                 class="heart-filled-icon"
                 role="img"
                 aria-label={t.like}
@@ -280,8 +280,8 @@ const h = t.headings
           </div>
           <div class="example-container">
             <button type="button" class="icon-button" aria-pressed="false">
-              <HeartIcon title={t.like} width={32} class="heart-icon" />
-              <HeartIcon filled title={t.like} width={32} class="heart-filled-icon" />
+              <HeartIcon title={t.like} size={32} class="heart-icon" role="img" />
+              <HeartIcon filled title={t.like} size={32} class="heart-filled-icon" role="img" />
             </button>
           </div>
         </section>
@@ -326,184 +326,178 @@ const h = t.headings
 <style is:global>
 @reference "../../styles/reset.css";
 
-h1 {
-  @apply text-5xl sm:text-6xl;
-}
-
-h2 {
-  @apply text-2xl sm:text-3xl;
-}
-
-h3 {
-  @apply text-xl sm:text-2xl;
-}
-
-h4 {
-  @apply text-lg sm:text-xl;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  @apply font-bold;
-}
-
-img {
-  border-radius: 8px;
-}
-
-.example {
-  padding: 1rem;
-  border: 2px solid;
-  border-radius: 8px;
-
-  @apply border-indigo-300;
-}
-
-.example-container {
-  padding: 1rem;
-  border: 2px dashed lightgray;
-  border-radius: 8px;
-}
-
-.box {
-  color: white;
-  text-align: center;
-  padding: 1rem;
-  max-width: max-content;
-
-  @apply border-2 border-indigo-300;
-}
-
-button,
-input[type="submit"] {
-  color: black;
-  padding: 1rem 2rem;
-  max-width: max-content;
-  border-radius: 8px;
-  border: none;
-
-  @apply bg-indigo-300;
-
-  &:disabled {
-    @apply bg-gray-300;
+/* Global so it reaches the example components, but kept to <main> so it leaves the header alone. */
+main {
+  h1 {
+    @apply text-5xl sm:text-6xl;
   }
 
-  &[type="submit"] {
-    padding: 0.5rem 1rem;
+  h2 {
+    @apply text-2xl sm:text-3xl;
   }
-}
 
-a {
-  @apply underline decoration-indigo-600 underline-offset-2 hover:decoration-indigo-800 hover:decoration-4 dark:decoration-indigo-300 dark:hover:decoration-indigo-200;
-}
-
-input {
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  border: 2px solid;
-  border-color: lightgray;
-}
-
-fieldset {
-  display: grid;
-  gap: 16px;
-  min-inline-size: min-content;
-  margin-inline: 2px;
-  border-width: 2px;
-  border-style: groove;
-  border-color: lightgray;
-  border-image: initial;
-  padding-block: 0.35em 0.625em;
-  padding-inline: 0.75em;
-  border-radius: 8px;
-}
-
-label {
-  margin-right: 16px;
-  font-weight: bold;
-}
-
-.external-link-text {
-  &:after {
-    content: " " attr(data-new-window-label);
+  h3 {
+    @apply text-xl sm:text-2xl;
   }
-}
 
-.external-link-emoji {
-  &:after {
-    content: " 🔗" / "";
-    margin-left: 4px;
+  h4 {
+    @apply text-lg sm:text-xl;
   }
-}
 
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-bold;
+  }
 
-  ul {
-    display: flex;
-    flex-wrap: wrap;
+  img {
+    border-radius: 8px;
+  }
 
-    li:not(:last-of-type)::after {
-      content: "/" / "";
-      margin-inline: 8px;
-      color: #a5b4fc;
+  .example {
+    padding: 1rem;
+    border: 2px solid;
+    border-radius: 8px;
+
+    @apply border-indigo-300;
+  }
+
+  .example-container {
+    padding: 1rem;
+    border: 2px dashed lightgray;
+    border-radius: 8px;
+  }
+
+  button,
+  input[type="submit"] {
+    @apply text-gray-900;
+    padding: 1rem 2rem;
+    max-width: max-content;
+    border-radius: 8px;
+    border: none;
+
+    @apply bg-indigo-300;
+
+    &:disabled {
+      @apply bg-gray-300;
+    }
+
+    &[type="submit"] {
+      padding: 0.5rem 1rem;
     }
   }
-}
 
-.icon-button {
-  gap: 8px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  a {
+    @apply underline decoration-indigo-600 underline-offset-2 hover:decoration-indigo-800 hover:decoration-4 dark:decoration-indigo-300 dark:hover:decoration-indigo-200;
+  }
 
-  &[aria-pressed="false"] .heart-filled-icon {
+  input {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 2px solid;
+    border-color: lightgray;
+  }
+
+  fieldset {
+    display: grid;
+    gap: 16px;
+    min-inline-size: min-content;
+    margin-inline: 2px;
+    border-width: 2px;
+    border-style: groove;
+    border-color: lightgray;
+    border-image: initial;
+    padding-block: 0.35em 0.625em;
+    padding-inline: 0.75em;
+    border-radius: 8px;
+  }
+
+  label {
+    margin-right: 16px;
+    font-weight: bold;
+  }
+
+  .external-link-text {
+    &:after {
+      content: " " attr(data-new-window-label);
+    }
+  }
+
+  .external-link-emoji {
+    &:after {
+      content: " 🔗" / "";
+      margin-left: 4px;
+    }
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+
+      li:not(:last-of-type)::after {
+        content: "/" / "";
+        margin-inline: 8px;
+        color: #a5b4fc;
+      }
+    }
+  }
+
+  .icon-button {
+    gap: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &[aria-pressed="false"] .heart-filled-icon {
+      display: none;
+    }
+
+    &[aria-pressed="true"] {
+      font-weight: bold;
+
+      .heart-icon {
+        display: none;
+      }
+    }
+  }
+
+  /* Different hiding techniques */
+  .opacity-hidden {
+    opacity: 0;
+  }
+
+  .clip-hidden {
+    clip-path: inset(100%);
+  }
+
+  .position-hidden {
+    position: absolute;
+    top: -9999px;
+  }
+
+  .visibility-hidden {
+    visibility: hidden;
+  }
+
+  .display-hidden {
     display: none;
   }
 
-  &[aria-pressed="true"] {
-    font-weight: bold;
-
-    .heart-icon {
-      display: none;
-    }
+  .visually-hidden:not(:focus):not(:active) {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    position: absolute;
+    white-space: nowrap;
   }
-}
-
-/* Different hiding techniques */
-.opacity-hidden {
-  opacity: 0;
-}
-
-.clip-hidden {
-  clip-path: inset(100%);
-}
-
-.position-hidden {
-  position: absolute;
-  top: -9999px;
-}
-
-.visibility-hidden {
-  visibility: hidden;
-}
-
-.display-hidden {
-  display: none;
-}
-
-.visually-hidden:not(:focus):not(:active) {
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  position: absolute;
-  white-space: nowrap;
 }
 </style>
 

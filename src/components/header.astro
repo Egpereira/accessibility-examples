@@ -1,15 +1,9 @@
 ---
-import {
-  defaultLocale,
-  type Locale,
-  languageLabels,
-  languageTags,
-  locales,
-  localizePath
-} from '@i18n/locales'
+import { defaultLocale, type Locale, localizePath } from '@i18n/locales'
 import { ui } from '@i18n/ui'
-import LanguageLink from './language-link.astro'
-import TextLink from './text-link.astro'
+import HeaderControl from './header-control.astro'
+import LanguageMenu from './language-menu.astro'
+import ThemeToggle from './theme-toggle.astro'
 
 type Props = {
   /** Locales the current page exists in. */
@@ -23,35 +17,12 @@ const t = ui[currentLocale]
 
 const homeUrl = localizePath('/', currentLocale)
 const isHomePage = localizePath(pathname, currentLocale) === homeUrl
-
-// A page not yet translated links to the other language's home page instead of a 404.
-const languageLinks = locales.map((locale) => {
-  const translated = availableIn.includes(locale)
-  const label = languageLabels[locale]
-  return {
-    locale,
-    href: localizePath(translated ? pathname : '/', locale),
-    description: translated ? label.name : `${label.name}, ${label.homePage}`
-  }
-})
 ---
 
-<header class="flex items-center justify-between p-5 text-lg">
-  {!isHomePage && <TextLink href={homeUrl}>{t.home}</TextLink>}
-  <nav aria-labelledby="language-selector" class="ml-auto flex gap-4">
-    <p id="language-selector" aria-hidden="true" class="sr-only">{t.switchLanguage}</p>
-    <ul aria-labelledby="language-selector" class="contents">
-      {languageLinks.map((link) => (
-        <li>
-          <LanguageLink
-            href={link.href}
-            abbreviation={link.locale}
-            lang={languageTags[link.locale]}
-            description={link.description}
-            isCurrent={currentLocale === link.locale}
-          />
-        </li>
-      ))}
-    </ul>
-  </nav>
+<header class="flex flex-wrap items-center justify-between gap-4 p-5 text-lg">
+  {!isHomePage && <HeaderControl href={homeUrl}>{t.home}</HeaderControl>}
+  <div class="ml-auto flex flex-wrap items-center gap-2">
+    <ThemeToggle />
+    <LanguageMenu availableIn={availableIn} />
+  </div>
 </header>
