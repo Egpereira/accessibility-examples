@@ -87,3 +87,33 @@
     text-wrap: pretty;
   }
 }
+
+/* The site's one focus indicator. Use it where focus lands on a hidden element, with has-focus-visible:focus-ring on its visible wrapper. */
+@utility focus-ring {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+
+  @variant dark {
+    outline-color: var(--color-white);
+  }
+}
+
+@layer base {
+  /* Examples that teach a different focus style override this with their own CSS or utilities. */
+  :focus-visible {
+    @apply focus-ring;
+  }
+
+  /* biome-ignore-start lint/complexity/noImportantStyles: only !important in a layer beats the utilities and page styles that set a duration */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  /* biome-ignore-end lint/complexity/noImportantStyles: see above */
+}

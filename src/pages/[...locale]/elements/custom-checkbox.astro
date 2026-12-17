@@ -1,4 +1,5 @@
 ---
+import ExampleSection from '@components/example-section.astro'
 import RichText from '@components/rich-text.astro'
 import { customCheckboxStrings } from '@i18n/pages/elements/custom-checkbox'
 import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
@@ -22,11 +23,7 @@ const t = translate(customCheckboxStrings, locale)
         <RichText html={t.intro} />
       </p>
 
-      <section
-        aria-labelledby="custom-checkbox"
-        class="grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600"
-      >
-        <h2 id="custom-checkbox" class="text-2xl font-bold sm:text-3xl">{t.examplesHeading}</h2>
+      <ExampleSection id="custom-checkbox" heading={t.examplesHeading}>
         <div class="grid w-full gap-6">
           <label class="custom-checkbox">
             <input type="checkbox" id="checkbox1">
@@ -79,20 +76,16 @@ const t = translate(customCheckboxStrings, locale)
             <span>{t.disabledOption}</span>
           </label>
         </div>
-      </section>
+      </ExampleSection>
 
-      <section
-        aria-labelledby="native-checkbox"
-        class="grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600"
-      >
-        <h2 id="native-checkbox" class="text-2xl font-bold sm:text-3xl">{t.comparisonHeading}</h2>
+      <ExampleSection id="native-checkbox" heading={t.comparisonHeading}>
         <div class="grid w-full gap-6">
           <label class="flex items-center gap-2">
             <input type="checkbox">
             <span>{t.nativeCheckbox}</span>
           </label>
         </div>
-      </section>
+      </ExampleSection>
     </div>
   </main>
 </Layout>

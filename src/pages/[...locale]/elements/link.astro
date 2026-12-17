@@ -1,4 +1,6 @@
 ---
+import Disclosure from '@components/disclosure.astro'
+import ExampleSection from '@components/example-section.astro'
 import RichText from '@components/rich-text.astro'
 import { localizePath } from '@i18n/locales'
 import { linkStrings } from '@i18n/pages/elements/link'
@@ -18,17 +20,8 @@ const home = localizePath('/', locale)
     <div class="mx-auto grid w-11/12 max-w-4xl gap-10">
       <h1 class="text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300">{t.title}</h1>
       <p class="text-xl sm:text-2xl"><RichText html={t.intro} /></p>
-      <section
-        aria-labelledby="click"
-        class="grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600"
-      >
-        <h2 id="click" class="text-2xl font-bold sm:text-3xl">{t.click.heading}</h2>
-        <details>
-          <summary
-            class="cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white"
-          >
-            {ui[locale].behavior}
-          </summary>
+      <ExampleSection id="click" heading={t.click.heading}>
+        <Disclosure summary={ui[locale].behavior}>
           <div class="px-4">
             <ul class="list-inside list-disc">
               {t.click.behavior.map((item) => (
@@ -38,28 +31,16 @@ const home = localizePath('/', locale)
               ))}
             </ul>
           </div>
-        </details>
+        </Disclosure>
         <div>
           {ui[locale].example}
-          <span
-            data-href={home}
-            class="fake-link cursor-pointer underline decoration-indigo-600 underline-offset-2 hover:decoration-indigo-800 hover:decoration-4 dark:decoration-indigo-400 dark:hover:decoration-indigo-200"
-          >
+          <span data-href={home} class="fake-link">
             {t.homePage}
           </span>
         </div>
-      </section>
-      <section
-        aria-labelledby="click-index"
-        class="grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600"
-      >
-        <h2 id="click-index" class="text-2xl font-bold sm:text-3xl">{t.clickIndex.heading}</h2>
-        <details>
-          <summary
-            class="cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white"
-          >
-            {ui[locale].behavior}
-          </summary>
+      </ExampleSection>
+      <ExampleSection id="click-index" heading={t.clickIndex.heading}>
+        <Disclosure summary={ui[locale].behavior}>
           <div class="px-4">
             <ul class="list-inside list-disc">
               {t.clickIndex.behavior.map((item) => (
@@ -69,31 +50,16 @@ const home = localizePath('/', locale)
               ))}
             </ul>
           </div>
-        </details>
+        </Disclosure>
         <div>
           {ui[locale].example}
-          <span
-            tabindex="0"
-            data-href={home}
-            class="fake-link cursor-pointer underline decoration-indigo-600 underline-offset-2 outline-offset-4 hover:decoration-indigo-800 hover:decoration-4 focus-visible:outline-black dark:decoration-indigo-400 dark:hover:decoration-indigo-200 dark:focus-visible:outline-white"
-          >
+          <span tabindex="0" data-href={home} class="fake-link">
             {t.homePage}
           </span>
         </div>
-      </section>
-      <section
-        aria-labelledby="click-index-keyboard"
-        class="grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600"
-      >
-        <h2 id="click-index-keyboard" class="text-2xl font-bold sm:text-3xl">
-          {t.clickIndexKeyboard.heading}
-        </h2>
-        <details>
-          <summary
-            class="cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white"
-          >
-            {ui[locale].behavior}
-          </summary>
+      </ExampleSection>
+      <ExampleSection id="click-index-keyboard" heading={t.clickIndexKeyboard.heading}>
+        <Disclosure summary={ui[locale].behavior}>
           <div class="px-4">
             <ul class="list-inside list-disc">
               {t.clickIndexKeyboard.behavior.map((item) => (
@@ -103,32 +69,16 @@ const home = localizePath('/', locale)
               ))}
             </ul>
           </div>
-        </details>
+        </Disclosure>
         <div>
           {ui[locale].example}
-          <span
-            tabindex="0"
-            data-href={home}
-            data-enable-keyboard-handler="true"
-            class="fake-link cursor-pointer underline decoration-indigo-600 underline-offset-2 outline-offset-4 hover:decoration-indigo-800 hover:decoration-4 focus-visible:outline-black dark:decoration-indigo-400 dark:hover:decoration-indigo-200 dark:focus-visible:outline-white"
-          >
+          <span tabindex="0" data-href={home} data-enable-keyboard-handler="true" class="fake-link">
             {t.homePage}
           </span>
         </div>
-      </section>
-      <section
-        aria-labelledby="click-index-keyboard-role"
-        class="grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600"
-      >
-        <h2 id="click-index-keyboard-role" class="text-2xl font-bold sm:text-3xl">
-          {t.clickIndexKeyboardRole.heading}
-        </h2>
-        <details>
-          <summary
-            class="cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white"
-          >
-            {ui[locale].behavior}
-          </summary>
+      </ExampleSection>
+      <ExampleSection id="click-index-keyboard-role" heading={t.clickIndexKeyboardRole.heading}>
+        <Disclosure summary={ui[locale].behavior}>
           <div class="px-4">
             <ul class="list-inside list-disc">
               {t.clickIndexKeyboardRole.behavior.map((item) => (
@@ -138,7 +88,7 @@ const home = localizePath('/', locale)
               ))}
             </ul>
           </div>
-        </details>
+        </Disclosure>
         <div>
           {ui[locale].example}
           {/* biome-ignore lint/a11y/useSemanticElements: intentional: this example shows a fake link built from a non-link element */}
@@ -147,23 +97,14 @@ const home = localizePath('/', locale)
             tabindex="0"
             data-href={home}
             data-enable-keyboard-handler="true"
-            class="fake-link cursor-pointer underline decoration-indigo-600 underline-offset-2 outline-offset-4 hover:decoration-indigo-800 hover:decoration-4 focus-visible:outline-black dark:decoration-indigo-400 dark:hover:decoration-indigo-200 dark:focus-visible:outline-white"
+            class="fake-link"
           >
             {t.homePage}
           </span>
         </div>
-      </section>
-      <section
-        aria-labelledby="button-index"
-        class="grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600"
-      >
-        <h2 id="button-index" class="text-2xl font-bold sm:text-3xl">{t.buttonRole.heading}</h2>
-        <details>
-          <summary
-            class="cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white"
-          >
-            {ui[locale].behavior}
-          </summary>
+      </ExampleSection>
+      <ExampleSection id="button-index" heading={t.buttonRole.heading}>
+        <Disclosure summary={ui[locale].behavior}>
           <div class="px-4">
             <ul class="list-inside list-disc">
               {t.buttonRole.behavior.map((item) => (
@@ -173,31 +114,17 @@ const home = localizePath('/', locale)
               ))}
             </ul>
           </div>
-        </details>
+        </Disclosure>
         <div>
           {ui[locale].example}
           {/* biome-ignore lint/a11y/useSemanticElements: intentional: this example shows a fake link built from a non-link element */}
-          <button
-            type="button"
-            role="link"
-            data-href={home}
-            class="fake-link cursor-pointer underline decoration-indigo-600 underline-offset-2 outline-offset-4 hover:decoration-indigo-800 hover:decoration-4 focus-visible:outline-black dark:decoration-indigo-400 dark:hover:decoration-indigo-200 dark:focus-visible:outline-white"
-          >
+          <button type="button" role="link" data-href={home} class="fake-link">
             {t.homePage}
           </button>
         </div>
-      </section>
-      <section
-        aria-labelledby="proper-link"
-        class="grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600"
-      >
-        <h2 id="proper-link" class="text-2xl font-bold sm:text-3xl">{t.properLink.heading}</h2>
-        <details>
-          <summary
-            class="cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white"
-          >
-            {ui[locale].behavior}
-          </summary>
+      </ExampleSection>
+      <ExampleSection id="proper-link" heading={t.properLink.heading}>
+        <Disclosure summary={ui[locale].behavior}>
           <div class="px-4">
             <ul class="list-inside list-disc">
               {t.properLink.behavior.map((item) => (
@@ -207,17 +134,14 @@ const home = localizePath('/', locale)
               ))}
             </ul>
           </div>
-        </details>
+        </Disclosure>
         <div>
           {ui[locale].example}
-          <a
-            href={home}
-            class="fake-link cursor-pointer underline decoration-indigo-600 underline-offset-2 outline-offset-4 hover:decoration-indigo-800 hover:decoration-4 focus-visible:outline-black dark:decoration-indigo-400 dark:hover:decoration-indigo-200 dark:focus-visible:outline-white"
-          >
+          <a href={home} class="fake-link">
             {t.homePage}
           </a>
         </div>
-      </section>
+      </ExampleSection>
     </div>
   </main>
 </Layout>
@@ -261,3 +185,13 @@ document.addEventListener('DOMContentLoaded', () => {
   })
 })
 </script>
+
+<style>
+@reference "../../../styles/reset.css";
+
+@layer components {
+  .fake-link {
+    @apply cursor-pointer underline decoration-indigo-600 underline-offset-2 hover:decoration-indigo-800 hover:decoration-4 dark:decoration-indigo-400 dark:hover:decoration-indigo-200;
+  }
+}
+</style>

@@ -1,0 +1,12 @@
+---
+type Props = { summary: string }
+
+const { summary } = Astro.props
+---
+
+<details>
+  <summary class="cursor-pointer marker:text-indigo-600 dark:marker:text-indigo-400">
+    {summary}
+  </summary>
+  <slot />
+</details>
