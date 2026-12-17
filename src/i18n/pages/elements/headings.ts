@@ -34,4 +34,42 @@ const en = {
   }
 }
 
-export const headingsStrings: Translations<typeof en> = { en }
+const ptBr: typeof en = {
+  title: 'Níveis de Título em Componentes Reutilizáveis',
+  description:
+    'Exemplos de diferentes métodos para gerenciar níveis de título em componentes reutilizáveis e como eles afetam a acessibilidade.',
+  intro:
+    'Ao criar componentes reutilizáveis em design systems, escolher o nível de título adequado pode ser difícil, já que os componentes podem ser usados em contextos diferentes. Os exemplos a seguir demonstram diferentes abordagens para gerenciar níveis de título dinâmicos mantendo a estrutura semântica correta e a acessibilidade.',
+  descriptionLabel: 'Descrição',
+  codeExample: 'Exemplo de código',
+  liveExample: 'Exemplo ao vivo:',
+  usage: 'Uso',
+  levels: {
+    main: 'Título principal',
+    section: 'Título da seção',
+    subsection: 'Título da subseção'
+  },
+  levelProp: {
+    heading: 'Abordagem com a prop level',
+    body: 'Esta abordagem usa uma prop <code>level</code> para especificar explicitamente o nível do título ao instanciar um componente. O componente renderiza dinamicamente a tag de título HTML adequada (h1-h6) com base no nível informado. Isso garante que a hierarquia de títulos continue semanticamente correta, independentemente de onde o componente é usado.'
+  },
+  ariaLevel: {
+    heading: 'Abordagem com o atributo aria-level',
+    body: 'Esta abordagem usa o atributo <code>aria-level</code> para ajustar o nível do título na árvore de acessibilidade. O componente renderiza um elemento de título base (normalmente h2), mas usa <code>aria-level</code> para indicar o nível semântico às tecnologias assistivas. Isso é útil quando você quer manter uma aparência visual consistente e ajustar a estrutura semântica para a acessibilidade. No entanto, esta abordagem deve ser usada com cuidado, pois pode criar uma diferença entre a hierarquia visual e a estrutura semântica.',
+    codeComment: 'Usa h2 como elemento base, mas ajusta o nível semântico com aria-level',
+    liveLabel: 'h2 com aria-level'
+  },
+  context: {
+    heading: 'Abordagem com React Context',
+    body: 'Esta abordagem usa o React Context para gerenciar os níveis de título automaticamente, com base no aninhamento. Um componente <code>Section</code> incrementa automaticamente o nível de título dos seus filhos, e um componente <code>H</code> lê o nível atual do contexto para renderizar a tag de título adequada. O contexto começa no nível 2 (já que o h1 normalmente é o título da página), e cada <code>Section</code> aninhada incrementa o nível automaticamente. Esta abordagem é especialmente útil em estruturas de componentes muito aninhadas, onde controlar os níveis de título manualmente seria trabalhoso.',
+    error: 'O título precisa estar dentro de uma Section!',
+    labels: {
+      title: 'Título',
+      heading: 'Subtítulo',
+      subHeading: 'Sub-subtítulo',
+      subSubHeading: 'Sub-sub-subtítulo'
+    }
+  }
+}
+
+export const headingsStrings: Translations<typeof en> = { en, 'pt-br': ptBr }

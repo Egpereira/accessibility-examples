@@ -64,4 +64,68 @@ const en = {
   }
 }
 
-export const hidingTechniquesStrings: Translations<typeof en> = { en }
+const ptBr: typeof en = {
+  title: 'Técnicas para Esconder Elementos',
+  description:
+    'Exemplos de diferentes métodos para esconder conteúdo do usuário, cada um com implicações diferentes para a acessibilidade.',
+  intro:
+    'Existem várias técnicas para esconder conteúdo do usuário, cada uma com implicações diferentes para a acessibilidade. Os exemplos a seguir demonstram diferentes abordagens para esconder conteúdo e como elas afetam a acessibilidade.',
+  reference: {
+    heading: 'Elementos de referência',
+    static: 'Elemento estático',
+    button: 'Elemento botão'
+  },
+  opacity: {
+    heading: 'Opacity: 0',
+    static: 'Elemento estático: opacity 0',
+    button: 'Elemento botão: opacity 0'
+  },
+  clipPath: { heading: 'clip-path', static: 'Elemento estático: clip-path' },
+  offScreen: {
+    heading: 'Posicionado fora da tela',
+    static: 'Elemento estático: posicionado fora da tela',
+    button: 'Elemento botão: posicionado fora da tela'
+  },
+  visibility: {
+    heading: 'Visibility: hidden',
+    static: 'Elemento estático: visibility hidden',
+    button: 'Elemento botão: visibility hidden'
+  },
+  display: {
+    heading: 'Display: none',
+    static: 'Elemento estático: display none',
+    button: 'Elemento botão: display none'
+  },
+  visuallyHidden: {
+    heading: 'Classe visually hidden',
+    button: 'Elemento botão: classe visually hidden',
+    visibleText: 'Texto visível',
+    hiddenText: ' Texto escondido'
+  },
+  hiddenAttribute: {
+    heading: 'Atributo hidden',
+    static: 'Elemento estático: atributo hidden',
+    button: 'Elemento botão: atributo hidden'
+  },
+  disabledAttribute: {
+    heading: 'Atributo disabled',
+    button: 'Elemento botão: atributo disabled'
+  },
+  inertAttribute: {
+    heading: 'Atributo inert',
+    static: 'Elemento estático: atributo inert',
+    button: 'Elemento botão: atributo inert'
+  },
+  tabindex: {
+    heading: 'Atributo tabindex -1',
+    button: 'Elemento botão: atributo tabindex -1',
+    buttonAriaHidden: "Elemento botão: atributo tabindex -1 e aria-hidden='true'"
+  },
+  ariaHidden: {
+    heading: 'Atributo aria-hidden',
+    static: 'Elemento estático: atributo aria-hidden',
+    button: 'Elemento botão: atributo aria-hidden (Não faça isso!)'
+  }
+}
+
+export const hidingTechniquesStrings: Translations<typeof en> = { en, 'pt-br': ptBr }

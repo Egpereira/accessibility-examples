@@ -14,4 +14,18 @@ const en = {
   welcome: 'Welcome to our amazing product page.'
 }
 
-export const navigationStrings: Translations<typeof en> = { en }
+const ptBr: typeof en = {
+  title: 'Exemplo de Navegação',
+  description: 'Exemplos de padrões de navegação acessíveis.',
+  siteNav: 'Site',
+  home: 'Início',
+  products: 'Produtos',
+  team: 'Equipe',
+  press: 'Imprensa',
+  contact: 'Contato',
+  breadcrumb: 'Trilha de navegação',
+  product: 'Produto Incrível',
+  welcome: 'Boas-vindas à página do nosso produto incrível.'
+}
+
+export const navigationStrings: Translations<typeof en> = { en, 'pt-br': ptBr }

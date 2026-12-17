@@ -1,12 +1,11 @@
 ---
 import { Image } from 'astro:assets'
 import cssBook from '@assets/modern-css-book.jpg'
+import HeartIcon from '@components/heart-icon.astro'
 import RichText from '@components/rich-text.astro'
 import { localizePath } from '@i18n/locales'
 import { accessibleNamesStrings } from '@i18n/pages/accessible-names'
 import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
-import Heart from '@icons/heart.svg'
-import HeartFilled from '@icons/heart-filled.svg'
 import Layout from '@layouts/Layout.astro'
 
 export const getStaticPaths = () => localeStaticPaths(accessibleNamesStrings)
@@ -190,9 +189,15 @@ const h = t.headings
           <h3>{h.visibleLabel}</h3>
           <div class="example-container">
             <button type="button" class="icon-button min-w-[175px]" aria-pressed="false">
-              <Heart width={32} class="heart-icon" aria-hidden="true" />
-              <HeartFilled width={32} class="heart-filled-icon" aria-hidden="true" />
-              <span>{t.favorite}</span>
+              <HeartIcon title={t.like} width={32} class="heart-icon" aria-hidden="true" />
+              <HeartIcon
+                filled
+                title={t.like}
+                width={32}
+                class="heart-filled-icon"
+                aria-hidden="true"
+              />
+              <span>{t.like}</span>
             </button>
           </div>
         </section>
@@ -201,9 +206,15 @@ const h = t.headings
           <h3>{h.visuallyHidden}</h3>
           <div class="example-container">
             <button type="button" class="icon-button" aria-pressed="false">
-              <Heart width={32} class="heart-icon" aria-hidden="true" />
-              <HeartFilled width={32} class="heart-filled-icon" aria-hidden="true" />
-              <span class="visually-hidden">{t.favorite}</span>
+              <HeartIcon title={t.like} width={32} class="heart-icon" aria-hidden="true" />
+              <HeartIcon
+                filled
+                title={t.like}
+                width={32}
+                class="heart-filled-icon"
+                aria-hidden="true"
+              />
+              <span class="visually-hidden">{t.like}</span>
             </button>
           </div>
         </section>
@@ -215,11 +226,17 @@ const h = t.headings
               type="button"
               class="icon-button"
               aria-pressed="false"
-              aria-labelledby="favorite-label"
+              aria-labelledby="like-label"
             >
-              <Heart width={32} class="heart-icon" aria-hidden="true" />
-              <HeartFilled width={32} class="heart-filled-icon" aria-hidden="true" />
-              <span id="favorite-label" hidden>{t.favorite}</span>
+              <HeartIcon title={t.like} width={32} class="heart-icon" aria-hidden="true" />
+              <HeartIcon
+                filled
+                title={t.like}
+                width={32}
+                class="heart-filled-icon"
+                aria-hidden="true"
+              />
+              <span id="like-label" hidden>{t.like}</span>
             </button>
           </div>
         </section>
@@ -227,9 +244,15 @@ const h = t.headings
         <section class="example grid w-full gap-4">
           <h3>{h.iconAriaLabel}</h3>
           <div class="example-container">
-            <button type="button" class="icon-button" aria-pressed="false" aria-label={t.favorite}>
-              <Heart width={32} class="heart-icon" aria-hidden="true" />
-              <HeartFilled width={32} class="heart-filled-icon" aria-hidden="true" />
+            <button type="button" class="icon-button" aria-pressed="false" aria-label={t.like}>
+              <HeartIcon title={t.like} width={32} class="heart-icon" aria-hidden="true" />
+              <HeartIcon
+                filled
+                title={t.like}
+                width={32}
+                class="heart-filled-icon"
+                aria-hidden="true"
+              />
             </button>
           </div>
         </section>
@@ -238,19 +261,27 @@ const h = t.headings
           <h3>{h.svgName}</h3>
           <div class="example-container">
             <button type="button" class="icon-button" aria-pressed="false">
-              <Heart width={32} class="heart-icon" role="img" aria-label={t.favorite} />
-              <HeartFilled
+              <HeartIcon
+                title={t.like}
+                width={32}
+                class="heart-icon"
+                role="img"
+                aria-label={t.like}
+              />
+              <HeartIcon
+                filled
+                title={t.like}
                 width={32}
                 class="heart-filled-icon"
                 role="img"
-                aria-label={t.favorite}
+                aria-label={t.like}
               />
             </button>
           </div>
           <div class="example-container">
             <button type="button" class="icon-button" aria-pressed="false">
-              <Heart width={32} class="heart-icon" />
-              <HeartFilled width={32} class="heart-filled-icon" />
+              <HeartIcon title={t.like} width={32} class="heart-icon" />
+              <HeartIcon filled title={t.like} width={32} class="heart-filled-icon" />
             </button>
           </div>
         </section>
@@ -417,10 +448,12 @@ label {
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
 
   ul {
     display: flex;
+    flex-wrap: wrap;
 
     li:not(:last-of-type)::after {
       content: "/" / "";
@@ -484,9 +517,9 @@ label {
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  // Handle favorite button toggle
-  const favoriteButtons = document.querySelectorAll('.icon-button')
-  favoriteButtons.forEach((button) => {
+  // Handle like button toggle
+  const likeButtons = document.querySelectorAll('.icon-button')
+  likeButtons.forEach((button) => {
     button.addEventListener('click', (e) => {
       e.stopPropagation() // Prevent the alert from firing for this button
       const isPressed = button.getAttribute('aria-pressed') === 'true'

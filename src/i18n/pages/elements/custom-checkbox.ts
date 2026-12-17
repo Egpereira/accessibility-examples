@@ -14,4 +14,18 @@ const en = {
   nativeCheckbox: 'Native browser checkbox'
 }
 
-export const customCheckboxStrings: Translations<typeof en> = { en }
+const ptBr: typeof en = {
+  title: 'Checkbox Personalizado',
+  description:
+    'Exemplos de checkboxes personalizados acessíveis, que funcionam para quem usa teclado, leitor de tela ou toque.',
+  intro:
+    'Este checkbox personalizado é acessível para quem usa teclado, leitor de tela ou toque! Os exemplos a seguir demonstram como criar um checkbox personalizado acessível mantendo toda a funcionalidade nativa.',
+  examplesHeading: 'Exemplos de checkbox personalizado',
+  acceptTerms: 'Aceito os termos e condições',
+  newsletter: 'Enviar a newsletter semanal',
+  disabledOption: 'Opção desabilitada',
+  comparisonHeading: 'Para comparação: checkbox nativo',
+  nativeCheckbox: 'Checkbox nativo do navegador'
+}
+
+export const customCheckboxStrings: Translations<typeof en> = { en, 'pt-br': ptBr }

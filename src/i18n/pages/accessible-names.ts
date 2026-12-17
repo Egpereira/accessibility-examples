@@ -59,7 +59,7 @@ const en = {
     'Must contain at least one number',
     'Must contain at least one special character'
   ],
-  favorite: 'Favorite',
+  like: 'Like',
   // The title printed on the cover, so it stays in English in every translation.
   bookTitle: 'Modern CSS',
   addToCart: 'Add to Cart',
@@ -67,4 +67,70 @@ const en = {
   addBookHiddenAfter: 'Add to Cart<span class="visually-hidden">, Modern CSS</span>'
 }
 
-export const accessibleNamesStrings: Translations<typeof en> = { en }
+const ptBr: typeof en = {
+  title: 'Nomes e Descrições Acessíveis',
+  description: 'Exemplos de como fornecer nomes e descrições acessíveis para elementos.',
+  intro:
+    'Nomes e descrições acessíveis são importantes para dar contexto e significado aos usuários, especialmente às pessoas com deficiência visual. Os exemplos a seguir demonstram diferentes abordagens para fornecer nomes e descrições acessíveis para elementos.',
+  headings: {
+    html: 'Técnicas de nomeação com HTML',
+    fromContent: 'A partir do conteúdo',
+    fromElement: 'A partir de outro elemento',
+    fromAttribute: 'A partir de um atributo',
+    aria: 'Técnicas de nomeação com ARIA',
+    ariaLabelledby: 'Atributo aria-labelledby',
+    ariaLabel: 'Atributo aria-label',
+    computation: 'O algoritmo de cálculo',
+    priority: 'Exemplo de prioridade entre as técnicas',
+    descriptions: 'Descrições acessíveis',
+    ariaDescribedby: 'Atributo aria-describedby',
+    iconButtons: 'Técnicas de nomeação para botões com ícone',
+    visibleLabel: 'Texto de rótulo visível',
+    visuallyHidden: 'Texto escondido visualmente',
+    hiddenLabelledby: 'Texto escondido + aria-labelledby',
+    iconAriaLabel: 'aria-label',
+    svgName: 'SVG com nome',
+    labelInName: 'Rótulo no nome e reconhecimento de voz',
+    wrong: 'Implementação errada',
+    correct: 'Implementação correta'
+  },
+  clickMe: 'Clique em mim',
+  homePage: 'Página Inicial',
+  externalPage: 'Página externa',
+  opensInNewWindow: '(Abre em uma nova janela)',
+  email: 'E-mail',
+  login: 'Entrar',
+  username: 'Nome de usuário',
+  password: 'Senha',
+  catAlt: 'Gato fofo',
+  send: 'Enviar',
+  categories: 'Categorias:',
+  categoryLinks: ['Categoria 1', 'Categoria 2', 'Categoria 3'],
+  firstLabel: 'Primeiro rótulo',
+  secondLabel: 'Segundo rótulo',
+  close: 'Fechar',
+  sections: 'Seções',
+  sectionLinks: ['Seção 1', 'Seção 2', 'Seção 3'],
+  priority: {
+    ariaLabelledby: 'texto do aria-labelledby',
+    label: 'texto do label',
+    ariaLabel: 'texto do aria-label',
+    title: 'texto do title'
+  },
+  buttonDescription: 'Esta é uma descrição do botão.',
+  emailDescription: 'O e-mail precisa ser um endereço de e-mail válido.',
+  passwordRules: [
+    'Deve ter pelo menos 8 caracteres',
+    'Deve conter pelo menos uma letra maiúscula',
+    'Deve conter pelo menos uma letra minúscula',
+    'Deve conter pelo menos um número',
+    'Deve conter pelo menos um caractere especial'
+  ],
+  like: 'Curtir',
+  bookTitle: 'Modern CSS',
+  addToCart: 'Adicionar ao carrinho',
+  addBookHiddenInside: 'Adicionar <span class="visually-hidden">Modern CSS</span> ao carrinho',
+  addBookHiddenAfter: 'Adicionar ao carrinho<span class="visually-hidden">, Modern CSS</span>'
+}
+
+export const accessibleNamesStrings: Translations<typeof en> = { en, 'pt-br': ptBr }
