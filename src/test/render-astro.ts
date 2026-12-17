@@ -60,6 +60,7 @@ export const openInBrowser = (
   { path = '/', os = 'light', beforeParse }: Options = {}
 ) => {
   const navigations: unknown[] = []
+  let domContentLoaded: Promise<unknown> = Promise.resolve()
   const virtualConsole = new VirtualConsole()
   virtualConsole.on('jsdomError', (error) => {
     if (error.message.startsWith('Not implemented: navigation')) navigations.push(error)
@@ -71,6 +72,9 @@ export const openInBrowser = (
     pretendToBeVisual: true,
     virtualConsole,
     beforeParse(window) {
+      domContentLoaded = new Promise((resolve) =>
+        window.document.addEventListener('DOMContentLoaded', resolve, { once: true })
+      )
       window.alert = vi.fn()
       // React islands stay as the server rendered them: hydrating one imports modules, which
       // jsdom can't. Their components have tests of their own.
@@ -83,7 +87,7 @@ export const openInBrowser = (
       beforeParse?.(window)
     }
   })
-  return { window, document: window.document, navigations }
+  return { window, document: window.document, navigations, domContentLoaded }
 }
 
 /**
@@ -97,6 +101,9 @@ export const loadPage = async (
   const html = await renderAstro(page, { path, props: { locale } })
   const browser = openInBrowser(html, { path, ...options })
   const { document, window } = browser
+  // jsdom fires DOMContentLoaded in a task of its own. A script run before it would get it twice,
+  // once from jsdom and once below, and attach its handlers twice.
+  await browser.domContentLoaded
 
   // On the server Astro compiles a page's bundled scripts to nothing, so they are read from the
   // page's source instead.
@@ -110,7 +117,7 @@ export const loadPage = async (
       ts.transpileModule(code, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText
     )
   }
-  // jsdom has already fired DOMContentLoaded, so the scripts that wait for it get it again.
+  // The scripts ran after jsdom's DOMContentLoaded, so the ones that wait for it get it again.
   document.dispatchEvent(new window.Event('DOMContentLoaded'))
   return browser
 }

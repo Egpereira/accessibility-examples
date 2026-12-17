@@ -1,0 +1,58 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Dependency updates. The reasoning is in CONTRIBUTING.md (Dependency updates).",
+  "extends": ["config:recommended", ":semanticCommits", "helpers:pinGitHubActionDigests"],
+  "timezone": "America/Sao_Paulo",
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "dependencyDashboard": true,
+  "labels": ["chore"],
+  "automergeType": "pr",
+  "automergeStrategy": "merge-commit",
+  "platformAutomerge": false,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "schedule": ["before 6am on monday"]
+  },
+  "packageRules": [
+    {
+      "description": "Low-risk updates merge on their own once CI passes; major updates wait for review.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true
+    },
+    {
+      "groupName": "astro",
+      "matchPackageNames": ["astro", "@astrojs/**"]
+    },
+    {
+      "groupName": "react",
+      "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"]
+    },
+    {
+      "groupName": "tailwind",
+      "matchPackageNames": ["tailwindcss", "@tailwindcss/**"]
+    },
+    {
+      "groupName": "lucide",
+      "matchPackageNames": ["lucide-react", "@lucide/**"]
+    },
+    {
+      "groupName": "lint and git hooks",
+      "matchPackageNames": ["@biomejs/biome", "@commitlint/**", "lefthook"]
+    },
+    {
+      "groupName": "unit tests",
+      "matchPackageNames": ["vitest", "jsdom", "@types/jsdom", "@testing-library/**"]
+    },
+    {
+      "groupName": "browser tests",
+      "matchPackageNames": ["@playwright/test", "@axe-core/playwright"]
+    },
+    {
+      "groupName": "github actions",
+      "matchManagers": ["github-actions"]
+    }
+  ]
+}

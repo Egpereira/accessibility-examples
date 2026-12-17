@@ -71,6 +71,7 @@ If a hook fails, fix the cause and try again rather than skipping it.
 - **Title**: in commit format. For a single-commit PR, it is that commit's first line.
 - **Body**: follows the [pull request template](.github/pull_request_template.md): what and why, the issues it closes (`- Closes #n`), how it was tested, screenshots in light and dark for visual changes, and which docs it updated.
 - **Metadata**: the same label and milestone as its issue.
+- **Checks**: [CI](.github/workflows/ci.yml) runs the hooks' checks again, since hooks can be skipped, then the build, `pnpm test:e2e` and an offline check of the links between the Markdown docs. A PR merges only once it passes. When the browser tests fail, the run keeps the Playwright report as an artifact.
 - **Merging**: with a **merge commit**, never a squash. Squashing would rewrite the commits listed in `.git-blame-ignore-revs` and merge separate changes into one.
 
 ## Adding an example
@@ -125,14 +126,25 @@ In these pages, the example markup is the content, with sentences between the ex
 
 `RichText` renders its string without escaping it, so it only takes strings from the dictionaries.
 
+## Dependency updates
+
+[Renovate](https://docs.renovatebot.com) keeps dependencies current, configured in [renovate.json](renovate.json):
+
+- It opens PRs into `main` once a week, early on Monday (São Paulo time), and lists everything pending in a **Dependency Dashboard** issue.
+- Related packages arrive together (Astro, React, Tailwind, Lucide, lint and hooks, the two kinds of tests, GitHub Actions), and the lockfile is refreshed weekly.
+- A new version is only proposed once it has been published for 3 days, which gives the ecosystem time to catch a compromised release.
+- Minor, patch and digest updates merge on their own, with a merge commit, once CI passes. Major updates, including a new Node version in `.nvmrc`, wait for review.
+- GitHub Actions are pinned to commit SHAs, and Renovate updates the SHA and the version comment beside it together.
+
 ## Keeping docs current
 
 Docs change in the same PR as the behaviour they describe:
 
-| When a change affects…                                         | Update                                     |
-| -------------------------------------------------------------- | ------------------------------------------ |
-| what the project is, or how to install, run or test it         | [README.md](README.md)                     |
-| issues, branches, commits, PRs, hooks or how to add an example | this file, and the templates in `.github/` |
-| what agents need to know                                       | [AGENTS.md](AGENTS.md)                     |
+| When a change affects…                                             | Update                                          |
+| ------------------------------------------------------------------ | ----------------------------------------------- |
+| what the project is, or how to install, run or test it             | [README.md](README.md)                          |
+| issues, branches, commits, PRs, hooks, CI or how to add an example | this file, and the templates in `.github/`      |
+| how dependencies are updated                                       | this file (Dependency updates), `renovate.json` |
+| what agents need to know                                           | [AGENTS.md](AGENTS.md)                          |
 
 Docs point to the config instead of copying it: name the script or file rather than repeating its contents.
