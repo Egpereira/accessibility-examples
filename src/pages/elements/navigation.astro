@@ -43,6 +43,8 @@ import Layout from '@layouts/Layout.astro'
 </Layout>
 
 <style>
+  @reference '../../styles/reset.css';
+
   ul {
     @apply flex items-center;
 
@@ -51,7 +53,7 @@ import Layout from '@layouts/Layout.astro'
     }
 
     a {
-      @apply rounded px-4 py-2 text-white no-underline transition-colors hover:bg-white/10 focus:bg-white/10 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-white;
+      @apply rounded px-4 py-2 text-white no-underline transition-colors hover:bg-white/10 focus:bg-white/10 focus:outline-solid focus:outline-2 focus:outline-offset-2 focus:outline-white;
     }
 
     a[aria-current='page'] {
@@ -69,7 +71,7 @@ import Layout from '@layouts/Layout.astro'
     }
 
     a[href] {
-      @apply underline focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-white underline-offset-4;
+      @apply underline focus:outline-solid focus:outline-2 focus:outline-offset-2 focus:outline-white underline-offset-4;
     }
   }
 </style>
