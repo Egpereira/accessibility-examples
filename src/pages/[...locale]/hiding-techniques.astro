@@ -19,8 +19,8 @@ const t = translate(hidingTechniquesStrings, locale)
   title={t.title}
   description={t.description}
 >
-  <main class="py-8 text-base sm:text-lg" data-clicked-label={ui[locale].clicked}>
-    <div class="mx-auto grid w-11/12 max-w-4xl gap-10">
+  <main data-clicked-label={ui[locale].clicked}>
+    <div class="grid gap-10">
       <h1 class="text-indigo-800 dark:text-indigo-300">{t.title}</h1>
       <p class="text-xl sm:text-2xl">
         <RichText html={t.intro} />
