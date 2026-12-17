@@ -1,0 +1,261 @@
+---
+import { Code } from 'astro:components'
+import { AriaLevelHeading, LevelPropHeading, NestedContextExample } from '@components/headings'
+import { headingsStrings } from '@i18n/pages/elements/headings'
+import { availableLocales, localeStaticPaths, translate } from '@i18n/translations'
+import Layout from '@layouts/Layout.astro'
+import RichText from '@/components/rich-text.astro'
+
+export const getStaticPaths = () => localeStaticPaths(headingsStrings)
+
+const { locale } = Astro.props
+const t = translate(headingsStrings, locale)
+const { levels } = t
+const nested = t.context.labels
+
+const levelPropCode = `type LevelPropHeadingProps = {
+  level: 1 | 2 | 3 | 4 | 5 | 6
+  children: React.ReactNode
+  className?: string
+}
+
+export const LevelPropHeading = ({
+  level,
+  children,
+  className = ''
+}: LevelPropHeadingProps) => {
+  const Tag = \`h\${level}\` as const
+  return <Tag className={className}>{children}</Tag>
+}
+
+// ${t.usage}
+<LevelPropHeading level={1}>${levels.main}</LevelPropHeading>
+<LevelPropHeading level={2}>${levels.section}</LevelPropHeading>
+<LevelPropHeading level={3}>${levels.subsection}</LevelPropHeading>`
+
+const ariaLevelCode = `type AriaLevelHeadingProps = {
+level: 1 | 2 | 3 | 4 | 5 | 6
+children: React.ReactNode
+className?: string
+}
+
+export const AriaLevelHeading = ({
+level,
+children,
+className = ''
+}: AriaLevelHeadingProps) => {
+// ${t.ariaLevel.codeComment}
+return (
+  <h2 className={className} aria-level={level}>
+    {children}
+  </h2>
+)
+}
+
+// ${t.usage}
+<AriaLevelHeading level={1}>${levels.main}</AriaLevelHeading>
+<AriaLevelHeading level={2}>${levels.section}</AriaLevelHeading>
+<AriaLevelHeading level={3}>${levels.subsection}</AriaLevelHeading>`
+
+const contextCode = `import { createContext, useContext } from 'react'
+import type { ReactNode } from 'react'
+
+export const LevelContext = createContext(0)
+
+type SectionProps = {
+  className?: string
+  children: ReactNode
+}
+
+export const Section = ({ className = '', children }: SectionProps) => {
+  const level = useContext(LevelContext)
+  return (
+    <section className={className}>
+      <LevelContext value={level + 1}>{children}</LevelContext>
+    </section>
+  )
+}
+
+type HProps = {
+  children: ReactNode
+  className?: string
+}
+
+export const H = ({ children, className = '' }: HProps) => {
+  const level = useContext(LevelContext)
+
+  if (level === 0) {
+    throw Error('${t.context.error}')
+  }
+
+  const headingLevel = Math.min(level, 6)
+  const Heading = \`h\${headingLevel}\` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+  return <Heading className={className}>{children}</Heading>
+}
+
+// ${t.usage}
+function NestedContextExample() {
+  return (
+    <Section>
+      <H>${nested.title}</H>
+      <Section>
+        <H>${nested.heading}</H>
+        <H>${nested.heading}</H>
+        <H>${nested.heading}</H>
+        <Section>
+          <H>${nested.subHeading}</H>
+          <H>${nested.subHeading}</H>
+          <H>${nested.subHeading}</H>
+          <Section>
+            <H>${nested.subSubHeading}</H>
+            <H>${nested.subSubHeading}</H>
+            <H>${nested.subSubHeading}</H>
+          </Section>
+        </Section>
+      </Section>
+    </Section>
+  )
+}`
+---
+
+<Layout availableIn={availableLocales(headingsStrings)} title={t.title} description={t.description}>
+  <main class="py-8 text-base sm:text-lg">
+    <div class="mx-auto grid w-11/12 max-w-4xl gap-10">
+      <h1 class="text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300">{t.title}</h1>
+      <p class="text-xl sm:text-2xl">{t.intro}</p>
+      <section
+        aria-labelledby="level-prop"
+        class="grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600"
+      >
+        <h2 id="level-prop" class="text-2xl font-bold sm:text-3xl">{t.levelProp.heading}</h2>
+        <details>
+          <summary
+            class="cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white"
+          >
+            {t.descriptionLabel}
+          </summary>
+          <div class="px-4">
+            <p><RichText html={t.levelProp.body} /></p>
+          </div>
+        </details>
+        <details>
+          <summary
+            class="cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white"
+          >
+            {t.codeExample}
+          </summary>
+          <div class="p-4">
+            <Code class="rounded-lg p-4" code={levelPropCode} lang="tsx" />
+          </div>
+        </details>
+        <div class="grid w-full gap-4">
+          <p class="font-semibold">{t.liveExample}</p>
+          <div class="grid gap-4 rounded-sm bg-gray-100 p-4 dark:bg-gray-800">
+            <LevelPropHeading level={1}>{levels.main} (h1)</LevelPropHeading>
+            <LevelPropHeading level={2}>{levels.section} (h2)</LevelPropHeading>
+            <LevelPropHeading level={3}>{levels.subsection} (h3)</LevelPropHeading>
+          </div>
+        </div>
+      </section>
+      <section
+        aria-labelledby="aria-level"
+        class="grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600"
+      >
+        <h2 id="aria-level" class="text-2xl font-bold sm:text-3xl">{t.ariaLevel.heading}</h2>
+        <details>
+          <summary
+            class="cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white"
+          >
+            {t.descriptionLabel}
+          </summary>
+          <div class="px-4">
+            <p><RichText html={t.ariaLevel.body} /></p>
+          </div>
+        </details>
+        <details>
+          <summary
+            class="cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white"
+          >
+            {t.codeExample}
+          </summary>
+          <div class="px-4">
+            <Code class="rounded-lg p-4" code={ariaLevelCode} lang="tsx" />
+          </div>
+        </details>
+        <div class="grid w-full gap-4">
+          <p class="font-semibold">{t.liveExample}</p>
+          <div class="grid gap-4 rounded-sm bg-gray-100 p-4 dark:bg-gray-800">
+            <AriaLevelHeading level={1}>
+              {levels.main} ({t.ariaLevel.liveLabel}="1")
+            </AriaLevelHeading>
+            <AriaLevelHeading level={2}>
+              {levels.section} ({t.ariaLevel.liveLabel}="2")
+            </AriaLevelHeading>
+            <AriaLevelHeading level={3}>
+              {levels.subsection} ({t.ariaLevel.liveLabel}="3")
+            </AriaLevelHeading>
+          </div>
+        </div>
+      </section>
+      <section
+        aria-labelledby="context-approach"
+        class="grid w-full place-items-start gap-4 rounded-lg border-2 border-gray-300 px-4 py-6 dark:border-gray-600"
+      >
+        <h2 id="context-approach" class="text-2xl font-bold sm:text-3xl">{t.context.heading}</h2>
+        <details>
+          <summary
+            class="cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white"
+          >
+            {t.descriptionLabel}
+          </summary>
+          <div class="px-4">
+            <p><RichText html={t.context.body} /></p>
+          </div>
+        </details>
+        <details>
+          <summary
+            class="cursor-pointer outline-offset-4 marker:text-indigo-600 focus-visible:outline-black dark:marker:text-indigo-400 dark:focus-visible:outline-white"
+          >
+            {t.codeExample}
+          </summary>
+          <div class="px-4">
+            <Code class="rounded-lg p-4" code={contextCode} lang="tsx" />
+          </div>
+        </details>
+        <div class="grid w-full gap-4">
+          <p class="font-semibold">{t.liveExample}</p>
+          <div class="grid gap-4 rounded-sm bg-gray-100 p-4 dark:bg-gray-800">
+            <NestedContextExample labels={nested} />
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style is:global>
+@reference "../../../styles/reset.css";
+
+/* Defaults only: classes on an element still win. */
+@layer base {
+  h1,
+  [aria-level="1"] {
+    @apply text-5xl;
+  }
+
+  h2,
+  [aria-level="2"] {
+    @apply text-2xl;
+  }
+
+  h3,
+  [aria-level="3"] {
+    @apply text-xl;
+  }
+
+  h4,
+  [aria-level="4"] {
+    @apply text-lg;
+  }
+}
+</style>

@@ -1,0 +1,12 @@
+---
+/**
+ * Renders a translated string that contains inline markup such as <code> or <kbd>,
+ * so a sentence can be translated whole instead of in fragments. `set:html` doesn't
+ * escape its input: only pass strings from the dictionaries in src/i18n, never user input.
+ */
+type Props = { html: string }
+
+const { html } = Astro.props
+---
+
+<Fragment set:html={html} />

@@ -1,55 +1,63 @@
 ---
-import { localizedPath } from '../i18n/locales'
+import {
+  defaultLocale,
+  type Locale,
+  languageLabels,
+  languageTags,
+  locales,
+  localizePath
+} from '@i18n/locales'
+import { ui } from '@i18n/ui'
 import LanguageLink from './language-link.astro'
 
+type Props = {
+  /** Locales the current page exists in. */
+  availableIn: Locale[]
+}
+
+const { availableIn } = Astro.props
 const pathname = Astro.url.pathname
-const currentLocale = Astro.currentLocale
+const currentLocale = (Astro.currentLocale ?? defaultLocale) as Locale
+const t = ui[currentLocale]
 
-// Pages not yet translated link to the other language's home page instead of a 404.
-const englishPath = localizedPath(pathname, 'en')
-const portuguesePath = localizedPath(pathname, 'pt-br')
-const englishCurrentPath = englishPath ?? '/'
-const portugueseCurrentPath = portuguesePath ?? '/pt-br/'
+const homeUrl = localizePath('/', currentLocale)
+const isHomePage = localizePath(pathname, currentLocale) === homeUrl
 
-const homeUrl = currentLocale === 'en' ? '/' : '/pt-br/'
-const homeLabel = currentLocale === 'en' ? 'Home' : 'Início'
-const isHomePage = pathname === '/' || pathname === '/pt-br' || pathname === '/pt-br/'
-
-const languageSwitchLabel = currentLocale === 'en' ? 'Switch language' : 'Trocar de idioma'
+// A page not yet translated links to the other language's home page instead of a 404.
+const languageLinks = locales.map((locale) => {
+  const translated = availableIn.includes(locale)
+  const label = languageLabels[locale]
+  return {
+    locale,
+    href: localizePath(translated ? pathname : '/', locale),
+    description: translated ? label.name : `${label.name}, ${label.homePage}`
+  }
+})
 ---
 
 <header class="flex items-center justify-between p-5 text-lg">
   {!isHomePage && (
     <a
       href={homeUrl}
-      class='underline text-indigo-600 underline-offset-2 outline-offset-4 hover:text-indigo-800 focus-visible:outline-black dark:text-indigo-400 dark:hover:text-indigo-200 dark:focus-visible:outline-white'
+      class='text-indigo-600 underline underline-offset-2 outline-offset-4 hover:text-indigo-800 focus-visible:outline-black dark:text-indigo-400 dark:hover:text-indigo-200 dark:focus-visible:outline-white'
     >
-      {homeLabel}
+      {t.home}
     </a>
   )}
-  <nav aria-labelledby="language-selector" class="flex gap-4 ml-auto">
-    <p id="language-selector" aria-hidden="true" class="sr-only">{languageSwitchLabel}</p>
+  <nav aria-labelledby="language-selector" class="ml-auto flex gap-4">
+    <p id="language-selector" aria-hidden="true" class="sr-only">{t.switchLanguage}</p>
     <ul aria-labelledby="language-selector" class="contents">
-      <li>
-        <LanguageLink
-          href={englishCurrentPath}
-          abbreviation="en"
-          lang="en"
-          description={englishPath ? 'English' : 'English, home page'}
-          isCurrent={currentLocale === 'en'}
-        />
-      </li>
-      <li>
-        <LanguageLink
-          href={portugueseCurrentPath}
-          abbreviation="pt-br"
-          lang="pt-BR"
-          description={portuguesePath
-            ? 'Português Brasileiro'
-            : 'Português Brasileiro, página inicial'}
-          isCurrent={currentLocale === 'pt-br'}
-        />
-      </li>
+      {languageLinks.map((link) => (
+        <li>
+          <LanguageLink
+            href={link.href}
+            abbreviation={link.locale}
+            lang={languageTags[link.locale]}
+            description={link.description}
+            isCurrent={currentLocale === link.locale}
+          />
+        </li>
+      ))}
     </ul>
   </nav>
 </header>

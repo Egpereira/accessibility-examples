@@ -1,6 +1,6 @@
 export const locales = ['en', 'pt-br'] as const
 export type Locale = (typeof locales)[number]
-export const defaultLocale: Locale = 'en'
+export const defaultLocale = 'en' satisfies Locale
 
 // Route segments are lowercase; the lang and hreflang attributes take BCP 47 tags.
 export const languageTags: Record<Locale, string> = {
@@ -8,22 +8,15 @@ export const languageTags: Record<Locale, string> = {
   'pt-br': 'pt-BR'
 }
 
-const pageFiles = Object.keys(import.meta.glob('/src/pages/**/*.astro'))
-
-// '/src/pages/pt-br/elements/link.astro' -> '/pt-br/elements/link', '/src/pages/index.astro' -> '/'
-const existingRoutes = new Set(
-  pageFiles.map(
-    (file) =>
-      file
-        .replace(/^\/src\/pages/, '')
-        .replace(/\.astro$/, '')
-        .replace(/\/index$/, '') || '/'
-  )
-)
+/** Each language's name and "home page", written in that language. */
+export const languageLabels: Record<Locale, { name: string; homePage: string }> = {
+  en: { name: 'English', homePage: 'home page' },
+  'pt-br': { name: 'Português Brasileiro', homePage: 'página inicial' }
+}
 
 const normalize = (pathname: string) => pathname.replace(/\/+$/, '') || '/'
 
-/** The path without its locale prefix: '/pt-br/elements/link' -> '/elements/link'. */
+/** The path without its locale prefix: '/pt-br/elements/link/' -> '/elements/link'. */
 export const stripLocale = (pathname: string) => {
   const path = normalize(pathname)
   for (const locale of locales) {
@@ -35,13 +28,12 @@ export const stripLocale = (pathname: string) => {
 }
 
 /**
- * The path of a page in a locale, or undefined when that page doesn't exist in it.
+ * A path in a locale: ('/elements/link', 'pt-br') -> '/pt-br/elements/link/'.
  * Ends in a slash, because Netlify redirects '/pt-br' to '/pt-br/'.
  */
-export const localizedPath = (pathname: string, locale: Locale) => {
+export const localizePath = (pathname: string, locale: Locale) => {
   const path = stripLocale(pathname)
   const localized =
     locale === defaultLocale ? path : normalize(`/${locale}${path === '/' ? '' : path}`)
-  if (!existingRoutes.has(localized)) return undefined
   return localized === '/' ? '/' : `${localized}/`
 }

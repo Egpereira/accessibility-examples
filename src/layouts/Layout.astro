@@ -1,22 +1,25 @@
 ---
 import '../styles/reset.css'
 import Header from '@components/header.astro'
-import { defaultLocale, type Locale, languageTags, locales, localizedPath } from '../i18n/locales'
+import { defaultLocale, type Locale, languageTags, localizePath } from '@i18n/locales'
 
 type Props = {
   title: string
   description: string
+  /** Locales the page exists in, from its dictionary: `availableLocales(strings)`. */
+  availableIn: Locale[]
   hideHeader?: boolean
 }
 
-const { title, description, hideHeader = false } = Astro.props
+const { title, description, availableIn, hideHeader = false } = Astro.props
 
 const locale = (Astro.currentLocale ?? defaultLocale) as Locale
 
 // Only pages that exist in more than one language get alternates.
-const alternates = locales
-  .map((l) => ({ locale: l, path: localizedPath(Astro.url.pathname, l) }))
-  .filter((a): a is { locale: Locale; path: string } => a.path !== undefined)
+const alternates =
+  availableIn.length > 1
+    ? availableIn.map((l) => ({ locale: l, path: localizePath(Astro.url.pathname, l) }))
+    : []
 const defaultAlternate = alternates.find((a) => a.locale === defaultLocale)
 ---
 
@@ -29,7 +32,7 @@ const defaultAlternate = alternates.find((a) => a.locale === defaultLocale)
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="generator" content={Astro.generator}>
     <title>{title}</title>
-    {alternates.length > 1 && (
+    {alternates.length > 0 && (
       <>
         {alternates.map((a) => (
           <link
@@ -49,7 +52,7 @@ const defaultAlternate = alternates.find((a) => a.locale === defaultLocale)
     )}
   </head>
   <body class="bg-gray-50 dark:bg-gray-950">
-    {!hideHeader && <Header />}
+    {!hideHeader && <Header availableIn={availableIn} />}
     <slot />
   </body>
 </html>
