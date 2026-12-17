@@ -1,18 +1,19 @@
 ---
 import '../styles/reset.css'
-import LanguageSelector from '@components/language-selector.astro'
+import Header from '@components/header.astro'
 
 type Props = {
   lang?: string
   title: string
   description: string
+  hideHeader?: boolean
 }
 
-const { lang = 'en', title, description } = Astro.props
+const { lang = 'en', title, description, hideHeader = false } = Astro.props
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html>
   <head>
     <meta charset='UTF-8' />
     <meta name='description' content={description} />
@@ -22,7 +23,11 @@ const { lang = 'en', title, description } = Astro.props
     <title>{title}</title>
   </head>
   <body class='bg-gray-50 dark:bg-gray-950'>
-    <LanguageSelector />
+    {
+      !hideHeader && (
+        <Header />
+      )
+    }
     <slot />
   </body>
 </html>

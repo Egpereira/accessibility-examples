@@ -9,12 +9,24 @@ const pathWithoutLocale = pathname.replace(`/${currentLocale}`, '')
 const englishCurrentPath = getRelativeLocaleUrl('en', pathWithoutLocale)
 const portugueseCurrentPath = getRelativeLocaleUrl('pt-br', pathWithoutLocale)
 
-const label = currentLocale === 'en' ? 'Switch language' : 'Trocar de idioma'
+const homeUrl = currentLocale === 'en' ? '/' : '/pt-br'
+const homeLabel = currentLocale === 'en' ? 'Home' : 'Início'
+const isHomePage = pathname === '/' || pathname === '/pt-br' || pathname === '/pt-br/'
+
+const languageSwitchLabel = currentLocale === 'en' ? 'Switch language' : 'Trocar de idioma'
 ---
 
-<div class='absolute right-0 top-0 p-5 text-lg'>
-  <p id='language-selector' aria-hidden='true' class='sr-only'>{label}</p>
-  <nav aria-labelledby='language-selector' class='flex gap-4'>
+<header class='flex items-center justify-between p-5 text-lg'>
+  {!isHomePage && (
+    <a
+      href={homeUrl}
+      class='underline text-indigo-600 underline-offset-2 outline-offset-4 hover:text-indigo-800 focus-visible:outline-black dark:text-indigo-400 dark:hover:text-indigo-200 dark:focus-visible:outline-white'
+    >
+      {homeLabel}
+    </a>
+  )}
+  <nav aria-labelledby='language-selector' class='flex gap-4 ml-auto'>
+    <p id='language-selector' aria-hidden='true' class='sr-only'>{languageSwitchLabel}</p>
     <ul aria-labelledby='language-selector' class='contents'>
       <li>
         <LanguageLink
@@ -34,4 +46,4 @@ const label = currentLocale === 'en' ? 'Switch language' : 'Trocar de idioma'
       </li>
     </ul>
   </nav>
-</div>
+</header>

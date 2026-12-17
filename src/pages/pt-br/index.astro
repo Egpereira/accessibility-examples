@@ -7,9 +7,12 @@ import Layout from '@layouts/Layout.astro'
   title='Exemplos de Acessibilidade'
   description='Uma lista de exemplos de acessibilidade para fins de aprendizado e testes.'
 >
-  <main class='py-16'>
+  <main aria-labelledby='title' class='py-8'>
     <div class='mx-auto grid w-11/12 max-w-4xl place-items-center gap-10 text-center'>
-      <h1 class='hyphens-auto text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300'>
+      <h1
+        id='title'
+        class='hyphens-auto text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300'
+      >
         Exemplos de Acessibilidade
       </h1>
       <p class='text-xl sm:text-2xl'>
