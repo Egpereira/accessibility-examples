@@ -5,6 +5,8 @@ import { getViteConfig } from 'astro/config'
 export default getViteConfig({
   test: {
     environment: 'jsdom',
+    // Playwright runs the specs in e2e/.
+    include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['./vitest.setup.ts']
   }
 })

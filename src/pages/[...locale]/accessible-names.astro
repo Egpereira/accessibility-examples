@@ -107,6 +107,7 @@ const h = t.headings
               <span id="first-name-label">{t.firstLabel}</span>
               <span id="last-name-label">{t.secondLabel}</span>
             </div>
+            {/* Intentional: the name comes from the two labels, not the visible text, which fails WCAG 2.5.3 Label in Name. */}
             <button type="button" aria-labelledby="first-name-label last-name-label">
               {t.clickMe}
             </button>
@@ -138,6 +139,7 @@ const h = t.headings
           <div class="example-container">
             <span id="aria-labelledby-text" hidden>{t.priority.ariaLabelledby}</span>
             <label for="computation-button" hidden>{t.priority.label}</label>
+            {/* Intentional: aria-labelledby wins over every other source, so the name drops the visible text (WCAG 2.5.3 Label in Name). */}
             <button
               type="button"
               id="computation-button"

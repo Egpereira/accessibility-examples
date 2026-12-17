@@ -115,7 +115,9 @@ If a hook fails, fix the cause and try again rather than skipping it.
    Biome doesn't check markup inside dictionary strings. Keep broken elements in the page where you can; when one has to sit inside a sentence, such as a vague link, say in a comment on that string that it is broken on purpose.
 
    When the broken example has tests, they assert the barriers it teaches, such as no keyboard access or no accessible name (see `InaccessibleStarRating` in `src/components/star-rating.test.tsx`). Fixing it by mistake then fails a test.
-6. **Check it** with a keyboard and a screen reader, in light and dark mode (the header's theme toggle changes it without changing your system setting), before opening the PR.
+
+   `pnpm test:e2e` runs [axe](https://github.com/dequelabs/axe-core) on every page, in both languages and both themes. A page passes only with exactly the violations listed for it in `e2e/axe.spec.ts`, by rule and number of elements. Add the barriers a new inaccessible example teaches there; an accessible example needs no entry, because it must have none.
+6. **Check it** with a keyboard and a screen reader, in light and dark mode (the header's theme toggle changes it without changing your system setting), and run `pnpm test:e2e`, before opening the PR. Keyboard flows that cross pages, such as switching language or theme, are tested in `e2e/keyboard.spec.ts`.
 
 ### Why dictionaries, and not one file per language
 

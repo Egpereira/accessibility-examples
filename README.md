@@ -20,6 +20,9 @@ All commands are run from the root of the project, from a terminal:
 | `pnpm run typecheck`       | Type-check with `astro check`                    |
 | `pnpm run test`            | Run the unit tests once                          |
 | `pnpm run test:watch`      | Run the unit tests on every change               |
+| `pnpm run test:e2e`        | Build, then run the browser and axe tests        |
+
+The browser tests use Playwright's Chromium. Install it once with `pnpm exec playwright install chromium`.
 
 ## Contributing
 
