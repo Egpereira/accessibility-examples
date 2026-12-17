@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { openInBrowser, renderAstro, site } from '../test/render-astro'
 import Layout from './Layout.astro'
 
@@ -50,5 +50,29 @@ describe('Layout', () => {
     const { alternates } = await head('/elements/link/', ['en'])
 
     expect(alternates).toEqual({})
+  })
+})
+
+describe('view analytics', () => {
+  const analytics = async (context: string | undefined) => {
+    vi.stubEnv('CONTEXT', context)
+    const { document } = await head('/elements/link/', ['en'])
+    vi.unstubAllEnvs()
+    return document.querySelector('script[data-goatcounter]')
+  }
+
+  test('the production build loads GoatCounter without blocking the page', async () => {
+    const script = await analytics('production')
+
+    expect(script?.getAttribute('src')).toBe('https://gc.zgo.at/count.js')
+    expect(script?.hasAttribute('async')).toBe(true)
+  })
+
+  test.each([
+    { build: 'deploy preview', context: 'deploy-preview' },
+    { build: 'branch deploy', context: 'branch-deploy' },
+    { build: 'local', context: undefined }
+  ])('a $build build counts no views', async ({ context }) => {
+    expect(await analytics(context)).toBeNull()
   })
 })
