@@ -34,6 +34,11 @@
   },
   "overrides": [
     {
+      // Biome's Markdown formatter puts a blank line inside YAML frontmatter, which skills load from.
+      "includes": [".claude/skills/**/*.md"],
+      "formatter": { "enabled": false }
+    },
+    {
       // Image files such as the favicon, not markup on a page: the page that shows them names them.
       "includes": ["public/**/*.svg"],
       "linter": { "rules": { "a11y": { "noSvgWithoutTitle": "off" } } }

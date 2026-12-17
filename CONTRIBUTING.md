@@ -84,7 +84,7 @@ Merging into `main` doesn't change the live site: it updates the staging site at
 3. Merge it with a merge commit. Netlify then publishes `production`.
 4. Tag it and list what shipped: `gh release create <version> --target production --generate-notes`.
 
-A fix that can't wait follows the same path: a PR into `main`, then a release.
+A fix that can't wait follows the same path: a PR into `main`, then a release. In Claude Code, `/release` runs these steps, after checking there is something to release.
 
 ## Adding an example
 
