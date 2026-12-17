@@ -1,0 +1,3 @@
+allowBuilds:
+  # The prepare script installs the hooks; lefthook's own postinstall isn't needed.
+  lefthook: false

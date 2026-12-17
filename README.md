@@ -19,6 +19,10 @@ All commands are run from the root of the project, from a terminal:
 | `pnpm run format`          | Format your code                                 |
 | `pnpm run typecheck`       | Type-check with `astro check`                    |
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose an example and how changes are made.
+
 ## License
 
 Code and content are under the [MIT License](LICENSE).
