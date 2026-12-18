@@ -19,15 +19,15 @@ const t = translate(hidingTechniquesStrings, locale)
   title={t.title}
   description={t.description}
 >
-  <main class="py-8 text-base sm:text-lg" data-clicked-label={ui[locale].clicked}>
-    <div class="mx-auto grid w-11/12 max-w-4xl gap-10">
+  <main data-clicked-label={ui[locale].clicked}>
+    <div class="grid gap-10">
       <h1 class="text-indigo-800 dark:text-indigo-300">{t.title}</h1>
-      <p class="text-xl sm:text-2xl">
+      <p class="text-lead">
         <RichText html={t.intro} />
       </p>
       <BrokenOnPurpose locale={locale} sections={[{ id: 'aria', heading: 'ARIA' }]} />
       <section aria-labelledby="example-elements" class="grid w-full place-items-start gap-4">
-        <h2 id="example-elements" class="text-2xl font-bold sm:text-3xl">{t.reference.heading}</h2>
+        <h2 id="example-elements">{t.reference.heading}</h2>
         <div class="example grid w-full gap-4">
           <div class="example-container">
             <div class="box">{t.reference.static}</div>
@@ -38,7 +38,7 @@ const t = translate(hidingTechniquesStrings, locale)
         </div>
       </section>
       <section aria-labelledby="css" class="grid w-full place-items-start gap-4">
-        <h2 id="css" class="text-2xl font-bold sm:text-3xl">CSS</h2>
+        <h2 id="css">CSS</h2>
         <section class="example grid w-full gap-4">
           <h3>{t.opacity.heading}</h3>
           <div class="example-container">
@@ -97,7 +97,7 @@ const t = translate(hidingTechniquesStrings, locale)
       </section>
 
       <section aria-labelledby="html" class="grid w-full place-items-start gap-4">
-        <h2 id="html" class="text-2xl font-bold sm:text-3xl">HTML</h2>
+        <h2 id="html">HTML</h2>
         <section class="example grid w-full gap-4">
           <h3>{t.hiddenAttribute.heading}</h3>
           <div class="example-container">
@@ -138,7 +138,7 @@ const t = translate(hidingTechniquesStrings, locale)
       </section>
 
       <section aria-labelledby="aria" class="grid w-full place-items-start gap-4">
-        <h2 id="aria" class="text-2xl font-bold sm:text-3xl">ARIA</h2>
+        <h2 id="aria">ARIA</h2>
         <section class="example grid w-full gap-4">
           <h3>{t.ariaHidden.heading}</h3>
           <div class="example-container">
@@ -159,29 +159,6 @@ const t = translate(hidingTechniquesStrings, locale)
 
 <style is:global>
 @reference "../../styles/reset.css";
-
-h1 {
-  @apply text-5xl sm:text-6xl;
-}
-
-h2 {
-  @apply text-2xl sm:text-3xl;
-}
-
-h3 {
-  @apply text-xl sm:text-2xl;
-}
-
-h4 {
-  @apply text-lg sm:text-xl;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  @apply font-bold;
-}
 
 .example {
   padding: 1rem;

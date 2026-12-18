@@ -1,4 +1,5 @@
 ---
+import RichText from '@components/rich-text.astro'
 import TextLink from '@components/text-link.astro'
 import { localizePath } from '@i18n/locales'
 import { indexStrings } from '@i18n/pages/index'
@@ -21,22 +22,30 @@ const groups = topics
 ---
 
 <Layout title={t.title} description={t.description} availableIn={availableLocales(indexStrings)}>
-  <main aria-labelledby="title" class="py-8 text-base sm:text-lg">
-    <div class="mx-auto grid w-11/12 max-w-2xl gap-10">
+  <main aria-labelledby="title">
+    <div class="grid gap-10">
       <div class="grid gap-6">
-        <h1
-          id="title"
-          class="hyphens-auto text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300"
-        >
+        <h1 id="title" class="hyphens-auto text-indigo-800 dark:text-indigo-300">
           {t.title}
         </h1>
-        <p class="text-xl sm:text-2xl">{t.description}</p>
+        <p class="text-lead">{t.intro}</p>
+        <p>{t.brokenNote}</p>
       </div>
+      <section aria-labelledby="explore" class="grid gap-3">
+        <h2 id="explore">{t.explore.heading}</h2>
+        <p>{t.explore.intro}</p>
+        <ul class="grid list-disc gap-2 pl-6">
+          {t.explore.ways.map((way) => (
+            <li>
+              <RichText html={way} />
+            </li>
+          ))}
+        </ul>
+        <p>{t.explore.howToTest}</p>
+      </section>
       {groups.map((group) => (
         <section aria-labelledby={group.topic} class='grid gap-3'>
-          <h2 id={group.topic} class='text-2xl font-bold sm:text-3xl'>
-            {t.topics[group.topic]}
-          </h2>
+          <h2 id={group.topic}>{t.topics[group.topic]}</h2>
           <ul class='grid gap-3'>
             {group.examples.map((example) => (
               <li>
@@ -51,6 +60,12 @@ const groups = topics
           </ul>
         </section>
       ))}
+      <p>
+        {t.source.text}{' '}
+        <TextLink href="https://github.com/Egpereira/accessibility-examples"
+          >{t.source.link}</TextLink
+        >.
+      </p>
     </div>
   </main>
 </Layout>

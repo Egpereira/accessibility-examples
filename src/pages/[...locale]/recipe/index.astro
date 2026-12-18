@@ -15,17 +15,17 @@ const t = translate(recipeStrings, locale)
 ---
 
 <Layout availableIn={availableLocales(recipeStrings)} title={t.title} description={t.description}>
-  <main class="py-16 text-base sm:text-lg">
-    <div class="mx-auto grid w-11/12 max-w-4xl gap-10">
-      <h1 class="text-5xl font-bold text-indigo-800 sm:text-6xl dark:text-indigo-300">{t.title}</h1>
+  <main>
+    <div class="grid gap-10">
+      <h1 class="text-indigo-800 dark:text-indigo-300">{t.title}</h1>
       <div class="grid gap-4">
-        <p class="text-xl sm:text-2xl">{t.brief}</p>
+        <p class="text-lead">{t.brief}</p>
         <ul class="grid list-inside list-disc gap-2">
           {t.requirements.map((requirement) => <li>{requirement}</li>)}
         </ul>
       </div>
       <div class="grid gap-4">
-        <p class="text-xl sm:text-2xl">{t.results}</p>
+        <p class="text-lead">{t.results}</p>
         <ul class="grid list-inside list-disc gap-2">
           <li>
             <TextLink href={localizePath('/recipe/cookies-1', locale)}>{t.resultA}</TextLink>

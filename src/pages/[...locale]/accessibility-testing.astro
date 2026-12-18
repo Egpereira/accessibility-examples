@@ -19,10 +19,10 @@ const t = translate(accessibilityTestingStrings, locale)
   title={t.title}
   description={t.description}
 >
-  <main class="py-8 text-base sm:text-lg" data-clicked-label={ui[locale].clicked}>
-    <div class="mx-auto grid w-11/12 max-w-4xl gap-10">
+  <main data-clicked-label={ui[locale].clicked}>
+    <div class="grid gap-10">
       <h1 class="text-indigo-800 dark:text-indigo-300">{t.heading}</h1>
-      <p class="text-xl sm:text-2xl">
+      <p class="text-lead">
         <RichText html={t.intro} />
       </p>
       <BrokenOnPurpose
@@ -41,7 +41,7 @@ const t = translate(accessibilityTestingStrings, locale)
 
       <!-- Issue 1: Low contrast -->
       <section aria-labelledby="low-contrast" class="grid w-full place-items-start gap-4">
-        <h2 id="low-contrast" class="text-2xl font-bold sm:text-3xl">{t.lowContrast.heading}</h2>
+        <h2 id="low-contrast">{t.lowContrast.heading}</h2>
         <div class="example-container">
           <p class="low-contrast">
             {t.lowContrast.text}
@@ -51,7 +51,7 @@ const t = translate(accessibilityTestingStrings, locale)
 
       <!-- Issue 2: Missing alt text -->
       <section aria-labelledby="missing-alt" class="grid w-full place-items-start gap-4">
-        <h2 id="missing-alt" class="text-2xl font-bold sm:text-3xl">{t.missingAlt.heading}</h2>
+        <h2 id="missing-alt">{t.missingAlt.heading}</h2>
         <div class="example-container grid gap-4">
           {/* biome-ignore lint/a11y/useAltText: intentional: Issue 2 shows an image with no alt attribute */}
           <img src="https://placecats.com/300/200" width={300} height={200}>
@@ -73,7 +73,7 @@ const t = translate(accessibilityTestingStrings, locale)
 
       <!-- Issue 3: Empty links -->
       <section aria-labelledby="empty-links" class="grid w-full place-items-start gap-4">
-        <h2 id="empty-links" class="text-2xl font-bold sm:text-3xl">{t.emptyLinks.heading}</h2>
+        <h2 id="empty-links">{t.emptyLinks.heading}</h2>
         <div class="example-container">
           {/* biome-ignore lint/a11y/useValidAnchor: placeholder destination; Issue 3 is about the link having no name */}
           <a href="#">
@@ -85,7 +85,7 @@ const t = translate(accessibilityTestingStrings, locale)
 
       <!-- Issue 4: Missing form labels -->
       <section aria-labelledby="missing-labels" class="grid w-full place-items-start gap-4">
-        <h2 id="missing-labels" class="text-2xl font-bold sm:text-3xl">
+        <h2 id="missing-labels">
           {t.missingLabels.heading}
         </h2>
         <div class="example-container">
@@ -106,7 +106,7 @@ const t = translate(accessibilityTestingStrings, locale)
 
       <!-- Issue 5: Empty buttons -->
       <section aria-labelledby="empty-buttons" class="grid w-full place-items-start gap-4">
-        <h2 id="empty-buttons" class="text-2xl font-bold sm:text-3xl">{t.emptyButtons.heading}</h2>
+        <h2 id="empty-buttons">{t.emptyButtons.heading}</h2>
         <div class="example-container">
           <button type="button"><span aria-hidden="true">×</span></button>
         </div>
@@ -114,7 +114,7 @@ const t = translate(accessibilityTestingStrings, locale)
 
       <!-- Issue 6: Generic link text -->
       <section aria-labelledby="generic-links" class="grid w-full place-items-start gap-4">
-        <h2 id="generic-links" class="text-2xl font-bold sm:text-3xl">{t.genericLinks.heading}</h2>
+        <h2 id="generic-links">{t.genericLinks.heading}</h2>
         <div class="example-container grid gap-4">
           {t.genericLinks.sentences.map((sentence) => (
             <p>
@@ -126,9 +126,9 @@ const t = translate(accessibilityTestingStrings, locale)
 
       <!-- Heading order issues -->
       <section aria-labelledby="heading-order" class="grid w-full place-items-start gap-4">
-        <h2 id="heading-order" class="text-2xl font-bold sm:text-3xl">{t.headingOrder.heading}</h2>
+        <h2 id="heading-order">{t.headingOrder.heading}</h2>
         <div class="example-container grid gap-4">
-          <h4 class="text-xl sm:text-2xl font-bold">{t.headingOrder.h4}</h4>
+          <h4 class="text-h3">{t.headingOrder.h4}</h4>
           <p>{t.headingOrder.content}</p>
           <h3>{t.headingOrder.h3}</h3>
           <p>{t.headingOrder.wrongOrder}</p>
@@ -137,7 +137,7 @@ const t = translate(accessibilityTestingStrings, locale)
 
       <!-- Invisible focus issue -->
       <section aria-labelledby="invisible-focus" class="grid w-full place-items-start gap-4">
-        <h2 id="invisible-focus" class="text-2xl font-bold sm:text-3xl">
+        <h2 id="invisible-focus">
           {t.invisibleFocus.heading}
         </h2>
         <div class="example-container">
@@ -147,7 +147,7 @@ const t = translate(accessibilityTestingStrings, locale)
 
       <!-- Good examples for contrast -->
       <section aria-labelledby="good-examples" class="grid w-full place-items-start gap-4">
-        <h2 id="good-examples" class="text-2xl font-bold sm:text-3xl">{t.goodExamples.heading}</h2>
+        <h2 id="good-examples">{t.goodExamples.heading}</h2>
         <div class="example-container grid gap-4">
           <p>{t.goodExamples.contrast}</p>
           <div class="grid gap-2">
@@ -171,24 +171,6 @@ const t = translate(accessibilityTestingStrings, locale)
 
 /* Global so it reaches the example components, but kept to <main> so it leaves the header alone. */
 main {
-  h1 {
-    @apply text-5xl sm:text-6xl;
-  }
-
-  h2 {
-    @apply text-2xl sm:text-3xl;
-  }
-
-  h3 {
-    @apply text-xl sm:text-2xl;
-  }
-
-  h1,
-  h2,
-  h3 {
-    @apply font-bold;
-  }
-
   img {
     border-radius: 8px;
   }

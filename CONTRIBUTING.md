@@ -1,10 +1,10 @@
 # Contributing
 
-How work is proposed, built and merged in this repo. New examples are welcome: start with an issue (see [Adding an example](#adding-an-example)).
+How work is proposed, built and merged in this repo.
 
 ## Setup
 
-Use the Node version in [.nvmrc](.nvmrc) and the pnpm version in `package.json` (`packageManager`). `pnpm install` also installs the [git hooks](#git-hooks). The scripts are listed in the [README](README.md#commands).
+Use the Node version in [.nvmrc](.nvmrc) and the pnpm version in `package.json` (`packageManager`). `pnpm install` also installs the [git hooks](#git-hooks). The scripts are listed in the [README](README.md#setup).
 
 ## Issues
 
@@ -19,9 +19,9 @@ Every piece of work starts as a [GitHub issue](https://github.com/Egpereira/acce
 
 ## Branches
 
-- `main` is what is deployed. It only changes through pull requests.
+- `main` is where changes collect, and `production` is the live site. Both only change through pull requests, and `production` only through releases (see [Releases](#releases)).
 - Branches start from `main` and are named `<type>/<issue-number>-<short-slug>`, using the commit types below (for example `feat/10-theme-switcher`). Without an issue, the number is left out (`docs/fix-typo`). `gh issue develop <number> --name <branch>` creates the branch and links it to the issue.
-- Your own branches may be force-pushed; `main` may not.
+- Your own branches may be force-pushed; `main` and `production` may not.
 
 ## Commits
 
@@ -75,6 +75,17 @@ If a hook fails, fix the cause and try again rather than skipping it.
 - **Preview**: Netlify builds each PR with the settings in [netlify.toml](netlify.toml) and links the deploy preview in the PR's checks. Check visual changes there too, in light and dark mode.
 - **Merging**: with a **merge commit**, never a squash. Squashing would rewrite the commits listed in `.git-blame-ignore-revs` and merge separate changes into one.
 
+## Releases
+
+Merging into `main` doesn't change the live site: it updates the staging site at [main--accessibility-examples.netlify.app](https://main--accessibility-examples.netlify.app). A release ships everything on `main` at once:
+
+1. Check the staging site, in light and dark mode.
+2. Open a PR from `main` into `production` titled `chore: release <version>`, where the version is the date (`2026.12.17`; add `.2` for a second release that day). CI runs on it as on any PR.
+3. Merge it with a merge commit. Netlify then publishes `production`.
+4. Tag it and list what shipped: `gh release create <version> --target production --generate-notes`.
+
+A fix that can't wait follows the same path: a PR into `main`, then a release. In Claude Code, `/release` runs these steps, after checking there is something to release.
+
 ## Adding an example
 
 1. **Propose it** with the **New example** issue form: what it teaches, the WCAG success criteria involved, and whether it has an inaccessible counterpart.
@@ -99,7 +110,7 @@ If a hook fails, fix the cause and try again rather than skipping it.
 
    Pass `availableIn={availableLocales(linkStrings)}` to the layout, and render a string that contains markup with `<RichText html={t.intro} />`.
 
-   Build the page from the components in `src/components/`: `ExampleSection` for each bordered section, `Disclosure` for a collapsible block, and `TextLink` for a link outside an example. Icons come from [Lucide](https://lucide.dev): `@lucide/astro` in `.astro` files and `lucide-react` in React components. Every focusable element gets the site's focus ring (the `focus-ring` utility in `src/styles/reset.css`). Only an example about focus sets its own, and transitions are turned off for readers who prefer reduced motion.
+   Build the page from the components in `src/components/`: `ExampleSection` for each bordered section, `Disclosure` for a collapsible block, and `TextLink` for a link outside an example. `src/styles/reset.css` gives the `<main>` element the width and padding every page shares, and sets the type scale: body text and `h1` to `h4` get their size there, so don't give them size classes. Use `text-lead` for a page's intro paragraph, and `text-h1` to `text-h3` only to make something that isn't a heading look like one. The fonts, Atkinson Hyperlegible Next and Mono, are set up in `astro.config.mjs`. Icons come from [Lucide](https://lucide.dev): `@lucide/astro` in `.astro` files and `lucide-react` in React components. Every focusable element gets the site's focus ring (the `focus-ring` utility in `src/styles/reset.css`). Only an example about focus sets its own, and transitions are turned off for readers who prefer reduced motion.
 
    Write dark styles with Tailwind's `dark:` variant, or `@variant dark` inside a `<style>` block, never with a `prefers-color-scheme` media query: the variant follows the theme chosen in the header, and the media query would ignore it.
 
@@ -145,7 +156,7 @@ In these pages, the example markup is the content, with sentences between the ex
 
 [GoatCounter](https://www.goatcounter.com) counts page views, to see which examples get used. It was chosen over Cloudflare Web Analytics because it is open source, needs no Cloudflare account, and counts each path exactly. Portuguese pages live under `/pt-br/`, so the counts per path are also counts per language. It sets no cookies and stores no personal data, so the site needs no consent banner. The README lists what it collects.
 
-The layout (`src/layouts/Layout.astro`) adds the script only when Netlify builds production (`CONTEXT=production`). Deploy previews and local builds have no analytics code, so they count nothing. The script loads with `async` and draws nothing on the page.
+The layout (`src/layouts/Layout.astro`) adds the script only when Netlify builds production (`CONTEXT=production`), which is the `production` branch. Staging, deploy previews and local builds have no analytics code, so they count nothing. The script loads with `async` and draws nothing on the page.
 
 ## Keeping docs current
 
@@ -154,9 +165,11 @@ Docs change in the same PR as the behaviour they describe:
 | When a change affects…                                             | Update                                          |
 | ------------------------------------------------------------------ | ----------------------------------------------- |
 | what the project is, or how to install, run or test it             | [README.md](README.md)                          |
+| the examples, or what one teaches                                  | [README.md](README.md) (Examples)               |
 | issues, branches, commits, PRs, hooks, CI or how to add an example | this file, and the templates in `.github/`      |
 | how dependencies are updated                                       | this file (Dependency updates), `renovate.json` |
 | what view analytics collect, or the tool                           | this file (View analytics), README.md (Privacy) |
+| how releases are made, or which branch is live                     | this file (Releases), README.md, `netlify.toml` |
 | what agents need to know                                           | [AGENTS.md](AGENTS.md)                          |
 
 Docs point to the config instead of copying it: name the script or file rather than repeating its contents.

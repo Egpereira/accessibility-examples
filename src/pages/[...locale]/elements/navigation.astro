@@ -19,11 +19,11 @@ const home = localizePath('/', locale)
   hideHeader
   description={t.description}
 >
-  <header class="bg-gray-900 px-8 py-6 text-lg">
+  <header class="@container bg-gray-900 px-8 py-6">
     <nav aria-labelledby="site-nav">
       <span id="site-nav" hidden>{t.siteNav}</span>
       {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none; role="list" restores them */}
-      <ul class="flex list-none gap-8" role="list">
+      <ul class="list-none" role="list">
         <li><a href={home}>{t.home}</a></li>
         <li>
           <a href="/components/navigation" aria-current="page">{t.products}</a>
@@ -41,7 +41,7 @@ const home = localizePath('/', locale)
     </nav>
   </header>
 
-  <main class="mx-auto max-w-4xl px-5 py-16 text-lg">
+  <main>
     <nav aria-labelledby="breadcrumb">
       <span id="breadcrumb" hidden>{t.breadcrumb}</span>
       <ol>
@@ -51,7 +51,7 @@ const home = localizePath('/', locale)
         <li><a>{t.product}</a></li>
       </ol>
     </nav>
-    <h1 class="mb-4 mt-12 text-4xl font-bold">{t.product}</h1>
+    <h1 class="mb-4 mt-12">{t.product}</h1>
     <p>{t.welcome}</p>
     <div class="mt-16 grid gap-10">
       <HowToTest locale={locale} steps={t.howToTest} />
@@ -64,10 +64,22 @@ const home = localizePath('/', locale)
 @reference "../../../styles/reset.css";
 
 ul {
-  @apply flex items-center;
+  @apply flex flex-wrap items-center justify-center gap-x-8 gap-y-2;
 
-  li:nth-of-type(2) {
-    margin-left: auto;
+  li:first-of-type {
+    @apply basis-full text-center;
+  }
+
+  @container (width >= 40rem) {
+    @apply justify-start;
+
+    li:first-of-type {
+      @apply basis-auto;
+    }
+
+    li:nth-of-type(2) {
+      margin-left: auto;
+    }
   }
 
   a {
@@ -80,7 +92,7 @@ ul {
 }
 
 ol {
-  @apply flex;
+  @apply flex flex-wrap;
 
   li:not(:last-of-type)::after {
     content: "/" / "";
