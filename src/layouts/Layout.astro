@@ -1,6 +1,7 @@
 ---
 import '../styles/reset.css'
 import { Font } from 'astro:assets'
+import Footer from '@components/footer.astro'
 import Header from '@components/header.astro'
 import { defaultLocale, type Locale, languageTags, localizePath } from '@i18n/locales'
 
@@ -65,9 +66,12 @@ const countViews = import.meta.env.CONTEXT === 'production'
       </>
     )}
   </head>
-  <body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+  <body
+    class="flex min-h-dvh flex-col bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100"
+  >
     {!hideHeader && <Header availableIn={availableIn} />}
     <slot />
+    <Footer />
     {countViews && (
       <script
         is:inline

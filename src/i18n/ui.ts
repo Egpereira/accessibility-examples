@@ -22,7 +22,8 @@ const en = {
   brokenOnPurpose: {
     heading: 'Intentionally inaccessible',
     intro: 'These examples are inaccessible on purpose, to show the barriers they create:'
-  }
+  },
+  footer: { builtBy: 'Built without coffee by' }
 }
 
 const ptBr: typeof en = {
@@ -47,7 +48,8 @@ const ptBr: typeof en = {
   brokenOnPurpose: {
     heading: 'Intencionalmente inacessível',
     intro: 'Estes exemplos são inacessíveis de propósito, para mostrar as barreiras que criam:'
-  }
+  },
+  footer: { builtBy: 'Feito sem café por' }
 }
 
 /** Strings shared by every page. Unlike page strings, every locale is required. */
