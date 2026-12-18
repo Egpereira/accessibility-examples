@@ -1,6 +1,6 @@
 # Contributing
 
-How work is proposed, built and merged in this repo. New examples are welcome: start with an issue (see [Adding an example](#adding-an-example)).
+How work is proposed, built and merged in this repo.
 
 ## Setup
 
