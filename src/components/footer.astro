@@ -1,0 +1,11 @@
+---
+import { defaultLocale, type Locale } from '@i18n/locales'
+import { ui } from '@i18n/ui'
+import TextLink from './text-link.astro'
+
+const t = ui[(Astro.currentLocale ?? defaultLocale) as Locale]
+---
+
+<footer class="mt-auto p-5 text-center text-sm text-gray-600 dark:text-gray-400">
+  <p>{t.footer.builtBy} <TextLink href="https://eduardopereira.dev">Eduardo Pereira</TextLink></p>
+</footer>

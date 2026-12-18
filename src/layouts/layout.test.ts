@@ -53,6 +53,21 @@ describe('Layout', () => {
   })
 })
 
+describe('footer', () => {
+  test('credits the author in the page language, linked to their site', async () => {
+    for (const [path, text] of [
+      ['/elements/link/', 'Built without coffee by Eduardo Pereira'],
+      ['/pt-br/elements/link/', 'Feito sem café por Eduardo Pereira']
+    ]) {
+      const { document } = await head(path, ['en', 'pt-br'])
+      const footer = document.querySelector('footer')
+
+      expect(footer?.textContent?.replace(/\s+/g, ' ').trim()).toBe(text)
+      expect(footer?.querySelector('a')?.getAttribute('href')).toBe('https://eduardopereira.dev')
+    }
+  })
+})
+
 describe('view analytics', () => {
   const analytics = async (context: string | undefined) => {
     vi.stubEnv('CONTEXT', context)
