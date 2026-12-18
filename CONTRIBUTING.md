@@ -4,7 +4,7 @@ How work is proposed, built and merged in this repo. New examples are welcome: s
 
 ## Setup
 
-Use the Node version in [.nvmrc](.nvmrc) and the pnpm version in `package.json` (`packageManager`). `pnpm install` also installs the [git hooks](#git-hooks). The scripts are listed in the [README](README.md#commands).
+Use the Node version in [.nvmrc](.nvmrc) and the pnpm version in `package.json` (`packageManager`). `pnpm install` also installs the [git hooks](#git-hooks). The scripts are listed in the [README](README.md#setup).
 
 ## Issues
 
@@ -165,6 +165,7 @@ Docs change in the same PR as the behaviour they describe:
 | When a change affects…                                             | Update                                          |
 | ------------------------------------------------------------------ | ----------------------------------------------- |
 | what the project is, or how to install, run or test it             | [README.md](README.md)                          |
+| the examples, or what one teaches                                  | [README.md](README.md) (Examples)               |
 | issues, branches, commits, PRs, hooks, CI or how to add an example | this file, and the templates in `.github/`      |
 | how dependencies are updated                                       | this file (Dependency updates), `renovate.json` |
 | what view analytics collect, or the tool                           | this file (View analytics), README.md (Privacy) |
