@@ -20,7 +20,10 @@ const sections = [
 ]
 ---
 
-<section aria-labelledby="how-to-test" class="grid w-full place-items-start gap-4">
+<section
+  aria-labelledby="how-to-test"
+  class="grid w-full place-items-start gap-4 border-t border-gray-300 pt-10 dark:border-gray-700"
+>
   <h2 id="how-to-test">{t.heading}</h2>
   {sections.map(({ heading, html }) => (
     <>
