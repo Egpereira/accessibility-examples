@@ -20,7 +20,7 @@ const en = {
     howToTest: 'Each page ends with steps for testing what it shows.'
   },
   source: {
-    text: 'To reuse the examples or suggest a new one, see',
+    text: 'To reuse the examples, see',
     link: 'the project on GitHub'
   },
   topics: {
@@ -52,7 +52,7 @@ const ptBr: typeof en = {
     howToTest: 'Cada página termina com passos para testar o que ela mostra.'
   },
   source: {
-    text: 'Para reutilizar os exemplos ou sugerir um novo, veja',
+    text: 'Para reutilizar os exemplos, veja',
     link: 'o projeto no GitHub'
   },
   topics: {
